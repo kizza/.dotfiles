@@ -124,6 +124,8 @@
             ./programs/karabiner
             # ./programs/macvim
             ./programs/opencode.nix
+            ./programs/pi.nix
+            ./programs/pi-paddck.nix
           ];
         };
 
@@ -145,6 +147,7 @@
             }
             ./home.nix
             ./programs/opencode.nix
+            ./programs/pi.nix
           ];
         };
 
@@ -187,6 +190,7 @@
             ./programs/hyprlnd.nix
             ./programs/ghostty-wrapped.nix
             ./programs/opencode.nix
+            ./programs/pi.nix
           ];
         };
 
