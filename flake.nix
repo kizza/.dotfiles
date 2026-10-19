@@ -126,6 +126,7 @@
             ./programs/opencode.nix
             ./programs/pi.nix
             ./programs/pi-paddck.nix
+            ./programs/piper
           ];
         };
 
