@@ -129,6 +129,7 @@
             ./programs/pi.nix
             ./programs/pi-paddck.nix
             ./programs/piper
+            ./programs/workflow
           ];
         };
 
