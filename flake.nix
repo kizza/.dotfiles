@@ -82,6 +82,11 @@
             {
               home.username = "keiran";
               home.homeDirectory = "/Users/keiran";
+
+              # Copied, not symlinked: Spotlight and Launchpad skip symlinked apps.
+              targets.darwin.copyApps.enable = true;
+              targets.darwin.linkApps.enable = false;
+
               home.packages = with pkgs; [
                 (pkgs.writeShellScriptBin "python3" ''
                   /Library/Developer/CommandLineTools/usr/bin/python3 "$@" # Call built-in directly (python3 stubs to xcrun which nix provides and breaks)
@@ -126,6 +131,7 @@
             ./programs/karabiner
             # ./programs/macvim
             ./programs/opencode.nix
+            ./programs/orca.nix
             ./programs/pi.nix
             ./programs/piper
             ./programs/workflow
