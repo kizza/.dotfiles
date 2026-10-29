@@ -58,13 +58,19 @@ Push the branch (--force-with-lease only!) and create a pull request for the fin
 
 Open the new draft pull request via the default browser when complete
 
-When the PR carries screenshots for Keiran to upload, open the PR first and then, straight after, reveal the
-screenshots in Finder so he can drag them onto the page:
+## Screenshots
+
+Upload them yourself; never leave them for Keiran to drag in. GitHub's attachment store takes a bearer token
+(`gh` 2.99+ has `gh pr edit --attach`; this one is older), and the URL it returns embeds in the body like any
+pasted image:
 
 ```bash
-gh pr view --web
-open -R "<worktree>/<first screenshot>.png"   # reveals the folder with that file selected
+REPO_ID=$(gh api repos/<org>/<repo> --jq .id)
+curl -s -X POST "https://uploads.github.com/user-attachments/assets?name=before.png&content_type=image/png&repository_id=$REPO_ID" \
+  -H "Authorization: Bearer $(gh auth token)" -H "Content-Type: image/png" --data-binary @before.png
+# => {"url":"https://github.com/user-attachments/assets/<uuid>"}
 ```
 
-Name the screenshots so they sort together in upload order (`01-…`, `02-…`). Selecting several at once needs
-Finder Apple Events, which agent shells are not authorised to send (`-1743`), so `open -R` on the first is the fallback.
+Embed with `<img alt="…" src="<url>" width="240">` so a small element shot is not stretched, and say in the alt
+what the reader is looking at. The endpoint is undocumented, so if it ever refuses, commit the images to the PR
+branch and link them with `?raw=true` rather than falling back to Finder.
