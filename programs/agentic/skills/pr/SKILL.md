@@ -17,8 +17,20 @@ Push the branch (--force-with-lease only!) and create a pull request for the fin
   - Terse, one or two sentences per bullet point are best
   - More than a dozen bullet points is a smell
 - Create the pull request as a DRAFT ONLY
+- **Read the live description before replacing it.** Once the draft is open, the author may have edited it on GitHub.
+  Fetch it with `gh pr view <n> --json body -q .body`, make your change on that text rather than a local copy, and
+  check it hasn't moved again before `gh pr edit --body-file`. If an edit was overwritten, the pull request's
+  `userContentEdits` (GraphQL) holds every past version
 
 ## Description
+
+- **A before and after goes in a `diff` block**, whether it's rendered text or code. It scans far faster than
+  Before and After bullets:
+
+  ```diff
+  - Sun, 25 Oct 2026 2:30 PM
+  + Sun 25 Oct 2026, 2:30 pm
+  ```
 
 - **Every code mention is backticked**, as `commit/references/commit-messages.md` has it for a commit body:
   classes, methods, files, flags, spelled as the code spells them.
