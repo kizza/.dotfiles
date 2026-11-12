@@ -13,6 +13,19 @@ That separation is the whole design. It is what makes reviewing a colleague's br
 what stops a reviewer marking its own homework, and what turns findings into something that accumulates
 rather than scrolls past.
 
+## The posture
+
+The reviewer comes to approve. The author has made a set of decisions towards an outcome, and the review's
+job is to understand that outcome first — what the change is for, whether it is a step or the whole, what it
+knowingly leaves — and then to say what they would want to know before it merges. That is three kinds of
+thing: an oversight the outcome needs, a risk the author has not named, and a refinement of a decision they
+made, offered as "have you considered". Everything else the author has already decided.
+
+The intent lens is what makes this native rather than a mood. The reading it produces opens every report, so
+a decision is recorded as a decision before any lens can mistake it for a defect, and a known consideration
+is recorded as known before any lens can raise it. A review that leads with risks and has no place to record
+a decision ends up promoting tidy-up into risk, because risk is the only slot it has.
+
 ## Why lenses rather than one reviewer
 
 A single agent told to find everything finds the shallowest thing in each category and stops. Worse, the
@@ -29,9 +42,12 @@ ready, not that the review should keep spending.
 
 | Lens | File | What it is for |
 |------|------|----------------|
-| Correctness | *not here* — `/code-review` | Logic errors, edge cases, races. Anthropic's, with its own verification pass. Do not rebuild it. |
+| Intent | `lenses/intent.md` | What the author is going for: the outcome, where the change sits, the decisions, the concepts introduced, the assumptions. Always first; it is the frame the rest read through. |
+| Correctness | *not here* — `/code-review`, forked | Logic errors, edge cases, races. Anthropic's, in its own context. Do not rebuild it. |
 | Expression | `lenses/expression.md` | How it reads. Naming, comments, simplicity, test clarity. The rubric is `~/.claude/CLAUDE.md`. |
+| Alignment | `lenses/alignment.md` | Whether each new concept, type and assumption lines up with the neighbour that already does the job: one name with two meanings, a sibling of another type, an assumption the next file does not make. |
 | Guarantees | `lenses/guarantees.md` | What the chosen primitive promises, and whether the code leans on a promise it has not got. |
+| Adversarial | `lenses/adversarial.md` | What the change displaces outside its own lines: a reader shadowed, a type changed under callers, a side effect on a read, an outcome no spec observes. Proven by running it. |
 | Spec | `lenses/spec.md` | Whether this builds the thing that was asked for. |
 | History | `lenses/history.md` | Whether a branch of several commits holds up at every commit, not just its tip. |
 | Security | *not here yet* — `/security-review` | See below. |
@@ -47,9 +63,14 @@ tests, and surface in production a quarter later.
 
 ## Two lenses are deliberately absent
 
-**Correctness** belongs to the built-in `/code-review`. It hunts bugs, verifies candidates against the code
-before reporting them, takes an effort level, and runs in its own context window. A hand-rolled version of
-it costs more and drifts behind it.
+**Correctness** belongs to the built-in `/code-review`. It hunts bugs, takes an effort level, and runs in
+its own context window. A hand-rolled version of it costs more and drifts behind it.
+
+It is forked, not run inline, and forked first. The built-in runs as a background task whose findings arrive
+when it finishes, which in practice meant it was left to the end and then not run: of the eight reviews after
+this skill was written, one ran it. An agent forked at the start, whose only job is to invoke it and hand
+its findings back verbatim, runs while the other lenses read, and the findings are merged through the same
+confidence bar as everything else.
 
 **Security** belongs to the built-in `/security-review` until there is evidence otherwise. A security lens
 written from imagination flags the vulnerabilities that appear in articles; one written from three reviews'

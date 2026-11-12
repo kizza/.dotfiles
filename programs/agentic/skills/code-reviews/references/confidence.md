@@ -52,6 +52,12 @@ Score these 0 whatever they look like:
 - **Deliberate suppressions.** A `rubocop:disable`, a `# noqa`, an `eslint-disable`. Someone decided that.
 - **Intentional behaviour change.** A new parameter, a changed default, a different return value is usually
   the point of the change, not a regression in it.
+- **What the author has named.** A known consideration, a deferred step, a temporary measure with its
+  replacement written down. The intent reading records it; raising it again tells the author nothing.
+- **CI's status.** A red, pending or skipped check is on the pull request for the author to see. The review
+  reads the code, not the checks.
+- **Tidy-up presented as risk.** A stale step name, a commit that could be split, a comment that could move.
+  Worth a refinement if quick and unambiguous; never a risk.
 - **General quality wishes.** "Could use more tests", "consider logging here", "might want error handling."
   Opinions. If a specific requirement demands it, that is a spec finding with a source behind it.
 - **Anything already said.** Check `remarks list` before writing: a remark already standing on that line
