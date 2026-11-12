@@ -181,7 +181,8 @@ never the worktree's slug, which is the only thing that keeps `pr-<number>`. Tar
 title's `:` and `.` read as tmux target separators.
 
 These windows are the human's reading room, not slots: they do not count against the limit of three, and
-nothing in them is posted to the pull request. The human closes a window when they are done with it.
+nothing in them is posted to the pull request. The human closes a window when they are done with it; once
+its pull request merges or they approve it, the manager closes it and removes its worktree.
 
 ## Gates, restated for every role
 
