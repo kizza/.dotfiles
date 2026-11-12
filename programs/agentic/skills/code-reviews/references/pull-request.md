@@ -46,7 +46,8 @@ the file it was changed in and breaks somewhere the diff does not show.
 **2. Does this pattern already exist?** "We have a helper for that" is the highest-value review comment
 there is, and it is invisible from a diff by construction. Search for the shape of what was written, not
 its words: an existing scope, concern, serialiser or value object doing the same job. Duplication that
-review misses is duplication that lives forever.
+review misses is duplication that lives forever. The alignment lens is this question run for every concept
+the change introduces.
 
 **3. Does the test fail without the change?** Revert the source hunk, leave the test, run it. A test that
 passes against the old code asserts nothing and will report success for the rest of its life. This takes a
@@ -74,6 +75,8 @@ that is a separate decision they make with you: `/code-review --comment` posts i
 ## Handing the findings over
 
 When the review is for a teammate rather than for yourself, the remarks are your notes, not the deliverable.
-Summarise for a human: what the change does in a line or two, what you would want changed before merge, and
-what you noticed but would not block on. Lead with the shape — "two things worth fixing, four small" — so
-they know what they are walking into before the detail.
+Summarise for a human in the report's order: the reading first, so they know what the author is going for
+and what was decided; then the verdict; then oversights, risks and refinements, each with a permalink. Lead
+the verdict with the shape — "ready, with two things worth fixing and one worth considering" — so they know
+what they are walking into before the detail. A decision the author made is reported as a decision, not
+re-opened as a comment.

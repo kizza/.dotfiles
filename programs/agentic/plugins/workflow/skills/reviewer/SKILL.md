@@ -72,10 +72,12 @@ same lenses run, with three differences:
   messages are what the *spec* lens reads against, and a description that does not say what the change
   is for is itself the first finding.
 - **The output is a briefing, not remarks.** The branch is not the team's to annotate. Leave in the
-  window, in this order: what the change does in three lines; the risks, ranked, each with `file:line`;
-  the questions the human would ask the author; and the comments worth posting, each written as the
-  human would write it with a permalink to the lines. Then `SendMessage` the manager one line: briefing
-  ready, the count of risks.
+  window, in the `code-reviews` report order: the intent reading — what the author is going for, where it
+  sits, the decisions made and the concepts introduced; the verdict; the oversights, risks and refinements,
+  each with `file:line`; the questions the human would ask the author; and the comments worth posting, each
+  written as the human would write it with a permalink to the lines. Then `SendMessage` the manager one
+  line: briefing ready, the verdict, the count of oversights and risks. A refinement is never counted as a
+  risk.
 - **Stay in the window.** The human reads there, and asks for more there — "look harder at the
   migration", "is this covered by a spec?" — and posts what they agree with themselves.
 
