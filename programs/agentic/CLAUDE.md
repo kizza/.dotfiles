@@ -79,6 +79,8 @@ A comment earns its place by carrying what the code cannot. Write it small, then
   fragments. Keep method comments succinct — the how and why in as few lines as it takes.
 - **A stale comment is worse than none.** If it no longer describes what happens, the code is the
   truth: rewrite the comment to match reality, or remove it.
+- **Never "carries".** It names no relation, so the reader learns nothing: a rate provides a tax, a record has a
+  column, an invoice line applies a tax. Say which one. The same goes for commit bodies and PR descriptions.
 
 ## Commit messages
 

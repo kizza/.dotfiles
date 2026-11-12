@@ -11,6 +11,8 @@ Review the uncommitted changes, determine how they naturally group into a set of
 
 * Group changes by intent, not by file.
 * Build towards a change, introducing elements or foundations, before their use
+* A new method lands in the commit with its first caller. A commit that adds a method nothing calls
+  yet asks the reader to trust its use; folded together, the caller shows what it is for.
 * Rename or remove as a clean commit _before_ a refactor for clarity
 * Balance the above with the fewest commits that still clearly separate unrelated concerns.
 * Do not create commits for incidental fixes made while developing the branch (typos, formatting, small corrections).
