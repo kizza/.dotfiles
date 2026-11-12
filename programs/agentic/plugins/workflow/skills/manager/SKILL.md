@@ -90,8 +90,33 @@ start one. New feedback is what the last board did not count — the *in PR* lin
 name in `review_windows` gets one: `workflow-review <url>`, as the contract shows, adds the worktree, opens
 the `Review` window named for the title and starts the reviewer in it. The window and the session are
 named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not
-building, and do not count against the three. A window whose pull request has since merged, closed, or
-carries the human's own submitted review is stale: say so in the roll-up, and leave closing it to them.
+building, and do not count against the three.
+
+A review whose pull request has merged, or which the human has approved, is finished, and the manager clears
+it without asking: the window and the reviewer session in it, the worktree, and the local branch it checked
+out. Find the window by the worktree its pane sits in, not by name, and close it by id:
+
+```bash
+WORKTREE=~/Code/worktrees/<repo>/pr-<number>
+BRANCH=$(git -C "$WORKTREE" branch --show-current)
+tmux list-windows -t Review -F '#{window_id} #{pane_current_path}' \
+  | awk -v w="$WORKTREE" '$2 == w { print $1 }' | xargs -n1 tmux kill-window -t
+git -C ~/Code/<repo> worktree remove --force "$WORKTREE"
+git -C ~/Code/<repo> branch -D "$BRANCH"
+```
+
+Say what was cleared in the roll-up. A review worktree holds nothing of the human's, which is why it needs no
+yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/`, such as a file they added,
+it is no longer only a review: ask before clearing.
+
+The approval has to be theirs. `latestReviews` must carry their own login as `APPROVED`; a colleague's
+approval does not count. When a request drops off `user-review-requested:@me`, it has either merged or been
+reviewed by them, so check which it was before clearing. Some windows are stale but not finished, because they
+may be asked again:
+- the pull request was closed unmerged
+- their review was a comment or a request for changes
+
+Say so in the roll-up, and leave closing those to them.
 A request that reaches the human only through a team they belong to is not theirs to open — `review-requested:@me`
 would include those, and does not get used.
 
@@ -122,7 +147,7 @@ again.
 in flight  export-filter-values   in review, pass 1     · archived-empty-state   waiting on you: push?
 in PR      #412 retry on stale cache   CI green, 1 approval, 4 comments → engineer
 proposed   3 waiting since Tue
-reviews    #418 briefing ready · #420 reading · #402 merged, window stale
+reviews    #418 briefing ready · #420 reading · #402 merged, cleared · #405 you approved, cleared · #399 you commented, window stale
 needs you  2 tracker mentions (links)
 ```
 
