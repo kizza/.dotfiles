@@ -54,6 +54,7 @@ let
     "com.microsoft.teams2"
     "com.postmanlabs.mac"
     "com.runningwithcrayons.Alfred-Preferences"
+    "io.robbie.HomeAssistant"
     "md.obsidian"
     "ru.keepcoder.Telegram"
   ];
