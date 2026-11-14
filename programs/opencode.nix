@@ -28,10 +28,9 @@ in
     export OPENCODE_DISABLE_CHANNEL_DB="true"
   '';
 
-  # Paddck's opencode adapter is a v2 CLI plugin, listed by path under `plugins` in
-  # `~/.config/opencode/cli.json`. It is not linked into `plugins/` here: that directory is loaded by
-  # the shared background service, whose `$TMUX_PANE` belongs to whichever pane started it. `cli.json`
-  # stays unmanaged because opencode writes to it.
+  # Paddck's opencode adapter is a v2 CLI plugin: its directory, `scripts/agents/opencode`, is listed
+  # under `plugins` in `~/.config/opencode/cli.json`. opencode skips an entry that points at a file
+  # without saying so. `cli.json` stays unmanaged because opencode writes to it.
 
   programs.opencode = {
     enable = true;
