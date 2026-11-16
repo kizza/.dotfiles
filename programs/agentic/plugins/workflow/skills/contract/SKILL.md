@@ -180,6 +180,11 @@ window's name and the session's `--name`, since that is what the human sees in p
 never the worktree's slug, which is the only thing that keeps `pr-<number>`. Target a window by its id: a
 title's `:` and `.` read as tmux target separators.
 
+It also writes `~/.config/paddck/annotations/pr-<number>.json` on the worktree's `checkoutPath`, headed
+`#<number>: <title>` and linking the pull request. The number stays in view with several open at once, and
+the headline outranks the session's first typed prompt, which in a review is a follow-up in warm context
+rather than what the session is for. It has no `progress`: a review is not a slice and has no stage.
+
 These windows are the human's reading room, not slots: they do not count against the limit of three, and
 nothing in them is posted to the pull request. The human closes a window when they are done with it; once
 its pull request merges or they approve it, the manager closes it and removes its worktree.
