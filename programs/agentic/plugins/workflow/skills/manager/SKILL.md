@@ -93,8 +93,8 @@ named for the title, never the worktree's `pr-<number>`. Several at once is fine
 building, and do not count against the three.
 
 A review whose pull request has merged, or which the human has approved, is finished, and the manager clears
-it without asking: the window and the reviewer session in it, the worktree, and the local branch it checked
-out. Find the window by the worktree its pane sits in, not by name, and close it by id:
+it without asking: the window and the reviewer session in it, the worktree, the local branch it checked
+out, and its annotation. Find the window by the worktree its pane sits in, not by name, and close it by id:
 
 ```bash
 WORKTREE=~/Code/worktrees/<repo>/pr-<number>
@@ -103,6 +103,7 @@ tmux list-windows -t Review -F '#{window_id} #{pane_current_path}' \
   | awk -v w="$WORKTREE" '$2 == w { print $1 }' | xargs -n1 tmux kill-window -t
 git -C ~/Code/<repo> worktree remove --force "$WORKTREE"
 git -C ~/Code/<repo> branch -D "$BRANCH"
+rm -f ~/.config/paddck/annotations/pr-<number>.json
 ```
 
 Say what was cleared in the roll-up. A review worktree holds nothing of the human's, which is why it needs no
