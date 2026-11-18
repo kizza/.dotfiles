@@ -90,7 +90,9 @@ start one. New feedback is what the last board did not count — the *in PR* lin
 name in `review_windows` gets one: `workflow-review <url>`, as the contract shows, adds the worktree, opens
 the `Review` window named for the title and starts the reviewer in it. The window and the session are
 named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not
-building, and do not count against the three.
+building, and do not count against the three. *Briefing ready* comes only after the reviewer's own
+adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again
+from here.
 
 A review whose pull request has merged, or which the human has approved, is finished, and the manager clears
 it without asking: the window and the reviewer session in it, the worktree, the local branch it checked
@@ -148,7 +150,7 @@ again.
 in flight  export-filter-values   in review, pass 1     · archived-empty-state   waiting on you: push?
 in PR      #412 retry on stale cache   CI green, 1 approval, 4 comments → engineer
 proposed   3 waiting since Tue
-reviews    #418 briefing ready · #420 reading · #402 merged, cleared · #405 you approved, cleared · #399 you commented, window stale
+reviews    #418 briefing ready, 2 of 5 kept · #420 reading · #402 merged, cleared · #405 you approved, cleared · #399 you commented, window stale
 needs you  2 tracker mentions (links)
 ```
 

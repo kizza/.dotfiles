@@ -75,11 +75,37 @@ same lenses run, with three differences:
   window, in the `code-reviews` report order: the intent reading — what the author is going for, where it
   sits, the decisions made and the concepts introduced; the verdict; the oversights, risks and refinements,
   each with `file:line`; the questions the human would ask the author; and the comments worth posting, each
-  written as the human would write it with a permalink to the lines. Then `SendMessage` the manager one
-  line: briefing ready, the verdict, the count of oversights and risks. A refinement is never counted as a
-  risk.
+  written as the human would write it with a permalink to the lines. It is deflated (below) before anyone is
+  told it is ready.
 - **Stay in the window.** The human reads there, and asks for more there — "look harder at the
   migration", "is this covered by a spec?" — and posts what they agree with themselves.
+
+### Deflate before it is ready
+
+A first read finds more than is worth the human's time. Before saying the briefing is ready, fork an
+**adversarial** subagent (`Agent`, fresh context) whose job is to argue each finding down. A read with no
+findings skips it.
+
+Hand it the pull request's diff, the worktree, their recent remarks (§2) and the findings: each one's
+`file:line` and claim, never the reasoning behind it, so it does not inherit the case for it. A finding is
+kept only when all of these hold:
+
+- **Concrete.** Inputs and state that lead to a wrong outcome, or an insight that changes how this or later
+  work is built.
+- **Checked, not argued.** It read the code or ran the spec in the worktree.
+- **This pull request's.** Introduced here, and not already answered by the diff, the description or a
+  neighbouring pull request in the series.
+- **Theirs to raise.** Not style, naming or a "could also" that their remarks show they let pass.
+
+In doubt, it drops. It returns each finding as *keep*, *for later* or *drop*, with one line of why. The
+briefing is then rewritten around what survived:
+
+- **comments for this pull request**: the kept findings, each drafted as the human would write it
+- **for later**: insights worth having that are not this pull request's to raise; never a comment
+- **dropped**: one line each, with the reason, so the human can pull one back
+
+Then `SendMessage` the manager one line: briefing ready, the verdict, the oversights and risks kept, and
+kept against found, such as `2 of 5 kept, 1 for later`. A refinement is never counted as a risk.
 
 ## Never
 
