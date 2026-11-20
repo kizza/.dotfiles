@@ -57,6 +57,11 @@ keybind = super+t=text:\x02c
 keybind = super+shift+left_bracket=text:\x02p
 keybind = super+shift+right_bracket=text:\x02n
 
+# Option+Tab / Option+Shift+Tab as M-Tab / M-BTab, whatever macos-option-as-alt says: cycle the
+# starred windows (bin/tmux-star)
+keybind = alt+tab=text:\x1b\x09
+keybind = alt+shift+tab=text:\x1b\x1b[Z
+
 # Pass <C-S-f> to neovim (this is mapped to <leader>md+Shift+{ -> Ctrl+b, p
 keybind = ctrl+shift+f=text:,fu
 keybind = super+shift+f=text:,pp

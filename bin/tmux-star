@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+#
+# Stars tmux windows, and cycles the client through the starred ones.
+#
+#   tmux-star toggle <window id>              star the window, or unstar it
+#   tmux-star next   <window id> <client>     go to the star after this window
+#   tmux-star prev   <window id> <client>     go to the star before it
+#
+# A star is the window option `@star`, holding the window's place in the ring: 1 for the first window
+# starred, 2 for the next. Unstarring renumbers the rest, so the numbers the status line shows are
+# always the order the cycle walks. The option dies with the window, which is the point: a closed
+# window has nothing left to star.
+#
+# Bound in tmux.conf. The window and the client are named by the binding (`#{window_id}`,
+# `#{client_name}`), because a script asking tmux which is current, on a server with several clients
+# attached, is asking a question with more than one honest answer.
+set -euo pipefail
+
+command="${1:-}"
+window="${2:-}"
+client="${3:-}"
+
+# Every starred window in ring order, one `<session id> <window id> <star>` per line.
+starred() {
+  tmux list-windows -a -F '#{session_id} #{window_id} #{@star}' | awk 'NF == 3' | sort -k3 -n
+}
+
+toggle() {
+  if [ -n "$(tmux show-option -wqv -t "$window" @star)" ]; then
+    tmux set-option -wu -t "$window" @star
+    renumber
+    return
+  fi
+
+  tmux set-option -w -t "$window" @star "$(($(starred | wc -l) + 1))"
+}
+
+# Hands out 1..n again in ring order, which closes the gap an unstar leaves.
+renumber() {
+  local place=0 session id _
+
+  while read -r session id _; do
+    place=$((place + 1))
+    tmux set-option -w -t "$id" @star "$place"
+  done < <(starred)
+}
+
+# `step` is 1 for next and -1 for prev. From a window that is not starred, next goes to star 1 and
+# prev to the last one, so the ring is reachable from anywhere.
+cycle() {
+  local step="$1" sessions=() windows=() place=-1 index session id _
+
+  while read -r session id _; do
+    [ "$id" = "$window" ] && place="${#windows[@]}"
+    sessions+=("$session")
+    windows+=("$id")
+  done < <(starred)
+
+  if [ "${#windows[@]}" -eq 0 ]; then
+    tmux display-message -c "$client" "no starred windows"
+    return
+  fi
+
+  if [ "$place" -lt 0 ]; then
+    index=$(( step > 0 ? 0 : ${#windows[@]} - 1 ))
+  else
+    index=$(( (place + step + ${#windows[@]}) % ${#windows[@]} ))
+  fi
+
+  # The window first, so the session is already showing it when the client arrives.
+  tmux select-window -t "${windows[$index]}"
+  tmux switch-client -c "$client" -t "${sessions[$index]}"
+}
+
+case "$command" in
+  toggle) toggle ;;
+  next) cycle 1 ;;
+  prev) cycle -1 ;;
+  *)
+    echo "usage: tmux-star toggle|next|prev <window id> [client]" >&2
+    exit 1
+    ;;
+esac
