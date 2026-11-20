@@ -43,7 +43,7 @@ are not risks, and a review that presents them as risks is read as pedantry and 
 | `lenses/spec.md` | Reading for whether it builds what was asked |
 | `lenses/history.md` | Reading a multi-commit branch as a series, commit by commit |
 | `references/pull-request.md` | The target is a pull request, or a branch that is not yours |
-| `references/pending-review.md` | The human asks for findings as draft, pending or unpublished comments on the pull request |
+| `references/pending-review.md` | Anything is written on a pull request: findings asked for as drafts, or a reply to a comment |
 | `references/confidence.md` | Deciding whether a finding is worth a remark |
 
 ## Reviewing

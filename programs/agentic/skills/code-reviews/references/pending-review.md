@@ -1,15 +1,20 @@
 ---
-summary: Leaving findings on a pull request as a pending GitHub review, unpublished, for the human to edit and submit.
+summary: Writing anything on a pull request — findings or replies — as chevron-quoted comments in a pending GitHub review, unpublished, for the human to edit and submit.
 read_when:
   - The human asks for draft, pending or unpublished review comments on a pull request
+  - Anything is about to be written on a pull request, including a reply to Copilot or another agent
 ---
 
 # Pending review
 
-Only when asked. A review's findings stay in the conversation and in remarks by default. When the human asks
-for them as drafts on the pull request ("draft comments", "a pending review", "leave them unsubmitted"),
-this is how. A pending review is visible only to its author, the owner of the `gh` token, until they submit
-it from GitHub's Files changed tab.
+Everything an agent writes on a pull request goes into a pending review — findings, replies to Copilot, replies
+to another agent. Nothing is ever published. A review's findings still stay in the conversation and in remarks
+by default; they go on the pull request only when the human asks ("draft comments", "a pending review", "leave
+them unsubmitted"). A pending review is visible only to its author, the owner of the `gh` token, until they
+submit it from GitHub's Files changed tab.
+
+Every line of every comment starts with a chevron, `> `, so it reads as agent content and never as the human's.
+They write their own words around it, unquoted, before submitting.
 
 `gh pr review` cannot do this. Every one of its modes submits. Use `gh api` and nothing that publishes:
 
@@ -44,13 +49,32 @@ it from GitHub's Files changed tab.
    The line must be in the pull request's diff. A finding about a file the pull request does not touch goes
    on the changed line that caused it, and names the other file in its body.
 
+   A reply to an existing thread, such as one of Copilot's, joins the same pending review rather than
+   publishing on its own:
+
+   ```bash
+   gh api graphql -f query='mutation($id:ID!,$thread:ID!,$body:String!){
+     addPullRequestReviewThreadReply(input:{pullRequestReviewId:$id,pullRequestReviewThreadId:$thread,body:$body}){
+       comment{id}}}' -f id=<review node id> -f thread=<thread node id> -f body=<reply>
+   ```
+
+   A top-level conversation comment cannot be pending, so a reply to one is drafted in the conversation for
+   the human to post instead.
+
 4. **Read it back.** Confirm the review is still `PENDING` and holds the expected number of threads.
 
 ## Writing the comments
 
-Write each comment the way the human would write it on GitHub: in their voice, short, the claim and what
-it costs, with the fix when it is one line. They edit before they submit, so a comment that says too little
-is better than one that says too much.
+Quote every line with `> `, blank lines and code blocks included, so the whole comment reads as one quote:
+
+```markdown
+> `Claim#total` sums lines across every company.
+>
+> Scoping it to `company_id` fixes it.
+```
+
+Keep it short: the claim and what it costs, with the fix when it is one line. They edit before they submit,
+so a comment that says too little is better than one that says too much.
 
 Link every file, class or method a comment names elsewhere in the repository, so it can be clicked
 through: a GitHub URL on `main`, at the line or range, such as

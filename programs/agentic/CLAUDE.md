@@ -96,6 +96,16 @@ Documented in full as the `commit` skill under `programs/agentic/skills/` — re
 `references/commit-messages.md` before writing any message. The skill itself carries the grouping
 rules: which changes belong in which commit.
 
+## Pull request comments
+
+- **Always pending, never published.** Every comment or reply written on a pull request goes into a pending
+  review, even a reply to Copilot or to another agent. The human edits around it and submits.
+- **Always quote with a chevron.** Every line written starts with `> `, so it reads as agent content, not the
+  human's. Whatever the human adds around it stays unquoted.
+
+Documented in full in the `code-reviews` skill's `references/pending-review.md` — read it before writing
+anything on a pull request.
+
 ## Voice intent before gated work
 
 Before running any Bash command, edit, or fetch you are not **certain** is already allowlisted,
