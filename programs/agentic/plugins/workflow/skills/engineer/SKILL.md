@@ -83,8 +83,9 @@ reviewer takes one pass over the branch as it stands, and its remarks come back 
 the fixups into the commits that own them — the **`cherry-rebase`** skill — push `--force-with-lease`,
 which is already their yes, and tell the manager: *pushed*.
 
-Then, in this window, for the human: one line per comment — agreed or not, and what changed — with the
-reply to paste beneath it, as short as it can be. The replies are theirs to post.
+Then the replies, each chevron-quoted, go into a pending review on the pull request, never published —
+`code-reviews`' `references/pending-review.md`. In this window, for the human: one line per comment — agreed
+or not, and what changed. Submitting the review is theirs.
 
 ## Never
 
@@ -94,4 +95,4 @@ reply to paste beneath it, as short as it can be. The replies are theirs to post
 - Work in the main checkout. That one is the human's; the `worktrees` skill says why.
 - Skip the reviewer, or run a review of your own and call it one.
 - Resolve a remark without doing what it asks.
-- Reply on the pull request. The replies are drafted here; the human posts them.
+- Publish anything on the pull request. Replies go into a pending review; the human submits it.
