@@ -67,12 +67,19 @@ All commands run from `~/Code/lookout`.
    A non-zero exit clears that pairing. An issue with no surviving pairing is cleared outright. If the SHA
    does not resolve, mark the pairing as unknown rather than guessing.
 
+   This check is per issue. Don't work out or report whether a merge is live yet: treat merged as deployed,
+   since production follows main within minutes. Never read the deploy from an issue's `last_seen_version`,
+   which only says when that error last fired. If Keiran asks what production runs, make one
+   `aggregate_spans` call over `now-10m` grouped by `@version`; the bare `version` field returns no buckets.
+
 5. **Skip what has been judged.** Read the state file at
    `${XDG_STATE_HOME:-$HOME/.local/state}/smoke-test/judged.json`, which maps `issue_id` to its verdict.
    Re-judge an issue only when it appears there as `unrelated` and a new merge has since entered the window.
 
 6. **Judge each surviving pairing.** Fetch the issue with `get_datadog_error_tracking_issue` and the diff
-   with `gh pr diff <number>`. Judge it on:
+   with `gh pr diff <number>`. The issue tool can come back empty at any `max_tokens`. If it does, judge from
+   the search result's `file_path` and `function_name`, reading that file at `first_seen_version` with
+   `git show <first_seen_version>:<path>`. Judge it on:
 
    - **Frames:** does any stack frame sit in a file the PR changed, or call a method it renamed, removed or
      changed the signature of?
@@ -95,11 +102,16 @@ All commands run from `~/Code/lookout`.
 
    - Nothing new: one line, such as `Smoke test 14:15: 3 merges, 0 new issues.`
    - Any new `likely` or `possible`: a short table with the PR title and link, the error class and message,
-     the issue link, the verdict, and one line on why. Then raise a desktop notification:
+     the issue link, the verdict, and one line on why. Then alert, both out loud and on screen, once per run
+     however many pairings it found:
 
      ```sh
-     osascript -e 'display notification "<PR title>: <error class>" with title "Smoke test"'
+     piper_say 'Heads up. There may be a Datadog error from your work to look at.'
+     osascript -e 'display notification "<PR title>: <error class>" with title "Smoke test: possible regression" subtitle "<verdict>" sound name "Sosumi"'
      ```
+
+     The title and the `Sosumi` sound keep it apart from the soundless notification behind a permission
+     prompt. An `unrelated` or `unknown` verdict never alerts.
 
    Name pull requests by title, not number.
 
