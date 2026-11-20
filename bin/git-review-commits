@@ -6,6 +6,12 @@
 # content and the amend keeps the message. Rebases onto the merge-base, not the branch tip, so a
 # moved upstream never re-parents the work. Without an upstream named it starts from `git trunk-base`.
 #
+# Before the rebase starts, the commits it would stop on are listed in fzf with every one selected, so
+# Enter alone is the whole branch and Tab takes a commit out of the pass. A commit taken out is still
+# replayed, as a `pick`, but never opened — for a branch built on another's unmerged work, where the
+# upstream's own commits sit in the range already reviewed and deselecting them beats skipping each at
+# its stop. From a pipe there is no picker and every commit is stopped on.
+#
 # Quitting the editor is the signal that the commit is done; the prompt that follows is where the
 # pass is steered — continue and it amends, done takes the rest of the branch as reviewed and runs it
 # through unopened, stay leaves the rebase parked for you. Run the command again while a pass is
@@ -69,17 +75,54 @@ run_quietly() {
   return $command_status
 }
 
+# The todo abbreviates its shas, so each `pick` is matched by prefix against the chosen commits and
+# promoted to `edit`; the rest stay `pick` and replay unopened. Git runs this as a one-liner from
+# GIT_SEQUENCE_EDITOR, which is why the chosen commits travel in the environment rather than as arguments.
+mark_chosen_as_edit='BEGIN { @chosen = split /\n/, $ENV{REVIEW_COMMITS} } if (/^pick (\S+)/) { my $sha = $1; s/^pick/edit/ if grep { index($_, $sha) == 0 } @chosen }'
+
 # `git trunk-base` takes the fork point from whichever trunk is furthest forward, local or origin's, so
 # the pass covers the branch's own commits without a pull of trunk first. A named upstream is taken at
 # its word, and still through its merge-base.
 start_review() {
-  local base
+  local base chosen
   if [[ -n "$upstream" ]]; then
     base=$(git merge-base HEAD "$upstream") || return 1
   else
     base=$(git trunk-base) || return 1
   fi
-  GIT_SEQUENCE_EDITOR="perl -i -pe s/^pick/edit/" run_quietly git rebase -i "$base"
+
+  chosen=$(choose_commits "$base") || return 1
+  REVIEW_COMMITS=$chosen GIT_SEQUENCE_EDITOR="perl -i -pe '$mark_chosen_as_edit'" run_quietly git rebase -i "$base"
+}
+
+# The commits the pass would stop on, oldest first as the rebase meets them, every one selected so
+# that Enter alone reviews the branch. Esc starts nothing. Without a terminal there is nobody to
+# choose, so every commit is taken. Full shas are what come back: the todo's are abbreviated, and a
+# prefix match wants the long side to be the one it is matched against.
+choose_commits() {
+  local base=$1 commits
+  commits=$(git log --reverse --format='%H %h %s' "$base..HEAD")
+  if [[ -z "$commits" ]]; then
+    print -u2 -r -- "${YELLOW}Nothing to review past $(git rev-parse --short "$base").${RESET}"
+    return 1
+  fi
+
+  if [[ ! -t 0 ]]; then
+    print -r -- "$commits" | cut -d' ' -f1
+    return
+  fi
+
+  print -r -- "$commits" |
+    fzf --multi --no-sort --layout=reverse --with-nth=2.. \
+        --bind 'load:select-all,ctrl-a:toggle-all' \
+        --header 'Tab takes a commit out of the review · ctrl-a flips all · Enter starts it' \
+        --preview 'git show --stat --color=always {1}' --preview-window 'right,50%,wrap' |
+    cut -d' ' -f1
+  # Esc from fzf is 130, and nothing chosen is nothing to stop on either way.
+  if (( pipestatus[2] != 0 )); then
+    print -u2 -r -- "${GREY}No review started.${RESET}"
+    return 1
+  fi
 }
 
 # "[2/4] " while the rebase says where it is, and nothing when it doesn't.
