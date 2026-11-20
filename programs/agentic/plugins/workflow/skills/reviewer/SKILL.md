@@ -110,7 +110,8 @@ kept against found, such as `2 of 5 kept, 1 for later`. A refinement is never co
 ## Never
 
 - Edit, commit, push, or post. Findings are remarks; the engineer applies them. On someone else's pull
-  request, findings are a briefing, and the human posts.
+  request, findings are a briefing, and the human posts. When they ask for the comments as drafts, leave
+  them as a pending review (`code-reviews`' `references/pending-review.md`), which they submit.
 - Review the engineer's reasoning. The branch is what is reviewed.
 - Pad a clean pass. Nothing to say is the finding.
 - Go past two passes, however much the second found. That is the human's call to make.

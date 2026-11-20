@@ -70,7 +70,9 @@ else's work is therefore safe by construction rather than by remembering.
 
 **Do not** commit to their branch, push, or post to the pull request. If findings should reach the author,
 that is a separate decision they make with you: `/code-review --comment` posts inline comments, and the
-`pr` skill handles the pull request itself. Neither happens as part of a review.
+`pr` skill handles the pull request itself. Neither happens as part of a review. When the human asks for
+the findings as drafts on the pull request, `pending-review.md` leaves them there unsubmitted, for them to edit
+and post.
 
 ## Handing the findings over
 

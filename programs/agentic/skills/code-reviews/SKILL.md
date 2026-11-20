@@ -43,6 +43,7 @@ are not risks, and a review that presents them as risks is read as pedantry and 
 | `lenses/spec.md` | Reading for whether it builds what was asked |
 | `lenses/history.md` | Reading a multi-commit branch as a series, commit by commit |
 | `references/pull-request.md` | The target is a pull request, or a branch that is not yours |
+| `references/pending-review.md` | The human asks for findings as draft, pending or unpublished comments on the pull request |
 | `references/confidence.md` | Deciding whether a finding is worth a remark |
 
 ## Reviewing
@@ -136,7 +137,8 @@ the good outcome, not a review that found nothing to say.
 ## Never
 
 - **Never edit, commit, push or post.** Not on your own branch, not on anyone's. Findings go to remarks;
-  applying them is a separate turn through the `remarks` skill.
+  applying them is a separate turn through the `remarks` skill. The one exception is a pending review the
+  human asks for, which publishes nothing (`references/pending-review.md`).
 - **Never loop.** One pass per lens. Re-reviewing after fixes is a new review, asked for by a human.
 - **Never fan out by default.** The correctness fork is the one standing exception. Beyond it, the expense
   of a review is agents re-reading the same diff: one context reading carefully beats four contexts reading
