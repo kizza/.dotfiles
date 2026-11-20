@@ -1,21 +1,111 @@
 #!/usr/bin/env zsh
 
-set -eo pipefail
+# No `set -e`: one failing step, such as a GC tripping over a protected `.app`, mustn't skip the rest.
+set -o pipefail
 
 # Set here too, so this works before nix.conf has it.
 export NIX_CONFIG=$'warn-dirty = false\nexperimental-features = nix-command flakes'
 
-print -- "==> Collecting garbage, dropping past generations"
-nix-collect-garbage -d
+typeset -a report removed_bundle_environments
 
-print -- "==> Deduplicating identical store paths"
-nix store optimise
+main() {
+  local free_before=$(free_kilobytes)
+
+  step "Nix garbage and past generations" collect_nix_garbage
+  step "Nix store deduplication" nix store optimise
+  step "Nix tarball cache" remove_directory ~/.cache/nix/tarball-cache
+  step "uv cache" clean_uv_cache
+  command -v bun >/dev/null && step "bun cache" bun pm cache rm
+  command -v npm >/dev/null && step "npm cache" npm cache clean --force
+  step "Yarn cache" remove_directory ${YARN_GLOBAL_FOLDER:-$HOME/.yarn/berry}/cache
+  step "Stale bundle environments" prune_stale_bundle_environments
+  offer_docker_prune
+
+  print_report $free_before
+}
+
+# Runs one step, recording what it freed and whether it failed.
+step() {
+  local label=$1; shift
+  print -- "==> $label"
+  local free_before=$(free_kilobytes)
+
+  "$@"
+  local exit_status=$?
+
+  local outcome=$(human_size $(( $(free_kilobytes) - free_before )))
+  (( exit_status )) && outcome+="  (failed, exit $exit_status)"
+  report+=("$label|$outcome")
+}
+
+free_kilobytes() {
+  df -k / | awk 'NR == 2 { print $4 }'
+}
+
+human_size() {
+  awk -v kilobytes=$1 'BEGIN {
+    if (kilobytes < 1048576) printf "%.0f MB", kilobytes / 1024
+    else printf "%.1f GB", kilobytes / 1048576
+  }'
+}
+
+collect_nix_garbage() {
+  nix-collect-garbage -d       # your generations, home-manager's included
+  sudo nix-collect-garbage -d  # root's generations, and paths a user GC can't remove (an `.app` under App Management)
+}
+
+remove_directory() {
+  [[ -d $1 ]] && rm -rf -- $1
+  return 0
+}
+
+# With uv gone, nothing can read its cache.
+clean_uv_cache() {
+  command -v uv >/dev/null && { uv cache prune; return }
+
+  remove_directory ~/.cache/uv
+}
+
+# Bundles named after a nix environment hash (`~/.cache/<project>/bundle/<hash>-environment`) pile up as the hash
+# moves. Keep each project's newest, and any installed into in the last two weeks.
+prune_stale_bundle_environments() {
+  local bundle_directory environment
+  for bundle_directory in ~/.cache/*/bundle(N/); do
+    local newest=($bundle_directory/*-environment(N/om[1]))
+    for environment in $bundle_directory/*-environment(N/m+14); do
+      [[ $environment == $newest ]] && continue
+
+      removed_bundle_environments+=(${environment/#$HOME/~})
+      rm -rf -- $environment
+    done
+  done
+}
 
 # Volumes hold real data, so this one asks.
-if command -v docker >/dev/null 2>&1 && docker system info >/dev/null 2>&1; then
+offer_docker_prune() {
+  if ! command -v docker >/dev/null 2>&1 || ! docker system info >/dev/null 2>&1; then
+    print -- "==> Skipping docker, no daemon running"
+    return
+  fi
+
   print -n -- "==> Prune unused docker images, containers and volumes? [y/N] "
   read -r reply
-  [[ $reply == [yY]* ]] && docker system prune -a --volumes -f
-else
-  print -- "==> Skipping docker, no daemon running"
-fi
+  [[ $reply == [yY]* ]] && step "Docker images, containers and volumes" docker system prune -a --volumes -f
+}
+
+print_report() {
+  local free_before=$1
+
+  print -- "\n==> Report"
+  local line
+  for line in $report; do
+    printf "    %-40s %s\n" "${line%%|*}" "${line#*|}"
+  done
+  printf "    %-40s %s → %s\n" "Free space" "$(human_size $free_before)" "$(human_size $(free_kilobytes))"
+
+  (( $#removed_bundle_environments )) || return
+  print -- "\n    Removed bundle environments:"
+  printf "      %s\n" $removed_bundle_environments
+}
+
+main
