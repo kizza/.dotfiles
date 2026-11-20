@@ -85,6 +85,7 @@
 
               # Copied, not symlinked: Spotlight and Launchpad skip symlinked apps.
               targets.darwin.copyApps.enable = true;
+              targets.darwin.copyApps.enableChecks = false;
               targets.darwin.linkApps.enable = false;
 
               home.packages = with pkgs; [
