@@ -124,8 +124,13 @@ clipboard.
 ./clean
 ```
 
-Collects garbage and drops past generations, then deduplicates identical store paths. It offers the
-docker prune at the end rather than just doing it — that one takes volumes with it.
+Each step carries on if the one before it fails, and the report at the end says what each one freed.
+
+- Nix: drops past generations (yours and, through sudo, root's), collects garbage and deduplicates the store.
+- Download caches: the nix tarball cache, uv, bun, npm and Yarn. Each costs one re-download, never a rebuild.
+- Bundles kept per nix environment under `~/.cache/<project>/bundle/<hash>-environment`: removes those untouched for
+  two weeks, keeping each project's newest.
+- Docker: offered rather than done, since the prune takes volumes with it.
 
 ## Further reading
 
