@@ -36,6 +36,7 @@ WORKTREES = Path.home() / "Code/worktrees/lookout"  # Where the `worktrees` skil
 BASECAMP_PROJECT = "48558737"  # CDP: Unified memberships
 CARD_TABLES = {"10216489481": "Multi-funding scheme", "10345002758": "Card Table 2"}
 KEIRAN_IN_BASECAMP = 32600820
+KEIRAN_ON_GITHUB = "kizza"
 MANAGER = os.environ.get("WORKFLOW_MANAGER", "manager")  # The session's `--name`, as ListAgents shows it
 
 CLAUDE_SESSIONS = Path.home() / ".claude/sessions"
@@ -103,7 +104,7 @@ def wake_verb() -> int:
 def status() -> int:
     state = load_state()
     print(f"last tick     {state.get('gathered_at', 'never')}")
-    for collection in ("pull_requests", "review_requests", "cards", "worktrees", "sessions", "annotations", "review_windows"):
+    for collection in ("pull_requests", "review_requests", "reviews", "cards", "worktrees", "sessions", "annotations", "review_windows"):
         print(f"  {collection:16} {len(state.get(collection, []))}")
     print(f"  {'remarks':16} {sum(state.get('remarks', {}).values())}")
     if LAST_CHANGE_FILE.exists():
@@ -123,6 +124,7 @@ def gather(previous: dict) -> dict:
         "gathered_at": now(),
         "pull_requests": [pull_request(listing, known) for listing in authored_pull_requests()],
         "review_requests": [pull_request(listing, known) for listing in review_requested_pull_requests()],
+        "reviews": reviews(),
         "cards": cards_assigned_to_keiran(),
         "worktrees": worktree_list,
         "sessions": sessions(),
@@ -148,6 +150,20 @@ def review_requested_pull_requests() -> list[dict]:
 def open_pull_requests(search: str) -> list[dict]:
     since = (datetime.now(timezone.utc) - timedelta(days=PULL_REQUEST_AGE_DAYS)).date().isoformat()
     return json.loads(run("gh", "pr", "list", "--search", f"{search} updated:>={since}", "--state", "open", "--limit", "100", "--json", PULL_REQUEST_FIELDS, cwd=REPOSITORY))
+
+
+def reviews() -> list[dict]:
+    """Every pull request with a review worktree, followed until the manager clears it. His first review takes it off
+    `user-review-requested`, so an approval or a merge after a comment would otherwise never be seen."""
+    found = []
+    for worktree in sorted(WORKTREES.glob("pr-*")):
+        number = worktree.name.removeprefix("pr-")
+        if not number.isdigit():
+            continue
+        view = json.loads(run("gh", "pr", "view", number, "--json", "number,title,state,latestReviews", cwd=REPOSITORY))
+        his = [review["state"] for review in view["latestReviews"] if (review.get("author") or {}).get("login") == KEIRAN_ON_GITHUB]
+        found.append({"number": view["number"], "title": view["title"], "state": view["state"], "his_review": his[0] if his else ""})
+    return found
 
 
 def pull_request(listing: dict, known: dict) -> dict:
@@ -291,6 +307,7 @@ def changes(before: dict, after: dict) -> list[str]:
     lines = []
     lines += collection_changes("PR", before["pull_requests"], after["pull_requests"], "number", pull_request_label, ignore=("updated_at",))
     lines += collection_changes("review request", before["review_requests"], after["review_requests"], "number", pull_request_label, ignore=("updated_at",))
+    lines += collection_changes("review", before.get("reviews", []), after["reviews"], "number", pull_request_label)
     lines += collection_changes("card", before["cards"], after["cards"], "id", lambda card: card["title"])
     lines += collection_changes("worktree", before["worktrees"], after["worktrees"], "path", lambda worktree: Path(worktree["path"]).name)
     lines += collection_changes("session", before["sessions"], after["sessions"], "name", lambda session: session["name"])

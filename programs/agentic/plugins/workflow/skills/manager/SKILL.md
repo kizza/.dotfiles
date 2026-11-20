@@ -46,8 +46,9 @@ command line shows when the watcher last ran and what it last saw.
 
 - `~/.config/workflow/last-change.md` — what moved since the last tick, one line each
 - `~/.config/workflow/state.json` — the world as it stands: `pull_requests` (theirs, last 30 days, with
-  review and comment counts and CI), `review_requests` (named, not via a team), `cards` (assigned to them,
-  not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations`
+  review and comment counts and CI), `review_requests` (named, not via a team), `reviews` (every
+  `pr-<number>` review worktree, with the pull request's state and their own latest review, until it is
+  cleared), `cards` (assigned to them, not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations`
   (stage per worktree), `remarks` (count per worktree), `review_windows`
 
 Read the comments themselves only for a pull request the change names, with `gh pr view $N --json
@@ -113,9 +114,10 @@ yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/
 it is no longer only a review: ask before clearing.
 
 The approval has to be theirs. `latestReviews` must carry their own login as `APPROVED`; a colleague's
-approval does not count. When a request drops off `user-review-requested:@me`, it has either merged or been
-reviewed by them, so check which it was before clearing. Some windows are stale but not finished, because they
-may be asked again:
+approval does not count. A request drops off `user-review-requested:@me` at their first review, so an
+approval after a comment never shows there. `reviews` follows it instead: a `review` line moving `state` to
+`MERGED` or `his_review` to `APPROVED` is the signal to clear. Some windows are stale but not finished,
+because they may be asked again:
 - the pull request was closed unmerged
 - their review was a comment or a request for changes
 
