@@ -11,8 +11,8 @@ description: >
 
 **This is context, not a pipeline.** It does not run a review — it tells you how to do one, and hands you
 the lens to read the change through. Load it, take what the change warrants, and then review in this
-conversation. Reach for agents only for the correctness pass, which is always forked, and where a change is
-genuinely too big for one context.
+conversation. Reach for agents only for the correctness pass and the deflation, which are always forked, and
+where a change is genuinely too big for one context.
 
 Read `README.md` first for the intent: why review is split into lenses, why the reviewer never edits, and
 how findings reach `.remarks/`.
@@ -108,7 +108,30 @@ inferred from naming, and discarded below 70. Two lenses flagging one line from 
 findings; two flagging the same thing are one. If the fork did not return, say so in the report; a review
 without a correctness pass is reported as one.
 
-**8. Write each surviving finding as a remark** against the file and line it concerns:
+**8. Deflate before anything is written.** A first read finds more than is worth the author's time. Fork an
+**adversarial** subagent (`Agent`, fresh context) whose job is to disprove each finding: state it as a
+failure, the input and the wrong result, then read the code that would stop that failure. A pass with no
+findings above the bar skips this.
+
+Hand it the diff, the worktree and the findings: each one's `file:line` and claim, never the reasoning
+behind it, so it does not inherit the case for it. Give its brief the verbatim line from step 6 as well;
+findings are made of the words a review skill triggers on. A finding is kept only when all of these hold:
+
+- **Concrete.** It can be written as an input and the wrong result it produces, or as an insight that
+  changes how this or later work is built. A finding that cannot be stated that way drops here.
+- **Disproved by reading, not argued.** It looked in the worktree for the guard, the scope or the spec that
+  would stop the failure, and did not find one.
+- **This change's.** Introduced here, and not already answered by the diff, the author's own description or
+  a neighbouring change in the series.
+- **Worth the round trip.** Not style, naming or a "could also" that `references/confidence.md` already
+  excludes, or that the author's own standard lets pass.
+
+In doubt, it drops. It returns each finding as *keep*, *for later* or *drop*, with one line of why. Expect
+most to drop: six findings becoming one or two is the usual shape, and a pass that keeps nearly everything
+was not trying. Only *keep* goes on to the next step; *for later* and *drop* go in the report, one line
+each, so a reader can pull one back.
+
+**9. Write each surviving finding as a remark** against the file and line it concerns:
 
 ```bash
 remarks add path/to/file.rb:42 <<'EOF'
@@ -120,7 +143,7 @@ Open a refinement with `Consider:` so the author knows it is offered, and a rema
 a fine outcome for it. On a branch of more than one commit, end the remark with the commit that introduced
 the line — `Fold into <sha>.` — so the fix lands in that commit rather than on the end.
 
-**9. Report**, in this order:
+**10. Report**, in this order:
 
 1. **The reading** — the outcome, where it sits, the decisions and the concepts introduced, from step 3.
    Short; it is the frame, not the review.
@@ -128,8 +151,10 @@ the line — `Fold into <sha>.` — so the fix lands in that commit rather than 
    reason. Lead with it.
 3. **Oversights**, then **risks**, then **refinements** — each as `file:line` and one line, the lens that
    found it in brackets.
-4. **The lenses run and skipped**, including whether `/code-review` ran and at what effort, and the count of
-   remarks written. `remarks list` now holds them.
+4. **For later**, then **dropped** — one line each, with the deflation's reason, so a reader can pull one
+   back.
+5. **The lenses run and skipped**, including whether `/code-review` ran and at what effort, kept against
+   found from the deflation, and the count of remarks written. `remarks list` now holds them.
 
 A clean pass is reported as a clean pass: the reading, the verdict, and what was checked. Nothing to say is
 the good outcome, not a review that found nothing to say.
@@ -140,9 +165,9 @@ the good outcome, not a review that found nothing to say.
   applying them is a separate turn through the `remarks` skill. The one exception is a pending review the
   human asks for, which publishes nothing (`references/pending-review.md`).
 - **Never loop.** One pass per lens. Re-reviewing after fixes is a new review, asked for by a human.
-- **Never fan out by default.** The correctness fork is the one standing exception. Beyond it, the expense
-  of a review is agents re-reading the same diff: one context reading carefully beats four contexts reading
-  the same thing shallowly, and it is the common case.
+- **Never fan out by default.** The correctness fork and the deflation are the two standing exceptions.
+  Beyond them, the expense of a review is agents re-reading the same diff: one context reading carefully
+  beats four contexts reading the same thing shallowly, and it is the common case.
 - **Never let a brief spawn a reviewer.** Review skills trigger on the words a review brief is made of, so
   a lens that re-invokes one cascades. That is what the verbatim line in step 6 is for.
 - **Never skip the correctness pass silently.** If `/code-review` could not run, the report says so.
