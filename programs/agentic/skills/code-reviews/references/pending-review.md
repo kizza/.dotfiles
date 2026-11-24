@@ -65,13 +65,31 @@ They write their own words around it, unquoted, before submitting.
 
 ## Writing the comments
 
-Quote every line with `> `, blank lines and code blocks included, so the whole comment reads as one quote:
+Every comment is a draft in a pending review, never published. Add it to the pull request's pending review
+if one exists; otherwise create one (steps 1 and 2 above).
+
+A comment is a helpful, succinct suggestion for the human to take or leave. When they use one, they usually
+write their own words below it, unquoted, and submit. So write the quote for them to build on, not as the
+final word.
+
+The quote is the whole comment. Quote every line with `> `, blank lines and code blocks included, and write
+nothing outside it:
 
 ```markdown
 > `Claim#total` sums lines across every company.
 >
 > Scoping it to `company_id` fixes it.
 ```
+
+The chevron is the only sign of where the comment came from. Never write any of these, inside the quote or
+out:
+
+- a label or severity, such as `**Oversight:**` or `[refinement]`
+- an icon or emoji, such as 🤖
+- who or what wrote it, such as "Agent review:", "The reviewer found…" or "Claude suggests"
+- a heading, a sign-off or a `suggestion` block
+
+The review's own top-level body stays empty. One finding is one comment, on the line it is about.
 
 Keep it short: the claim and what it costs, with the fix when it is one line. They edit before they submit,
 so a comment that says too little is better than one that says too much.

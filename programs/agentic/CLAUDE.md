@@ -102,6 +102,10 @@ rules: which changes belong in which commit.
   review, even a reply to Copilot or to another agent. The human edits around it and submits.
 - **Always quote with a chevron.** Every line written starts with `> `, so it reads as agent content, not the
   human's. Whatever the human adds around it stays unquoted.
+- **Always a draft, appended.** Add to the pull request's pending review if one exists, or create one if not.
+  Each comment is a helpful, succinct suggestion; when the human uses one, they add their own words below it.
+- **The quote is the whole comment.** It has no label, severity, icon or attribution, and never names an agent or
+  reviewer. For example, `> \`Claim#total\` sums lines across every company.` and nothing more.
 
 Documented in full in the `code-reviews` skill's `references/pending-review.md` — read it before writing
 anything on a pull request.
