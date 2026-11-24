@@ -39,6 +39,7 @@ in
     enable = true;
     config = {
       ProgramArguments = [ "${workflow-state}/bin/workflow-state" "tick" ];
+      EnvironmentVariables.NODE_EXTRA_CA_CERTS = "/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt";
       StartInterval = 300;
       RunAtLoad = true;
       StandardOutPath = logFile;
