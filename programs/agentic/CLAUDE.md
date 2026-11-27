@@ -61,6 +61,8 @@ These apply in every project, in addition to any project-level `CLAUDE.md`.
   parsed to see which branch runs, it is a branch and wants the guard.
 - **Flatten nesting.** Exit cases first, then the body at the method's own indentation. Avoid inverted
   conditions that read backwards.
+- **A method of one guard clause and one line is two lines.** No blank line between them; the blank line
+  after a guard is for a longer body.
 
 ## Comments
 

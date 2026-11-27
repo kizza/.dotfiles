@@ -51,6 +51,9 @@ Push the branch (--force-with-lease only!) and create a pull request for the fin
 
   Use the full SHA of the pushed branch head (`git rev-parse HEAD`, after the push), never a branch name,
   so the link survives later commits. Where the reader should see the lines without clicking, put the bare
+  While the draft sits in a stack that is still being rebased, name new code by file and method and link
+  only code on `main`; pin head-SHA links once, when it is marked ready. Every force-push otherwise means
+  rewriting the description.
   permalink on a line of its own beneath the sentence as well — GitHub renders that as an inline snippet,
   and does not for a link under text.
 

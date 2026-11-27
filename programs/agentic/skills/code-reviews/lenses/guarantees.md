@@ -71,6 +71,10 @@ separate them**. A finding without those three is a guess.
 - Read-then-write with no lock and no unique constraint, where two processes can interleave.
 - A transaction whose scope does not cover everything that must succeed or fail together — or one that
   covers an HTTP call, a job enqueue or a mail delivery, which will not roll back.
+- A step that raises part way: name what is already committed, enqueued or marked (a status moved on),
+  what follow-up is now skipped, and whether a retry recovers or exits because the state already moved.
+- A writer that assigns ownership (a foreign key, a link, a status) over records some other evidence
+  already claims. Check what else establishes that ownership, and whether this write respects it.
 - Work enqueued inside a transaction: the job can start before the commit lands and find nothing.
 - `after_commit` versus `after_save`, and which one the change actually needs.
 - Lock ordering that differs between two paths — the deadlock is not visible in either one alone.
@@ -79,6 +83,9 @@ separate them**. A finding without those three is a guess.
 
 - A query shape with no index to serve it, or one whose leading column the predicate does not use.
 - A query added inside a loop or a serialiser — N+1 — or an eager load dropped so an existing one returns.
+- A preload that covers the association it names but not the one the callee reads next: a batched
+  price whose `product` a predicate then reads, a scheme whose `tax` runs a `find_by`. Follow each
+  per-element call two levels down, unchanged methods included, and name every query it makes.
 - An unscoped load where the collection grows without bound. `find_each` against `each`, `pluck` against
   loading records.
 - Tenant, account or organisation scoping missing from a new query path.

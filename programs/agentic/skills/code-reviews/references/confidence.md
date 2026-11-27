@@ -20,7 +20,7 @@ up.** Score every finding before it becomes a remark.
 | **0** | Does not survive scrutiny, or the line was not touched by this change. | Discard |
 | **25** | Might be real. Could not verify it from the code in front of you. | Discard |
 | **50** | Verified, but a nitpick, or unlikely to matter against the rest of the change. | Discard |
-| **70** | Verified and real. Has a workaround, or needs an edge case to bite. | Remark |
+| **70** | Verified and real. Has a workaround, needs an edge case to bite, or sits in a method this change adds that no caller reaches yet. | Remark |
 | **75** | Double-checked. Likely to be hit. Directly affects behaviour, or a rule in `CLAUDE.md`/`REVIEW.md` names it. | Remark |
 | **100** | Certain, with the evidence to prove it. | Remark |
 
@@ -59,7 +59,19 @@ Score these 0 whatever they look like:
 - **Tidy-up presented as risk.** A stale step name, a commit that could be split, a comment that could move.
   Worth a refinement if quick and unambiguous; never a risk.
 - **General quality wishes.** "Could use more tests", "consider logging here", "might want error handling."
-  Opinions. If a specific requirement demands it, that is a spec finding with a source behind it.
+  Opinions. If a specific requirement demands it, that is a spec finding with a source behind it. Specs are
+  written to the threshold the change needs, not exhaustively. The exception is a bug fix whose regression
+  example would pass without the fix: name the example, and it scores like any other defect.
+- **Spelling is the exception to pedantry.** A misspelt word in a comment, a spec description or copy is a
+  quick fix the author always takes. Batch them in one refinement.
+- **The reviewer's own style on someone else's code.** Read the author and the file first: a file written
+  tersely is the standard there. A rule from the reviewer's own instructions (guard over ternary, comment
+  wording, hash shorthand) is not a finding on a short, clear line. Where a line is plainly out of keeping
+  with its own file, it can be a comment prefixed `Nit:`.
+- **Behaviour no one can reach yet, in a feature still being built.** A flow nothing links to yet, or what
+  happens once a flag that is on for no company is turned on months from now. That is missing behaviour,
+  not a defect: a defect in the lines the change adds still scores, reachable or not (the 70 row), and a flag
+  the change itself is about to turn on is read in both states.
 - **Anything already said.** Check `remarks list` before writing: a remark already standing on that line
   does not need a second voice.
 

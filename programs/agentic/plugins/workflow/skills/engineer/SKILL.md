@@ -38,6 +38,11 @@ if it is worth a slice of its own, a note the manager can hand to product. Not a
 - Commits through the **`commit`** skill, as the history the brief's *Shape* promised. Commit as you go;
   a branch is not a PR. Fold mistakes into the commit that owns them — the **`cherry-rebase`** skill —
   rather than stacking fixes on the end.
+- After a context compaction, load `commit` and `test-clarity` again before the next commit, fold or
+  reword. A summary keeps what was decided, not the rules it was decided under.
+- Before *ready* and before every push, run the specs that reach each public method the branch
+  changed — grep `spec/` for the method and for its callers — not only the specs the branch touched.
+  Main's N+1 request specs are the ones a commit's own specs never reach. A push waits for that run.
 
 ## Ready
 

@@ -40,6 +40,7 @@ are not risks, and a review that presents them as risks is read as pedantry and 
 | `lenses/alignment.md` | Reading for whether new concepts, types and assumptions line up with their neighbours |
 | `lenses/guarantees.md` | Reading for what a primitive promises and where the code over-trusts it |
 | `lenses/adversarial.md` | Reading for what the change displaces: shadowing, types, side effects, untested outcomes |
+| `lenses/counterexample.md` | Reading for the input that breaks what the change adds: write paths, transitions, failure part way |
 | `lenses/spec.md` | Reading for whether it builds what was asked |
 | `lenses/history.md` | Reading a multi-commit branch as a series, commit by commit |
 | `references/pull-request.md` | The target is a pull request, or a branch that is not yours |
@@ -65,17 +66,21 @@ late, which is why it gets skipped when it is left to the end: fork it first, wi
 collect it in step 7. The brief, with the effort and the target filled in:
 
 > Invoke the `code-review` skill through the Skill tool with the arguments `<effort> <target>` — nothing
-> else, no review of your own. Wait for its findings, then return them verbatim: every finding as
-> `file:line`, the claim, and the verification it gave. Return "no findings" if it found none. Do not
-> invoke any other review skill and do not spawn agents.
+> else, no review of your own. The tree under review is `<absolute worktree path>`: run git there with
+> `git -C`, read files under it, and never review the directory you were started in. Wait for its
+> findings, then return them verbatim: every finding as `file:line`, the claim, and the verification it
+> gave. Return "no findings" if it found none. Do not invoke any other review skill and do not spawn agents.
 
-Effort is `high` for anything with behaviour in it, `medium` for a rename or a copy change. The verbatim
+Effort is `high` for anything with behaviour in it, `medium` for a rename or a copy change. The fork does
+not inherit a worktree: without the path it reviews whatever checkout its cwd lands in. The verbatim
 no-invoke line in step 6 is for lens agents; this fork is the one agent that is meant to invoke it.
 
 **5. Choose the remaining lenses, and say which and why** in one line before starting. Choose by what the
 change is, not by habit — an unwanted lens costs attention and returns noise:
 
 - **Expression** — almost always. Cheap, and it is the house standard.
+- **Counterexample** — any change with behaviour in it. It builds the record and call sequence that break
+  the new code, following callers and callees out of the diff.
 - **Alignment** — whenever the intent reading lists a concept introduced or an assumption made, which is
   nearly every change that is not a pure fix. It is the lens that finds the neighbour the diff cannot show.
 - **Guarantees** — new or changed models, migrations, queries, collections, times, money, background jobs,
@@ -125,11 +130,24 @@ findings are made of the words a review skill triggers on. A finding is kept onl
   a neighbouring change in the series.
 - **Worth the round trip.** Not style, naming or a "could also" that `references/confidence.md` already
   excludes, or that the author's own standard lets pass.
+- **Untested is not wrong.** A spec that stays green when a line is mutated is not a finding by itself;
+  specs are written to the threshold the change needs. It is kept only when the description or a commit
+  body claims the behaviour that line provides, and the comment quotes that claim.
 
-In doubt, it drops. It returns each finding as *keep*, *for later* or *drop*, with one line of why. Expect
-most to drop: six findings becoming one or two is the usual shape, and a pass that keeps nearly everything
-was not trying. Only *keep* goes on to the next step; *for later* and *drop* go in the report, one line
-each, so a reader can pull one back.
+Two reasons are never enough to drop a defect in a method or path this change adds:
+
+- **Nothing reaches it yet.** The next slice is its caller. A new public method that raises on a nil it
+  accepts, or a validation that writes, is this change's defect today.
+- **Something repairs it later.** A sweep, a nightly job or a later statement that eventually corrects
+  the state does not excuse the step this change meant to take and skips. Keep it, and name the repair
+  in the remark.
+
+What does drop: a race between two processes the code gives no reason to expect, an input no caller can
+send, a deploy window, and a shape a consumer outside the diff might want. Those are the findings the
+author declines. In doubt between those and a defect in the change's own lines, it keeps. It returns
+each finding as *keep*, *for later* or *drop*, with one line of why. *For later* is for insight about code
+the change does not own, never a defect in its own lines. Only *keep* goes on to the next step; *for
+later* and *drop* go in the report, one line each, so a reader can pull one back.
 
 **9. Write each surviving finding as a remark** against the file and line it concerns:
 

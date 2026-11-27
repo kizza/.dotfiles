@@ -52,6 +52,9 @@ sibling column with the same role on another model.
   locale keys, a bespoke query beside the query class that holds its siblings, a join table without the
   model its siblings have.
 - A deviation from a pattern the same file or module establishes. Cite the line that establishes it.
+- A method added to a shared model to serve another model's need, with fewer than three callers outside
+  it. The work belongs with the model that asks, such as a concern on the association. A method named for
+  its host rather than for the argument it takes (`<host>_*_for(x)`) is the same smell.
 
 ## Method
 

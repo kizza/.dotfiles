@@ -91,8 +91,11 @@ out:
 
 The review's own top-level body stays empty. One finding is one comment, on the line it is about.
 
-Keep it short: the claim and what it costs, with the fix when it is one line. They edit before they submit,
-so a comment that says too little is better than one that says too much.
+Keep it short, one or two sentences: the mechanism in a clause, then the suggestion, often as a question
+("Could … ?"). State it plainly, with no "might" or "not blocking". They add their own unquoted line saying
+how much it matters, or post it as it stands. A matter of taste is prefixed `Nit:`, as in
+`> Nit: a guard could read more clearly than this ternary.` They edit before they submit, so a comment that
+says too little is better than one that says too much.
 
 Link every file, class or method a comment names elsewhere in the repository, so it can be clicked
 through: a GitHub URL on `main`, at the line or range, such as

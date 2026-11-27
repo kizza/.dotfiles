@@ -71,6 +71,9 @@ same lenses run, with three differences:
 - **The intent is the pull request.** There is no brief. The description, the linked card and the commit
   messages are what the *spec* lens reads against, and a description that does not say what the change
   is for is itself the first finding.
+- **Copilot's threads are a check on this review, never an input to it.** Read them after the lenses. Each
+  one that holds and the lenses did not find is a miss: name it in the briefing with the lens that should
+  have caught it, so the miss can be traced. Its fix still goes in the comments like any other finding.
 - **The output is a briefing, not remarks.** The branch is not the team's to annotate. Leave in the
   window, in the `code-reviews` report order: the intent reading — what the author is going for, where it
   sits, the decisions made and the concepts introduced; the verdict; the oversights, risks and refinements,
@@ -86,8 +89,10 @@ same lenses run, with three differences:
 Hand its fork their recent remarks (§2) as well, so *worth the round trip* is judged by what they let pass
 rather than by a generic standard. The briefing is then rewritten around what survived:
 
-- **comments for this pull request**: the kept findings, each drafted as the human would write it
-- **for later**: insights worth having that are not this pull request's to raise; never a comment
+- **comments for this pull request**: the kept findings, each drafted as the human would write it. Zero is
+  the usual count and two is a lot; a third needs a reason
+- **for later**: about lines or flows outside this pull request; never a comment. A real point on its own
+  `+` lines is kept or dropped, never deferred for being small
 - **dropped**: one line each, with the reason, so the human can pull one back
 
 Then `SendMessage` the manager one line: briefing ready, the verdict, the oversights and risks kept, and
