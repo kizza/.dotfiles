@@ -57,6 +57,17 @@ Work a caller does not expect from the call it makes.
 - A global changed: `Current`, a class-level setting, `ENV`, `I18n.locale`, `Time.zone`. These are not
   restored on every path out.
 
+## Transitions and write paths
+
+A guard is only as good as the paths that reach it.
+
+- For each guard, validation or derived value the change adds, list every write that reaches the state:
+  `<assoc>_ids=`, `<<`, `delete` (no destroy callbacks) against `destroy`, the join model directly, a form
+  with its own checks, and `valid?` on its own (an `_ids=` on a persisted record saves at once).
+- On reassignment, check the guard against the owner it leaves (`*_in_database`), not only the new one.
+- Walk create, move, remove the last child, cancel and reopen. What does the other side still hold?
+- Aggregate over a mixed collection, where some elements take each branch, and check the total.
+
 ## Untested outcomes
 
 The specs pass. The question is what they never asked.

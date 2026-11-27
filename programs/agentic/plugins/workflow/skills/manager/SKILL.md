@@ -67,12 +67,14 @@ change file, or one whose changes are all noise, says so in one line and ends.
 | reviewer returned remarks | `SendMessage` the engineer: address them, say when done |
 | reviewer returned clean, or the second pass is done | tell the human it is ready for them, with the branch, the brief and the reviewer's tally |
 | the human said push | `SendMessage` the engineer: run the `pr` skill; set the stage to *in PR* |
-| CI red | `SendMessage` the engineer with what failed; nothing else |
-| comments or a review landed on the PR — Copilot, a colleague, anyone | stage back to *in flight*; `SendMessage` the session in that worktree (below) with the comments verbatim: *feedback*, address it |
+| CI red | check `~/.config/workflow/known-flakes.md` first: a listed spec failing on main too is noted, not relayed. Otherwise `SendMessage` the engineer with what failed; nothing else. A spec that fails on main a second time is added to the list |
+| the base moves under an engineer whose worktree has no commits | nothing to the engineer; it has no work to rebase. Tell it once, when the base it builds on is ready |
+| comments or a review landed on the PR — Copilot, a colleague, anyone | stage back to *in flight*; `SendMessage` the session in that worktree (below) with the comments verbatim: *feedback*, address it. Say which themes the human decided and which only a reviewer judged. A Copilot finding the reviewer did not raise is a miss: note it for the session retro |
 | engineer said *feedback addressed* | fork the **reviewer** for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
 | engineer said *pushed* after feedback | stage *in PR*; tell the human: pushed, replies waiting in its window |
 | remarks appeared on a branch in PR | the human has been in; stage back to *in flight*, `SendMessage` the engineer: address them and push |
-| PR merged or closed | stage *done*; write the outcome line; ask the human before removing the worktree |
+| PR merged or closed | stage *done*; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
+| a reviewer or engineer reported *for later* items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
 
 The outcome line is the measurement of the proposal: commits landed against the commits the brief
 shaped, reviewer passes, whether the slice widened (the brief's log says), days in flight. One line,
