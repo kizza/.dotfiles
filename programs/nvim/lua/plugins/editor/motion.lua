@@ -12,9 +12,23 @@ return {
   {
     "tpope/vim-commentary",
     event = "VeryLazy",
-    init = function(_, opts)
+    init = function()
       vim.cmd("autocmd FileType monkey-c setlocal commentstring=//%s")
     end
+  },
+  {
+    "JoosepAlviste/nvim-ts-context-commentstring",
+    ft = { "javascriptreact", "typescriptreact" },
+    dependencies = { "nvim-treesitter/nvim-treesitter", "tpope/vim-commentary" },
+    init = function()
+      vim.g.skip_ts_context_commentstring_module = true
+    end,
+    config = function()
+      -- Its vim-commentary integration updates commentstring when gc/gcc is invoked.
+      require("ts_context_commentstring").setup({ enable_autocmd = false })
+      -- FileType has already fired for the buffer that loaded this plugin.
+      require("ts_context_commentstring.internal").setup_buffer(vim.api.nvim_get_current_buf())
+    end,
   },
   {
     "vim-scripts/ReplaceWithRegister",
@@ -30,18 +44,6 @@ return {
   { "kana/vim-textobj-lastpat", dependencies = { "kana/vim-textobj-user" }, event = "VeryLazy" },  -- Support custom textobjectx
   { "kana/vim-textobj-indent",  dependencies = { "kana/vim-textobj-user" }, event = "VeryLazy" },  -- A nice indent one
   { "kizza/vim-textobj-block",  dependencies = { "kana/vim-textobj-user" }, event = "VeryLazy", }, -- Custom dirctional indent and block
-  -- {
-  --   -- Update comment string within contexts
-  --   "JoosepAlviste/nvim-ts-context-commentstring",
-  --   enabled = false,
-  --   event = "VeryLazy",
-  --   init = function()
-  --     vim.g.skip_ts_context_commentstring_module = true
-  --   end,
-  --   config = function(_, opts)
-  --     require("ts_context_commentstring").setup(opts)
-  --   end
-  -- },
   {
     -- Magical "auto" increments of selection based on treesitter scopes
     "RRethy/nvim-treesitter-textsubjects",
