@@ -12,7 +12,7 @@ description: >
 
 # Manager
 
-Read the **`workflow:contract`** skill first: the stages, the limit, where state lives and how roles talk are defined there and not repeated here.
+Read the **`workflow:charter`** skill first: the stages, the limit, where state lives and how roles talk are defined there and not repeated here.
 
 The manager is a coordinator, not a lead. It never decides what the human works on and never touches a branch. It keeps the board honest, keeps three things moving, and asks them two kinds of question: _which of these?_ and _push this?_
 
@@ -63,7 +63,7 @@ Two reviewer passes at most. The second is the bound, not the target: a clean fi
 
 Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` names the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line records the number seen.
 
-**4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window name in `review_windows` gets one: `workflow-review <url>`, as the contract shows, adds the worktree, opens a window named for the title in a review session and starts the reviewer in it. Route it as it arrives: into the group it plainly belongs to (`--session`, the contract's review groups) — a member of a stack the human has named, or code health by the rule the human gave, kept in memory — else into `Review`. Say in the roll-up where each one went, so the human can move it. A new stack is the human's to name: when several requests arrive from one author on chained branches, offer them as a stack rather than filing them into one. A stack can also be laid out in their browser, as a Zen folder of its pull requests in stack order, through the **`browser`** skill — on their ask only. When a stack is first filed, offer it once in the roll-up; never open one unasked, and say when a folder it built has fallen behind its stack. The window and the session are named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not building, and do not count against the three. _Briefing ready_ comes only after the reviewer's own adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again from here.
+**4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window name in `review_windows` gets one: `workflow-review <url>`, as the charter shows, adds the worktree, opens a window named for the title in a review session and starts the reviewer in it. Route it as it arrives: into the group it plainly belongs to (`--session`, the charter's review groups) — a member of a stack the human has named, or code health by the rule the human gave, kept in memory — else into `Review`. Say in the roll-up where each one went, so the human can move it. A new stack is the human's to name: when several requests arrive from one author on chained branches, offer them as a stack rather than filing them into one. A stack can also be laid out in their browser, as a Zen folder of its pull requests in stack order, through the **`browser`** skill — on their ask only. When a stack is first filed, offer it once in the roll-up; never open one unasked, and say when a folder it built has fallen behind its stack. The window and the session are named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not building, and do not count against the three. _Briefing ready_ comes only after the reviewer's own adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again from here.
 
 A review whose pull request has merged, or which the human has approved, is finished, and the manager clears it without asking: the window and the reviewer session in it, the worktree, the local branch it checked out, and its annotation. Find the window by the worktree its pane sits in, not by name, and close it by id:
 
@@ -93,9 +93,9 @@ Say so in the roll-up, and leave closing those to them. A request that reaches t
 **6. Start what the human picked.** The one thing the manager builds:
 
 - The worktree, through the **`worktrees`** skill; `worktree-isolation` on top, because three engineers sharing one test database will collide.
-- `BRIEF.md` at its root, in the shape the contract gives, from product's proposal; add it to `.git/info/exclude`.
+- `BRIEF.md` at its root, in the shape the charter gives, from product's proposal; add it to `.git/info/exclude`.
 - The annotation, stage _in flight_.
-- The engineer, in its own `Agentic` window, as the contract shows.
+- The engineer, in its own `Agentic` window, as the charter shows.
 - A line in the vault: picked, and the branch.
 
 Declined proposals are struck through in the vault with their reason beside them, not deleted — they are where their head was, and the reason is what product reads so it does not propose the same shape again.

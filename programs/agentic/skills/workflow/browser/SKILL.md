@@ -39,7 +39,7 @@ something to improvise from here.
 
 ## A review stack
 
-The folder mirrors the stack's review session, `Review · <stack>` (the review groups in `workflow:contract`), so
+The folder mirrors the stack's review session, `Review · <stack>` (the review groups in `workflow:charter`), so
 the browser and tmux read in the same order:
 
 - **Label:** the stack's name alone, without `Review · `: the sidebar is narrow.

@@ -11,7 +11,7 @@ description: >
 
 # Retro
 
-Read the **`workflow:contract`** skill first, and `remarks-retro` second — its six failure modes are the diagnosis this role runs, on one correction instead of a month of them.
+Read the **`workflow:charter`** skill first, and `remarks-retro` second — its six failure modes are the diagnosis this role runs, on one correction instead of a month of them.
 
 The leaf is a branch, and a correction left there gets made again on the next one. This role exists so that saying it once, from wherever the human is standing, lands it in the mechanics.
 
@@ -27,7 +27,7 @@ Every correction has exactly one place it belongs, and the test is _who would ha
 | --- | --- |
 | how a commit, PR, test or review is made | that **craft skill** — `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks` |
 | what a role reads, produces, or hands over | that **role skill** in this plugin, `skills/<role>/` |
-| a stage, a gate, the limit, where state lives | the **contract**, `skills/contract/SKILL.md` |
+| a stage, a gate, the limit, where state lives | the **charter**, `skills/charter/SKILL.md` |
 | what "valuable" means, or where the piles are | the effort note (`Effort*/<Effort>.md`) — which is theirs to edit, so say so and stop |
 | this repository's conventions | its `CLAUDE.md` or `REVIEW.md`, never a skill |
 | the words a skill triggers on | that skill's `description` — a routing fix, not a wording one |

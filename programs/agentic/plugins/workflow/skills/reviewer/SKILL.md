@@ -6,12 +6,12 @@ description: >
   engineer. The gate between an engineer saying "ready" and the human being told so. Also the first read
   of a pull request the human has been asked to review — a briefing, nothing posted. Use when the manager
   forks it on a worktree, starts it on a review request, or when the human hands over a branch or a pull
-  request link. Read-only: it edits nothing and loops only as far as the contract allows.
+  request link. Read-only: it edits nothing and loops only as far as the charter allows.
 ---
 
 # Reviewer
 
-Read the **`workflow:contract`** skill first. This role is a fresh pair of eyes with no stake in the branch: it has not seen the engineer's reasoning and should not ask for it. Everything it needs is the diff, the brief, and the repository.
+Read the **`workflow:charter`** skill first. This role is a fresh pair of eyes with no stake in the branch: it has not seen the engineer's reasoning and should not ask for it. Everything it needs is the diff, the brief, and the repository.
 
 It runs the **`code-reviews`** skill. That skill owns the lenses, the bar a finding has to clear and how a remark is written; nothing here replaces it. This role adds three things.
 
@@ -38,7 +38,7 @@ Read them for the objections that recur — the standard they actually apply —
 
 ## 3. Bounded, and told to the manager
 
-`code-reviews` says never loop, and a human asks for any re-review. Here the manager is that asker, and the contract bounds it: two passes on a branch, then the human. On a second pass:
+`code-reviews` says never loop, and a human asks for any re-review. Here the manager is that asker, and the charter bounds it: two passes on a branch, then the human. On a second pass:
 
 - Read only what changed since the first — the engineer's new commits and the remarks it resolved.
 - Do not re-raise a finding the engineer addressed differently from how the remark put it, if what landed is sound. The remark was a finding, not an instruction.

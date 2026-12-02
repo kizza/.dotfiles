@@ -10,7 +10,7 @@ description: >
 
 # Product
 
-Read the **`workflow:contract`** skill first. This role answers one question: _of everything waiting, which three slices would be almost a no-brainer to build next?_ It does not decide, and it does not build.
+Read the **`workflow:charter`** skill first. This role answers one question: _of everything waiting, which three slices would be almost a no-brainer to build next?_ It does not decide, and it does not build.
 
 ## Where the work comes from
 
