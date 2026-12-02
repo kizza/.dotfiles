@@ -122,8 +122,9 @@ in
     package = edgePkgs.claude-code; # Use edge packages for latest
     skills = ./agentic/skills;
 
-    # Global instructions loaded in every project (~/.claude/CLAUDE.md)
-    context = ./agentic/CLAUDE.md;
+    # Global instructions loaded in every project. One `AGENTS.md` under `agentic/` serves every harness;
+    # this module writes it as `~/.claude/CLAUDE.md`, the name Claude Code reads.
+    context = ./agentic/AGENTS.md;
 
     # ~/.claude/settings.json — version-controlled here instead of hand-edited.
     # Note: this becomes a read-only store symlink, so future permission/hook

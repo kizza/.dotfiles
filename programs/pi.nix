@@ -6,9 +6,8 @@
     enable = true;
     package = edgePkgs.pi-coding-agent;
 
-    # The same global instructions Claude Code loads. pi reads the agent directory's `AGENTS.md` (or
-    # `CLAUDE.md`), so the one file under `agentic/` serves both; this writes it as `AGENTS.md`.
-    context = ./agentic/CLAUDE.md;
+    # The same global instructions Claude Code and opencode load, written as `~/.pi/agent/AGENTS.md`.
+    context = ./agentic/AGENTS.md;
 
     # settings.json is deliberately left to pi. `Ctrl+S` on `/model` and `/thinking` saves the
     # default there, and a store symlink would refuse the write — the opposite of what an agent still
