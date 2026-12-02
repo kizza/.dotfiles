@@ -47,13 +47,14 @@ Read the comments themselves only for a pull request the change names, with `gh 
 | engineer said _ready_ | fork the **reviewer**: an `Explore` subagent whose prompt opens `/workflow:reviewer <worktree path>`; log it in the brief |
 | reviewer returned remarks | `SendMessage` the engineer: address them, say when done |
 | reviewer returned clean, or the second pass is done | tell the human it is ready for them, with the branch, the brief and the reviewer's tally |
-| the human said push | `SendMessage` the engineer: run the `pr` skill; set the stage to _in PR_ |
+| the human asked for the branch on GitHub | `SendMessage` the engineer: the first push, through the `pr` skill; the stage stays _in flight_ |
+| a pull request's `draft` went false — the human marked it ready | stage _in review_ |
 | CI red | check `~/.config/workflow/known-flakes.md` first: a listed spec failing on main too is noted, not relayed. Otherwise `SendMessage` the engineer with what failed; nothing else. A spec that fails on main a second time is added to the list |
 | the base moves under an engineer whose worktree has no commits | nothing to the engineer; it has no work to rebase. Tell it once, when the base it builds on is ready |
-| comments or a review landed on the PR — Copilot, a colleague, anyone | stage back to _in flight_; `SendMessage` the session in that worktree (below) with the comments verbatim: _feedback_, address it. Say which themes the human decided and which only a reviewer judged. A Copilot finding the reviewer did not raise is a miss: note it for the session retro |
+| comments or a review landed on the PR — Copilot, a colleague, anyone | the stage stays where it is; `SendMessage` the session in that worktree (below) with the comments verbatim: _feedback_, address it. Say which themes the human decided and which only a reviewer judged. A Copilot finding the reviewer did not raise is a miss: note it for the session retro |
 | engineer said _feedback addressed_ | fork the **reviewer**, as above, for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
-| engineer said _pushed_ after feedback | stage _in PR_; tell the human: pushed, replies waiting in its window |
-| remarks appeared on a branch in PR | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
+| engineer said _pushed_ after feedback | tell the human: pushed, replies waiting in its window |
+| remarks appeared on a branch in review | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
 | PR merged or closed | stage _done_; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
 | a reviewer or engineer reported _for later_ items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
 
@@ -103,8 +104,8 @@ Declined proposals are struck through in the vault with their reason beside them
 **7. Roll up for them.** Close the tick with the board, short enough to read in passing:
 
 ```
-in flight  export-filter-values   in review, pass 1     · archived-empty-state   waiting on you: push?
-in PR      #412 retry on stale cache   CI green, 1 approval, 4 comments → engineer
+in flight  export-filter-values   reviewer, pass 1      · archived-empty-state   waiting on you: ready for review?
+in review  #412 retry on stale cache   CI green, 1 approval, 4 comments → engineer
 proposed   3 waiting since Tue
 reviews    #418 briefing ready, 2 of 5 kept · #420 reading · #402 merged, cleared · #405 you approved, cleared · #399 you commented, window stale
 needs you  2 tracker mentions (links)

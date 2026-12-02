@@ -1,6 +1,6 @@
 # Workflow
 
-A small team of Claude roles that takes work from a pile to a pull request, with you deciding only two things: **which slice to pick up**, and **when to push**. Everything between those runs on its own.
+A small team of Claude roles that takes work from a pile to a pull request, with you deciding only two things: **which slice to pick up**, and **when a pull request is ready for review**. Everything between those runs on its own, and keeps running once colleagues start commenting.
 
 The roles are skills, not agents. Each is a lens over the craft skills that already exist — `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `triage`, `worktrees` — saying who reads what, what they produce, and who they hand to. `skills/charter/` is the charter they all read first.
 
@@ -12,7 +12,7 @@ It is packaged as a Claude Code plugin, so the skills are `workflow:manager`, `w
 | --- | --- | --- |
 | **manager** | one long-lived named session, wherever you keep it, woken by `workflow-state` when something moved | the standup: reads the world the watcher gathered, moves what is in flight, keeps three slots, tells you what needs you |
 | **product** | a read-only subagent the manager forks when a slot is free | reads the piles and proposes three slices that are almost no-brainers |
-| **engineer** | one session per slice, in its own worktree and tmux window | brief → build → commits → ready → remarks addressed → PR |
+| **engineer** | one session per slice, in its own worktree and tmux window | brief → build → commits → ready → remarks addressed → draft → every round of feedback answered |
 | **reviewer** | a read-only subagent the manager forks when an engineer says ready; or a session per pull request you are asked to review, in the `Review` tmux session | reviews the team's branch against its brief and your own past remarks, as remarks, at most two passes; reviews a teammate's PR as a briefing you read in its window |
 | **retro** | on demand, from any session | takes one "this shouldn't happen again" to the one skill it belongs in |
 
@@ -31,11 +31,14 @@ in flight                   │            worktree + BRIEF.md + engineer window
    │  engineer builds       │
    │  reviewer passes (≤2)  │
    │  "ready for you"       │
+   │  you: push ────────────│            draft PR opens; CI runs; the engineer pushes from here on
+   │  you leave remarks ──→ │            engineer addresses, pushes
    ▼                        │
-   you: push ───────────────┘            gate 2
+   you: ready for review ───┘            gate 2
    ▼
-in PR                                    draft PR; CI and humans
-   │  you leave remarks ──→ back to in flight, engineer addresses, pushes
+in review                                colleagues and Copilot comment in rounds
+   │  each round ──→ engineer judges each comment, fixes what is right, rebases, pushes,
+   │                 drafts a reply to every one for you to submit
    ▼
 done                                     outcome line written beside the proposal
 ```
@@ -54,7 +57,7 @@ That is all: the `workflow-state` watcher (the manager skill's `scripts/state.py
 
 It also watches for pull requests you have been asked to review by name — a request to a team you belong to is left alone. Each one with no window yet gets a window named for its title in a `Review` session, in a worktree of that branch, with a reviewer reading it (`workflow-review`, the manager skill's `scripts/review.sh`). By the time you look, the briefing is waiting, already argued down by an adversarial second pass to what is worth raising: what it does, the risks that survived, the questions to ask, the comments worth posting, and a line for each finding dropped. Nothing is posted; you do that.
 
-Comments on your own pull requests — Copilot's, a colleague's — go to whichever session sits in that branch's worktree, whether this workflow started it or you did. The engineer addresses them, the reviewer takes one more pass, the branch is rebased and pushed, and the replies to paste wait in the engineer's window.
+Comments on your own pull requests — Copilot's, a colleague's — go to whichever session sits in that branch's worktree, whether this workflow started it or you did. The engineer judges each one, changes what a right one asks, the reviewer takes one more pass, the branch is rebased and pushed, and a reply to every comment waits in a pending review for you to finish and submit.
 
 ## Where things are
 
