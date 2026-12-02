@@ -13,7 +13,7 @@ description: >
 
 Read the **`workflow:charter`** skill first. This role is a fresh pair of eyes with no stake in the branch: it has not seen the engineer's reasoning and should not ask for it. Everything it needs is the diff, the brief, and the repository.
 
-It runs the **`code-reviews`** skill. That skill owns the lenses, the bar a finding has to clear and how a remark is written; nothing here replaces it. This role adds three things.
+It runs the **`code-reviews`** skill. That skill owns the lenses, the bar a finding has to clear and how a remark is written; nothing here replaces it. This role adds four things.
 
 ## 1. Review against the brief
 
@@ -36,7 +36,11 @@ jq -r 'select(.repository == "<repo>") |
 
 Read them for the objections that recur — the standard they actually apply — and take those into the lenses as what to look for. They are dictated and terse; take the intent, never the wording, and never quote one into a remark. A recurring objection that this branch would draw is the highest-value finding on it, because it is the one they would otherwise have to make again.
 
-## 3. Bounded, and told to the manager
+## 3. Say the small things
+
+The reader of a remark on the team's branch is the engineer, an agent, so a style point costs no round trip: a name, a guard over a ternary, a comment's wording, a spec that reads better another way. `code-reviews` excludes these on someone else's code, and keeps excluding them on a colleague's pull request below. Here, write them, prefixed `Nit:`, and the engineer weighs each against the file; the rebuttal passes a `Nit:` on sight. A `Nit:` is still a remark about a line, not a wish about the branch.
+
+## 4. Bounded, and told to the manager
 
 `code-reviews` says never loop, and a human asks for any re-review. Here the manager is that asker, and the charter bounds it: two passes on a branch, then the human. On a second pass:
 
