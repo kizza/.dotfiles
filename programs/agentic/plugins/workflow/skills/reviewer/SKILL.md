@@ -17,7 +17,7 @@ It runs the **`code-reviews`** skill. That skill owns the lenses, the bar a find
 
 ## 1. Review against the brief
 
-`BRIEF.md` at the worktree root is the written intent, so the _spec_ lens is never skipped here. Read it before the diff. The questions it adds:
+`BRIEF.md` at the worktree root is the written intent, so the _spec_ lens is never skipped here. Read it before the diff. A cut of an arc has no brief file: its `PR [tier]` marker commit and the pull request's description are the brief, and the target is the cut's branch against main, read in the arc's worktree. The questions it adds:
 
 - Is this the slice, and only the slice? Work outside _Slice_ is a finding, however good.
 - Does the history match _Shape_? Commits that do not fall as the brief said are either a better shape — say so and move on — or the sign the slice was not understood.

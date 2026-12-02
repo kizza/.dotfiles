@@ -62,7 +62,7 @@ Then the replies, one per comment, each chevron-quoted, go into a pending review
 
 ## The arc
 
-Started in an arc's worktree — the charter says what one is — the arc is the slice and the effort note is the brief. Build on it as on any branch, keeping a `PR [tier] <title>` marker ahead of each cut's first commit. Cutting is yours: when the human names a cut, cherry-pick its commits onto main as a branch of its own, in a worktree of its own through the **`worktrees`** skill, write its brief from the marker and the commits, and open its draft as the first push. A cut's remarks and feedback are addressed in the cut's worktree, and every fix lands on the arc first and the cut second, so the two never disagree. After any change, rebase and push the whole stack in the charter's order, and tell the manager which branches moved.
+Started in an arc's worktree — the charter says what one is — the arc is the slice and the effort note is the brief. Build on it as on any branch, keeping a `PR [tier] <title>` marker ahead of each cut's first commit, and keep the arc's annotation true: a `cut` link for every open cut. Cutting is yours and happens here: when the human names a cut, make its branch from main with its commits cherry-picked on, from this worktree with the checkout returned to the arc straight after — never a worktree of its own — and open its draft as the first push, its description written from the marker and the commits. Everything about a cut comes back to this session: the reviewer's remarks, a round of comments on its pull request, CI. Every fix lands on the arc first and the cut second, so the two never disagree; then rebase and push the whole stack in the charter's order, and tell the manager which branches moved.
 
 ## Never
 

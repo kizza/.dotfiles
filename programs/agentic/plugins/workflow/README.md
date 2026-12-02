@@ -12,7 +12,7 @@ It is packaged as a Claude Code plugin, so the skills are `workflow:manager`, `w
 | --- | --- | --- |
 | **manager** | one long-lived named session, wherever you keep it, woken by `workflow-state` when something moved | the standup: reads the world the watcher gathered, moves what is in flight, keeps three slots, tells you what needs you |
 | **product** | a read-only subagent the manager forks when a slot is free | reads the piles and proposes three slices that are almost no-brainers |
-| **engineer** | one session per slice, in its own worktree and tmux window; one per arc | brief → build → commits → ready → remarks addressed → draft → every round of feedback answered |
+| **engineer** | one session per slice, in its own worktree and tmux window; or the session in an arc's worktree | brief → build → commits → ready → remarks addressed → draft → every round of feedback answered |
 | **reviewer** | a read-only subagent the manager forks when an engineer says ready; or a session per pull request you are asked to review, in the `Review` tmux session | reviews the team's branch against its brief and your own past remarks, as remarks, at most two passes; reviews a teammate's PR as a briefing you read in its window |
 | **retro** | on demand, from any session | takes one "this shouldn't happen again" to the one skill it belongs in |
 
@@ -45,7 +45,7 @@ done                                     outcome line written beside the proposa
 
 Three in flight at most. The stage says whose hands a slice is in, and that is all the board needs.
 
-An **arc** is the exception the charter makes for a destination months out: one evergreen branch in one worktree, never in review and never done, taking no slot, from which the engineer **cuts** pull requests as stacked branches, marked off on the arc by `PR [tier]` commits. A cut is an ordinary slice; when it merges, the arc rebases over main and the next cut is the bottom of the stack.
+An **arc** is the exception the charter makes for a destination months out: one evergreen branch in one worktree, never in review and never done, taking no slot, owned by whichever session sits in its worktree. Pull requests are **cuts** from it: branches pushed from that same worktree, marked off on the arc by `PR [tier]` commits, with no worktree, brief or engineer of their own. Everything about a cut, remarks and comments alike, goes back to the arc's session, so every fix lives in the whole rather than in a slice of it. When a cut merges, the arc rebases over main and the next cut is the bottom of the stack.
 
 ## Starting it
 

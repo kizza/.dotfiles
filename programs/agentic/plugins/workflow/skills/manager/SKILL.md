@@ -44,7 +44,7 @@ Read the comments themselves only for a pull request the change names, with `gh 
 | Seen | Do |
 | --- | --- |
 | engineer idle with a question | that is for the human — surface it, with the question verbatim |
-| engineer said _ready_ | fork the **reviewer**: an `Explore` subagent whose prompt opens `/workflow:reviewer <worktree path>`; log it in the brief |
+| engineer said _ready_ | fork the **reviewer**: an `Explore` subagent whose prompt opens `/workflow:reviewer <worktree path>`; log it in the brief. For a cut of an arc: the arc's worktree and the cut's branch, `/workflow:reviewer <worktree path> <cut branch>`, and nothing to log, since the marker and the pull request are its brief |
 | reviewer returned remarks | `SendMessage` the engineer: address them, say when done |
 | reviewer returned clean, or the second pass is done | tell the human it is ready for them, with the branch, the brief and the reviewer's tally |
 | the human asked for the branch on GitHub | `SendMessage` the engineer: the first push, through the `pr` skill; the stage stays _in flight_ |
@@ -55,7 +55,7 @@ Read the comments themselves only for a pull request the change names, with `gh 
 | engineer said _feedback addressed_ | fork the **reviewer**, as above, for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
 | engineer said _pushed_ after feedback | tell the human: pushed, replies waiting in its window |
 | remarks appeared on a branch in review | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
-| the arc's engineer said which branches moved | nothing to do with the arc's own annotation; a cut whose pull request moved is noted on the board |
+| the arc's session said which branches moved | note each cut whose pull request moved on the board; the arc's annotation is that session's to keep, not the manager's |
 | PR merged or closed | stage _done_; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
 | a reviewer or engineer reported _for later_ items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
 
@@ -63,7 +63,7 @@ The outcome line is the measurement of the proposal: commits landed against the 
 
 Two reviewer passes at most. The second is the bound, not the target: a clean first pass goes straight to the human.
 
-Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` names the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line records the number seen.
+Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree — or, for a pull request an arc's annotation links as a `cut`, the one in the arc's worktree, whatever skill it runs, since a cut has no worktree of its own: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` names the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line records the number seen.
 
 **4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window name in `review_windows` gets one: `workflow-review <url>`, as the charter shows, adds the worktree, opens a window named for the title in a review session and starts the reviewer in it. Route it as it arrives: into the group it plainly belongs to (`--session`, the charter's review groups) — a member of a stack the human has named, or code health by the rule the human gave, kept in memory — else into `Review`. Say in the roll-up where each one went, so the human can move it. A new stack is the human's to name: when several requests arrive from one author on chained branches, offer them as a stack rather than filing them into one. A stack can also be laid out in their browser, as a Zen folder of its pull requests in stack order, through the **`browser`** skill — on their ask only. When a stack is first filed, offer it once in the roll-up; never open one unasked, and say when a folder it built has fallen behind its stack. The window and the session are named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not building, and do not count against the three. _Briefing ready_ comes only after the reviewer's own adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again from here.
 
