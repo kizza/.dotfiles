@@ -44,14 +44,14 @@ Read the comments themselves only for a pull request the change names, with `gh 
 | Seen | Do |
 | --- | --- |
 | engineer idle with a question | that is for the human — surface it, with the question verbatim |
-| engineer said _ready_ | fork the **reviewer** on that worktree; log it in the brief |
+| engineer said _ready_ | fork the **reviewer**: an `Explore` subagent whose prompt opens `/workflow:reviewer <worktree path>`; log it in the brief |
 | reviewer returned remarks | `SendMessage` the engineer: address them, say when done |
 | reviewer returned clean, or the second pass is done | tell the human it is ready for them, with the branch, the brief and the reviewer's tally |
 | the human said push | `SendMessage` the engineer: run the `pr` skill; set the stage to _in PR_ |
 | CI red | check `~/.config/workflow/known-flakes.md` first: a listed spec failing on main too is noted, not relayed. Otherwise `SendMessage` the engineer with what failed; nothing else. A spec that fails on main a second time is added to the list |
 | the base moves under an engineer whose worktree has no commits | nothing to the engineer; it has no work to rebase. Tell it once, when the base it builds on is ready |
 | comments or a review landed on the PR — Copilot, a colleague, anyone | stage back to _in flight_; `SendMessage` the session in that worktree (below) with the comments verbatim: _feedback_, address it. Say which themes the human decided and which only a reviewer judged. A Copilot finding the reviewer did not raise is a miss: note it for the session retro |
-| engineer said _feedback addressed_ | fork the **reviewer** for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
+| engineer said _feedback addressed_ | fork the **reviewer**, as above, for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
 | engineer said _pushed_ after feedback | stage _in PR_; tell the human: pushed, replies waiting in its window |
 | remarks appeared on a branch in PR | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
 | PR merged or closed | stage _done_; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
