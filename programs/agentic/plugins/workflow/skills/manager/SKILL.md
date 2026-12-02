@@ -26,7 +26,7 @@ claude --name manager '/workflow:manager <Effort>'
 
 The argument names the **effort note** this workflow runs under — `Effort*/<Effort>.md` — which records the piles, what "valuable" means, and every proposal and outcome so far. It is the workflow's own note, `Workflow`, whose `Links` name the tracker project and the initiatives' notes; it is not one initiative's note. No argument means ask which; never pick one. Confirm it exists and has `Links` before the first tick; an empty one is theirs to fill, and the manager says so and waits.
 
-Once up, run one standup, then wait. There is no loop: the **`workflow-state`** watcher, a launchd timer running [`scripts/state.py`](scripts/state.py), re-reads the world every five minutes and messages this session only when something moved — "Workflow watcher: n change(s) …, run your standup". A quiet day costs nothing. There is no state to lose if the session dies; start another the same way, and the next change finds it. `workflow-state status` on the command line shows when the watcher last ran and what it last saw.
+Once up, run one standup, then wait. There is no loop: the **`workflow-state`** watcher, a launchd timer running `scripts/state.py`, re-reads the world every five minutes and messages this session only when something moved — "Workflow watcher: n change(s) …, run your standup". A quiet day costs nothing. There is no state to lose if the session dies; start another the same way, and the next change finds it. `workflow-state status` on the command line shows when the watcher last ran and what it last saw.
 
 ## One tick — the standup
 
