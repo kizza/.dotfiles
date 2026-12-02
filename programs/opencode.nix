@@ -36,6 +36,9 @@ in
     enable = true;
     package = edgePkgs.opencode; # Use edge packages for latest
     # package = opencodePinned; # Use pinned version above
+
+    # The same global instructions Claude Code and pi load, written as `~/.config/opencode/AGENTS.md`.
+    context = ./agentic/AGENTS.md;
     agents = {
       pm = ''
         ---
