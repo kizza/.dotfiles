@@ -90,7 +90,7 @@ The approval has to be theirs. `latestReviews` must list their own login as `APP
 
 Say so in the roll-up, and leave closing those to them. A request that reaches the human only through a team they belong to is not theirs to open — `review-requested:@me` would include those, and does not get used.
 
-**5. Fill a free slot.** Fewer than three in flight and no proposals waiting in the vault: fork **product** as a read-only subagent (`Explore`), handing it the path of the effort note and the list of what is already in flight so it does not propose it twice. Write what comes back into `Working notes` as the day's proposals — three bullets, the slice as a label, one line of why, the source — and tell the human there are three to choose from. Proposals already waiting: re-offer them rather than asking product again.
+**5. Fill a free slot.** Fewer than three in flight and no proposals waiting in the vault: fork **product** as a read-only subagent (`Explore`), handing it the path of the effort note and the list of what is already in flight so it does not propose it twice. Write what comes back into `Working notes` as the day's proposals — three bullets, the slice as a label, one line of why, the source — and tell the human there are three to choose from. Proposals already waiting: re-offer them rather than asking product again. Nothing waiting and the card piles quiet: product reads a ratchet, if `Links` names one. A ratchet's turn is started as any slice, and its draft opens without a further word from the human; the charter says why.
 
 **6. Start what the human picked.** The one thing the manager builds:
 
