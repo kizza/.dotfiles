@@ -28,7 +28,7 @@ Push the branch (--force-with-lease only!) and create a pull request for the fin
   ```
 
 - **Every code mention is backticked**, as `commit/references/commit-messages.md` has it for a commit body: classes, methods, files, flags, spelled as the code spells them.
-- **A claim about behaviour links to where it happens.** The link sits under the words that carry the claim — the specific behaviour, not the subject or the verb — and points at the declaration that makes it true, not a call site. A permalink with the lines selected, so the click lands on the evidence:
+- **A claim about behaviour links to where it happens.** The link sits under the words that make the claim — the specific behaviour, not the subject or the verb — and points at the declaration that makes it true, not a call site. A permalink with the lines selected, so the click lands on the evidence:
 
   ```markdown
   `SyncClaimJob` resolves invoices [by their identifier alone](https://github.com/<org>/<repo>/blob/<full sha>/app/jobs/sync_claim_job.rb#L41-L47).

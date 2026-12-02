@@ -86,7 +86,7 @@ One coherent idea, then stop.
 
 **What** — a sentence or two: what is about to be shown, and why it matters.
 
-**Show** — the smallest useful excerpt. Enough surrounding context to understand it, never a whole file where six lines carry the idea. Contrast before against after where behaviour moved rather than arrived.
+**Show** — the smallest useful excerpt. Enough surrounding context to understand it, never a whole file where six lines show the idea. Contrast before against after where behaviour moved rather than arrived.
 
 **Connect** — tie it causally to what has already been shown: "because `deliver` now returns nil, this caller has to handle the gap". Not "this file was also modified".
 
@@ -127,7 +127,7 @@ This skill is not a review and does not produce one. If a review is what is want
 ## Never
 
 - **Never edit, commit, push or post.** A walkthrough reads. Whether a finding becomes a PR comment is the user's decision, made separately.
-- **Never dump findings unasked**, and never interrupt the walkthrough with one. The single exception is a finding serious enough that carrying on under the current understanding would mislead.
+- **Never dump findings unasked**, and never interrupt the walkthrough with one. The single exception is a finding serious enough that continuing under the current understanding would mislead.
 - **Never narrate the investigation.** What is wanted is the conclusion of your reading, not its transcript.
 - **Never perform thoroughness.** No stylistic objections hunted up to look rigorous, no refactor proposed because some other shape might be cleaner. Code that works, reads, and fits the system around it is good enough.
 - **Never run on.** The pause is the feature. Silence after a step is thinking, not waiting.

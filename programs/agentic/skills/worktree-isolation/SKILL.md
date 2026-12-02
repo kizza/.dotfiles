@@ -33,13 +33,13 @@ Check which tier you are on with `direnv exec . bin/worktree-setup status` — t
 **The test database is shared.** The test database name defaults to one value for the whole repo, so every non-isolated worktree and the main checkout point at a single test database. Two things then break:
 
 - A suite that truncates at `before(:suite)` — `DatabaseCleaner.clean_with(:truncation)`, typically — means a second rspec starting **truncates every table out from under** a run already in flight.
-- `maintain_test_schema!` reloads the schema when a branch carries a new migration, and anything else running is now testing against the wrong schema.
+- `maintain_test_schema!` reloads the schema when a branch adds a new migration, and anything else running is now testing against the wrong schema.
 
 Escalate when specs fail in ways that make no sense: missing seed data, foreign key violations, materialized views that vanished, a schema that doesn't match the branch. **Do not debug the specs.**
 
 Sequential use of a shared test database is fine; concurrency is what breaks it. So the trigger is not "this is a worktree" but "two runs will overlap" or "this branch changes the schema".
 
-**The main checkout counts as a sharer.** It has no per-worktree env, so it sits on the default development and test databases exactly like an unisolated worktree — and it is where Keiran runs his dev server, pulling branches in with `grab` to drive them by hand. A branch that adds a migration is therefore one he cannot safely grab: running it in the slot migrates the database every unisolated worktree reads, and trunk is then behind its own schema. Isolate that branch's worktree and say the branch carries a migration, rather than leaving it to be found in the slot.
+**The main checkout counts as a sharer.** It has no per-worktree env, so it sits on the default development and test databases exactly like an unisolated worktree — and it is where Keiran runs his dev server, pulling branches in with `grab` to drive them by hand. A branch that adds a migration is therefore one he cannot safely grab: running it in the slot migrates the database every unisolated worktree reads, and trunk is then behind its own schema. Isolate that branch's worktree and say the branch adds a migration, rather than leaving it to be found in the slot.
 
 ## Doing it
 

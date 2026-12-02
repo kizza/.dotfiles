@@ -61,7 +61,7 @@ The outcome line is the measurement of the proposal: commits landed against the 
 
 Two reviewer passes at most. The second is the bound, not the target: a clean first pass goes straight to the human.
 
-Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` names the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line carries the number seen.
+Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` names the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line records the number seen.
 
 **4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window name in `review_windows` gets one: `workflow-review <url>`, as the contract shows, adds the worktree, opens the `Review` window named for the title and starts the reviewer in it. The window and the session are named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not building, and do not count against the three. _Briefing ready_ comes only after the reviewer's own adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again from here.
 
@@ -79,7 +79,7 @@ rm -f ~/.config/paddck/annotations/pr-<number>.json
 
 Say what was cleared in the roll-up. A review worktree holds nothing of the human's, which is why it needs no yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/`, such as a file they added, it is no longer only a review: ask before clearing.
 
-The approval has to be theirs. `latestReviews` must carry their own login as `APPROVED`; a colleague's approval does not count. A request drops off `user-review-requested:@me` at their first review, so an approval after a comment never shows there. `reviews` follows it instead: a `review` line moving `state` to `MERGED` or `his_review` to `APPROVED` is the signal to clear. Some windows are stale but not finished, because they may be asked again:
+The approval has to be theirs. `latestReviews` must list their own login as `APPROVED`; a colleague's approval does not count. A request drops off `user-review-requested:@me` at their first review, so an approval after a comment never shows there. `reviews` follows it instead: a `review` line moving `state` to `MERGED` or `his_review` to `APPROVED` is the signal to clear. Some windows are stale but not finished, because they may be asked again:
 
 - the pull request was closed unmerged
 - their review was a comment or a request for changes

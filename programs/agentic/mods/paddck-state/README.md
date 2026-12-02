@@ -32,7 +32,7 @@ Clearing the amber is the mod's half of the bargain, and `announced` is the catc
 | --- | --- | --- |
 | `session.start` | Before the first prompt. Not raised again by `/clear`, `/resume` or `/branch`, which is why identity is read per message rather than cached. | `SessionStart` |
 | `turn.start` | A turn beginning. A subagent's run raises none, so every one of these is the foreground. | `UserPromptSubmit` |
-| `agent.spawn` | A subagent starting. Counted, because the payload that used to carry the count was `Stop`'s. | nothing |
+| `agent.spawn` | A subagent starting. Counted, because the payload that used to hold the count was `Stop`'s. | nothing |
 | `turn.complete` | The foreground's is the resting point — whatever is still running then is what the turn left behind. A subagent's says nothing until the foreground has already stopped. | `Stop`, with the running count |
 | `tool.call` on `AskUserQuestion` | A question, as it is asked, and the far side of it in the same hook — answered, escaped out of or failed, the turn has it back either way. | `PreToolUse` then `PostToolUse` |
 | `tool.check` | What the engine decided, counted and not acted on. `ask` does not mean anybody was asked. | nothing; the tally rides along |

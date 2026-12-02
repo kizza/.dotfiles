@@ -18,7 +18,7 @@ Keiran works in one tmux server, with paddck over the top of it. tmux holds the 
 - **A session is an effort.** One per piece of work or per repo he has in play; paddck's `prefix m` moves a pane between them.
 - **A window is a thing.** An agent, a shell in a worktree, an editor, a server. Tabs show the directory's basename, or paddck's label for an agent, so a window needs no name of its own.
 - **New windows open to the right.** `prefix c` is `new-window -a`, and windows renumber, so "to the right of this one" is a stable place rather than an index.
-- **The sidebar is not furniture.** Paddck's toolbar is one pane carried between windows, and every other window holds an empty slot for it. Panes stamped `@paddck_slot`, and the sidebar itself, are never split, resized, killed or moved by the agent.
+- **The sidebar is not furniture.** Paddck's toolbar is one pane moved between windows, and every other window holds an empty slot for it. Panes stamped `@paddck_slot`, and the sidebar itself, are never split, resized, killed or moved by the agent.
 
 ## Finding yourself
 

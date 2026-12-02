@@ -95,7 +95,7 @@ A body-less example reports **pending**. Two things never to do:
 
 The scenario list is the most valuable thing in a wireframe to argue about, so name the **full intended coverage** — every guard, every sad path. `test-clarity`'s _fewer tests, not more_ still governs: name what you would actually write, never padding.
 
-No `let`s, no factory setup, no assertions. Declaring structures for code that does not exist yet is guts, and a comment above the example carries the same information in one line.
+No `let`s, no factory setup, no assertions. Declaring structures for code that does not exist yet is guts, and a comment above the example gives the same information in one line.
 
 ## Schema — name it, don't write it
 
@@ -144,7 +144,7 @@ No notes file, no PRD, no marker file. A wireframe joins the signal that already
 # Wireframed — footholds only, guts to come
 ```
 
-At the entry point, once. Not on every hollow method. The shape is its own signal, and this skill's description carries the rest.
+At the entry point, once. Not on every hollow method. The shape is its own signal, and this skill's description says the rest.
 
 ## Build-out
 

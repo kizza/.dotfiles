@@ -49,11 +49,11 @@ If arrange is outgrowing assert, the scenario is too big. Split it, or find the 
 
 - **Before writing state by hand, check whether the fixture layer already names it.** A named state usually exists and usually means more than the attributes it sets — the domain vocabulary is already there. Several hand-written lines commonly collapse into one name.
 
-- **Pass only what the behaviour depends on.** Let defaults carry the rest. Specific values only where the value itself is the point. Drop associations and attributes the fixture or the parent record already implies.
+- **Pass only what the behaviour depends on.** Let defaults supply the rest. Specific values only where the value itself is the point. Drop associations and attributes the fixture or the parent record already implies.
 
 - **But keep what substantiates the comment above it.** An attribute can be functionally unnecessary and still earn its place as the observable residue of the situation being described. This is where minimal setup and storytelling collide: resolve it by asking whether the reviewer needs it as evidence, or whether it merely accompanies the rest.
 
-- **Name a value for the parameter it feeds**, so the assignment can be carried by whatever shorthand the language offers rather than restated.
+- **Name a value for the parameter it feeds**, so the assignment can be made by whatever shorthand the language offers rather than restated.
 
 ## Time and derived values
 
@@ -77,7 +77,7 @@ If arrange is outgrowing assert, the scenario is too big. Split it, or find the 
 
 Comment craft is global — see the `## Comments` rules in the global instructions. Two things are specific to tests:
 
-- **Label the setup off to the right.** A few words trailing a setup line, giving it the domain meaning its syntax can't carry: what this record _means_ in the story, not what the call does.
+- **Label the setup off to the right.** A few words trailing a setup line, giving it the domain meaning its syntax can't express: what this record _means_ in the story, not what the call does.
 - **Only the lines that need it** — two of four, not four of four. Where the line already reads as domain truth, a note on it is a second voice saying the same thing.
 
 ## Restraint

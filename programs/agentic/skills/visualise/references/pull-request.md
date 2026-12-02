@@ -10,7 +10,7 @@ Three things do real work in a PR body, and they are the reason a description ca
 
 **` ```mermaid ` fences render natively.** A diagram in the body, not a link to one. Use it when the change moves control or data — a new call path, an inverted dependency, a state machine that gained a state. Keep it under ~10 nodes; the body is not a canvas.
 
-**` ```diff ` fences colourise.** Lines starting `-` render red, `+` green. Use it for the 5–20 lines that carry the decision — never a whole file, and never the full diff. The Files tab already has the diff; your job is to point at the part a reviewer would otherwise skim past.
+**` ```diff ` fences colourise.** Lines starting `-` render red, `+` green. Use it for the 5–20 lines that show the decision — never a whole file, and never the full diff. The Files tab already has the diff; your job is to point at the part a reviewer would otherwise skim past.
 
 ````
 ```diff

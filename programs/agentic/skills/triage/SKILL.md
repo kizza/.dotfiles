@@ -49,10 +49,10 @@ Four things never count as evidence, however true they feel: a correlation with 
 The deliverable, in the terminal, under 300 words. Five parts, in order:
 
 1. **Symptom and known facts** — the complaint in a sentence, then the facts with source and tier. What is observed, what is asserted, and the identifiers, timestamps, and error text available.
-2. **Up to three competing hypotheses** — and where each is applicable, cover the three shapes explicitly: **user error** (the system behaves as designed; the path taken was not the path designed), **defect** (the code cannot do what it intends), and **intended-but-missing capability** (nothing is broken; the thing does not exist yet). Reaching for defect first is the standard failure; carry the other two unless a fact in hand kills them.
+2. **Up to three competing hypotheses** — and where each is applicable, cover the three shapes explicitly: **user error** (the system behaves as designed; the path taken was not the path designed), **defect** (the code cannot do what it intends), and **intended-but-missing capability** (nothing is broken; the thing does not exist yet). Reaching for defect first is the standard failure; keep the other two unless a fact in hand kills them.
 3. **For and against each**, by source location — `file:line`, a query, a card URL. A hypothesis with nothing against it has usually not been tested.
 4. **The single cheapest discriminating check** — one check, chosen because it splits the hypotheses rather than because it confirms the favourite. Give the exact query, test, or repro steps, and the outcome each hypothesis predicts. If it does not predict different outcomes, it is not discriminating; pick another.
-5. **Recommended next action, with confidence** — a percentage and the one fact carrying it. Then whether this is enough or wants a full workup.
+5. **Recommended next action, with confidence** — a percentage and the one fact behind it. Then whether this is enough or wants a full workup.
 
 **If the evidence cannot tell the hypotheses apart, say exactly that.** Do not infer a root cause. An honest "inconclusive, and here is the check that would settle it" is the correct output and a genuinely useful one — a confident wrong answer costs the reporter far more than a second pass costs in tokens.
 

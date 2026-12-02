@@ -36,11 +36,11 @@ Mermaid handles this badly past a handful of nodes and cannot align decimals. Us
 
 ## The waterfall is the highest-value money figure
 
-"How did we get from X to Y" is the most common thing that will not fit in a paragraph. It is a CSS bar chart, not Mermaid: a baseline, one bar per contribution sized to its magnitude, running total carried along, positive and negative distinguished by position and colour. Order the bars the way the money actually moved, not largest-first.
+"How did we get from X to Y" is the most common thing that will not fit in a paragraph. It is a CSS bar chart, not Mermaid: a baseline, one bar per contribution sized to its magnitude, running total shown alongside, positive and negative distinguished by position and colour. Order the bars the way the money actually moved, not largest-first.
 
 ## Three levels, and the leaves are collapsed
 
-The total → its components → the leaf rows. Components always visible, leaves behind `<details>`. For nested entities or allocations, a tree table with the parent total on the parent row and children indented one level, each child carrying **both** its amount and its share of the parent:
+The total → its components → the leaf rows. Components always visible, leaves behind `<details>`. For nested entities or allocations, a tree table with the parent total on the parent row and children indented one level, each child showing **both** its amount and its share of the parent:
 
 | Account              |        Amount |  Share |
 | -------------------- | ------------: | -----: |
@@ -66,7 +66,7 @@ Percentages without amounts hide magnitude; amounts without percentages hide pro
 
 - Right-align every numeric column. Fixed decimal places within a column, always.
 - Thousands separators, always. No scientific notation, ever.
-- Colour carries **sign**, not emphasis. Keep the in/out pair distinct from the page accent hue, and never make the accent green or red.
+- Colour encodes **sign**, not emphasis. Keep the in/out pair distinct from the page accent hue, and never make the accent green or red.
 - Column headers name the unit: `Amount (AUD)`, not `Amount`.
 
 ## Cite every figure
