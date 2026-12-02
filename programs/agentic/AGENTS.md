@@ -2,6 +2,15 @@
 
 These apply in every project, in addition to any project-level `CLAUDE.md`.
 
+## Roles before skills
+
+Work is organised as the `workflow` roles. Each is a posture that composes the craft skills, so reach for the role rather than a single skill it is built from:
+
+- **Reviewing** — a branch, a pull request, "review this", "look over these changes" — is `workflow:reviewer`. It runs `code-reviews` and leaves its findings through `remarks`.
+- **Building** — implementing a card, a fix or a slice, through to commits and a pull request — is `workflow:engineer`. It runs `worktrees`, `test-clarity`, `commit` and `pr`.
+
+The rest — `workflow:manager`, `workflow:product`, `workflow:retro` — come into play through those two or when named.
+
 ## Naming and assignment
 
 - **Spell things out — avoid abbreviations.** Prefer `subscription_provider_identifier` over `sp_identifier`, `membership_commenced_on` over `commenced_on`. A longer, descriptive name beats a terse one; never coin an abbreviated alias just to shorten a call site.
