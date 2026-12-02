@@ -137,6 +137,7 @@
             ./programs/pi-paddck.nix
             ./programs/piper
             ./programs/workflow
+            ./programs/zen
           ];
         };
 
