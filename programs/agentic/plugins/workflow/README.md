@@ -10,7 +10,7 @@ It is packaged as a Claude Code plugin, so the skills are `workflow:manager`, `w
 
 | Role | Runs as | Job |
 | --- | --- | --- |
-| **manager** | one long-lived session in the `Agentic` tmux session, woken by `workflow-state` when something moved | the standup: reads the world the watcher gathered, moves what is in flight, keeps three slots, tells you what needs you |
+| **manager** | one long-lived named session, wherever you keep it, woken by `workflow-state` when something moved | the standup: reads the world the watcher gathered, moves what is in flight, keeps three slots, tells you what needs you |
 | **product** | a read-only subagent the manager forks when a slot is free | reads the piles and proposes three slices that are almost no-brainers |
 | **engineer** | one session per slice, in its own worktree and tmux window | brief → build → commits → ready → remarks addressed → PR |
 | **reviewer** | a read-only subagent the manager forks when an engineer says ready; or a session per pull request you are asked to review, in the `Review` tmux session | reviews the team's branch against its brief and your own past remarks, as remarks, at most two passes; reviews a teammate's PR as a briefing you read in its window |
@@ -45,7 +45,6 @@ Three in flight at most. The stage says whose hands a slice is in, and that is a
 ## Starting it
 
 ```bash
-tmux new-session -s Agentic -n manager          # once
 claude --name manager '/workflow:manager <Effort>'
 ```
 

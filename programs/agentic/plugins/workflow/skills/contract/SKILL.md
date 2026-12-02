@@ -124,10 +124,10 @@ One JSON file per slice in `~/.config/paddck/annotations/`, which the paddck dae
 
 ## The room
 
-One tmux session, **`Agentic`**, created if absent. Window 0 is the manager; every slice in flight is one window, named for its slug, whose shell sits in the worktree so direnv loads the right environment:
+One tmux session, **`Agentic`**, created if absent, is where the engineers work: every slice in flight is one window, named for its slug, whose shell sits in the worktree so direnv loads the right environment:
 
 ```bash
-tmux has-session -t Agentic 2>/dev/null || tmux new-session -d -s Agentic -n manager
+tmux has-session -t Agentic 2>/dev/null || tmux new-session -d -s Agentic
 tmux new-window -t Agentic -n "$SLUG" -c "$WORKTREE_PATH"
 tmux send-keys -t "Agentic:$SLUG" "claude --name $SLUG '/workflow:engineer'" Enter
 ```
