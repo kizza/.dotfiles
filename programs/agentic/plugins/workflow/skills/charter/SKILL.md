@@ -17,7 +17,7 @@ A small team of roles, each a lens over skills that already exist. Craft skills 
 | --- | --- | --- |
 | **manager** | one long-lived session, woken by the `workflow-state` watcher when something moved | advances what is in flight, keeps the limit, surfaces what needs the human |
 | **product** | a read-only subagent the manager forks | reads the piles and proposes three slices |
-| **engineer** | one session per slice, in its own worktree and tmux window; one per arc, which also cuts from it | brief to a pull request the human can mark ready, then every round of feedback on it |
+| **engineer** | one session per slice, in its own worktree and tmux window; or the session in an arc's worktree, which cuts from it | brief to a pull request the human can mark ready, then every round of feedback on it |
 | **reviewer** | a read-only subagent the manager forks; or one session per pull request the human is asked to review | reviews the team's branch against its brief, as remarks; reviews a teammate's pull request as a briefing for the human |
 | **retro** | on demand, from any session | takes one correction to the single place it belongs |
 
@@ -44,18 +44,30 @@ A slice reaching _done_ gets an **outcome** line in the vault beside the proposa
 
 ## The arc
 
-Most slices are cut from a pile. Some work is a destination months out — a platform that cannot be reached one card at a time, only by one branch that stretches ahead to show what is possible and stays coherent the whole way. That branch is an **arc**: one evergreen branch in one worktree, under the effort note that says where it is going. It is not a slice. It is never _in review_ and never _done_, and it takes none of the three slots.
+Most slices are cut from a pile. Some work is a destination months out — a platform that cannot be reached one card at a time, only by one branch that stretches ahead to show what is possible and stays coherent the whole way. That branch is an **arc**: one evergreen branch in one worktree, under the effort note that says where it is going. It is not a slice. It is never _in review_ and never _done_, and neither it nor its cuts take a slot: an arc is one body of work the human already keeps in their head.
 
-What ships from an arc is a **cut**: a run of its commits, cherry-picked onto main as a branch of its own, in its own worktree, with its own brief. From there a cut is an ordinary slice through the stages above, with its brief's _Shape_ already written: on the arc an empty marker commit, `PR [tier] <title>`, stands before the first commit of each cut, so the cuts read off the log and a commit moves between cuts by moving the marker. The tier says what review is gating — no-brainer, touches flows, changes behaviour, design-gated. The markers stay on the arc and never enter a cut.
+What ships from an arc is a **cut**: a run of its commits, cherry-picked onto main as a branch of its own and pushed from the arc's worktree. A cut gets no worktree, no brief file and no engineer of its own — a second checkout of the same work is a second place for it to be wrong, and a session there would answer for lines it does not own. Its brief is the marker and the pull request: on the arc an empty marker commit, `PR [tier] <title>`, stands before the first commit of each cut, so the cuts read off the log, a commit moves between cuts by moving the marker, and the pull request's description says the rest. The tier says what review is gating — no-brainer, touches flows, changes behaviour, design-gated. The markers stay on the arc and never enter a cut. From its first push a cut moves through the stages above as a slice would, reviewed as its range of commits in the arc's worktree.
 
-The arc's engineer is the one that cuts, since coherence across the arc and every open cut is one head's job. The mechanics never vary:
+**The arc belongs to the session in its worktree**, whatever that session runs: an engineer the manager started, or the human's own session in a window of their choosing. The manager knows it by the arc's annotation and sends that session everything about the arc and its cuts — a reviewer's remarks, a round of comments on a cut's pull request, CI — because coherence across the arc and every open cut is one head's job, and so is every fix:
 
 1. A change lands on the arc first, in the commit that owns it, whichever cut it belongs to.
 2. Each open cut is rebased onto its base, base first along the stack, so each stays its own commits on the one below.
 3. Every branch that moved is force-pushed with a lease, base first, and a pull request body is re-pointed wherever a permalink named a line that moved (the `pr` skill says when to pin them).
 4. When a cut merges, the arc rebases over main, its merged commits fall away, and the next cut is the bottom of the stack.
 
-A cut's _done_ ends at step 4. The arc's standing brief is the effort note: _Mental model_ says the destination, and _Working notes_ records each cut as it is shaped and shipped. Its annotation has the arc's title as its headline and no stage, as a review's has none; a cut's annotation links its arc.
+A cut's _done_ ends at step 4. The arc's standing brief is the effort note: _Mental model_ says the destination, and _Working notes_ records each cut as it is shaped and shipped.
+
+The annotation is how an arc is denoted, and the arc's session keeps it true: on the worktree's `checkoutPath`, headed with the arc's title, no `progress` since it has no stage, a link labelled `arc` to its own draft pull request if it has one, and one labelled `cut` per open cut. A pull request that appears as a `cut` link is routed by that annotation, never by a worktree of its own.
+
+```json
+{
+  "subject": { "kind": "checkoutPath", "value": "<the arc's worktree>" },
+  "context": "<repo>",
+  "headline": "<the arc, as a label>",
+  "links": [{ "label": "arc", "url": "<its draft pull request>" }, { "label": "cut", "url": "<a cut's pull request>" }],
+  "updatedAt": "<ISO 8601 timestamp>"
+}
+```
 
 ## The limit
 
