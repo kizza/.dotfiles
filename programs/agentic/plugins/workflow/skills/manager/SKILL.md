@@ -55,6 +55,7 @@ Read the comments themselves only for a pull request the change names, with `gh 
 | engineer said _feedback addressed_ | fork the **reviewer**, as above, for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
 | engineer said _pushed_ after feedback | tell the human: pushed, replies waiting in its window |
 | remarks appeared on a branch in review | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
+| the arc's engineer said which branches moved | nothing to do with the arc's own annotation; a cut whose pull request moved is noted on the board |
 | PR merged or closed | stage _done_; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
 | a reviewer or engineer reported _for later_ items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
 
