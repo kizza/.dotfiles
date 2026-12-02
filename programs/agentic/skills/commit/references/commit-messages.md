@@ -14,6 +14,14 @@ A message is read by someone reconstructing a decision months later, with the di
 - **A body only when it earns one.** What changed is the subject's job; the body says why, and what a reviewer would otherwise have to reconstruct.
 - **Wraps at 72 columns.** The 120-column rule for code comments does not reach here. `textwidth=72` enforces it in the editor, but a message written with `-m` or a heredoc bypasses that — wrap it yourself.
 - **Bullets beat paragraphs.** One line per decision or trade-off. Reach for prose only when the why needs a sentence to hang together.
+- **A claim about what the change leaves alone is checked before it is written.** "Untouched", "unchanged", "a no-op until", "nothing writes it yet": find the spec that would fail if the claim were false, or grep for the reader or writer that would make it false, and the bullet names which. Neither found, the claim comes out. A reviewer reasons from the body, and a false line costs more than none.
+
+  ```diff
+  - CSV exports are untouched
+  + An exported order row shows the badge too: `OrdersTableComponent`
+  + renders `StatusBadgeComponent` whatever the export format
+  ```
+
 - **Every code mention is backticked.** A domain word used as prose stays lowercase (`sah`); inside an identifier it keeps its casing (`Finance::SAH::ClaimCSVTotalsRow`).
 - **Never "carries" or "holds".** Neither names a relation: a rate provides a tax, a record has a column, a line applies a tax. Say which one.
 
@@ -44,14 +52,6 @@ A message reads like the engineer explaining the change to a teammate, not like 
   I considered building in a contract lookup within a `ServiceDelivery`,
   but the behaviour differs based on many factors; asking the `source`
   felt more appropriate.
-  ```
-
-- **An abstraction names what was already there.** When a shared method gathers each model's own nuance, say the concern _names_ it, not that it invents it, and keep the nuances as the example:
-
-  ```
-  The existing validation checked that a visit was not yet checked in
-  and not cancelled, whereas a schedule rule checked for
-  `recurrence.concluded?`. The concern names this `commenceable?`
   ```
 
 - **Say what a new attribute lets the code do**, not what it models: `beginning_at` is introduced on the schedule rule so the validation's guard applies to it as it does to a visit.
