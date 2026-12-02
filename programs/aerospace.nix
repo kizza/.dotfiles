@@ -165,6 +165,11 @@ in
           check-further-callbacks = false;
         }
         {
+          "if" = {app-id = "app.zen-browser.zen";};
+          run = ["move-node-to-workspace 2 --focus-follows-window"];
+          check-further-callbacks = false;
+        }
+        {
           "if" = {app-id = "company.thebrowser.Browser";};
           run = ["move-node-to-workspace 2 --focus-follows-window"];
           check-further-callbacks = false;
