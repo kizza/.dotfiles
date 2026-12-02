@@ -25,7 +25,7 @@ Each run answers one question: **has anything I merged lately started erroring i
 
 ## Budget
 
-A run that finds nothing new must be cheap, because most runs will. Hold to this order and stop early:
+A run that finds nothing new must be cheap, because most runs will. Keep to this order and stop early:
 
 1. If there are no merges in the window, say so in one line and stop.
 2. If no issue survives the deploy check in step 4, say so in one line and stop.

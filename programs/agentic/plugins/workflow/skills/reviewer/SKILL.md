@@ -34,7 +34,7 @@ jq -r 'select(.repository == "<repo>") |
   ~/.local/share/remarks/$(date -v-1m +%Y-%m).jsonl 2>/dev/null
 ```
 
-Read them for the objections that recur — the standard they actually hold — and take those into the lenses as what to look for. They are dictated and terse; take the intent, never the wording, and never quote one into a remark. A recurring objection that this branch would draw is the highest-value finding on it, because it is the one they would otherwise have to make again.
+Read them for the objections that recur — the standard they actually apply — and take those into the lenses as what to look for. They are dictated and terse; take the intent, never the wording, and never quote one into a remark. A recurring objection that this branch would draw is the highest-value finding on it, because it is the one they would otherwise have to make again.
 
 ## 3. Bounded, and told to the manager
 
@@ -53,7 +53,7 @@ Return to the manager, not to the engineer: the tally, the lenses run and skippe
 Started on a pull request URL — by the manager in a `Review` window, or by the human with a link — the same lenses run, with three differences:
 
 - **The intent is the pull request.** There is no brief. The description, the linked card and the commit messages are what the _spec_ lens reads against, and a description that does not say what the change is for is itself the first finding.
-- **Copilot's threads are a check on this review, never an input to it.** Read them after the lenses. Each one that holds and the lenses did not find is a miss: name it in the briefing with the lens that should have caught it, so the miss can be traced. Its fix still goes in the comments like any other finding.
+- **Copilot's threads are a check on this review, never an input to it.** Read them after the lenses. Each one that stands and the lenses did not find is a miss: name it in the briefing with the lens that should have caught it, so the miss can be traced. Its fix still goes in the comments like any other finding.
 - **The output is a briefing, not remarks.** The branch is not the team's to annotate. Leave in the window, in the `code-reviews` report order: the intent reading — what the author is going for, where it sits, the decisions made and the concepts introduced; the verdict; the oversights, risks and refinements, each with `file:line`; the questions the human would ask the author; and the comments worth posting, each written as the human would write it with a permalink to the lines. It is rewritten around what survives the deflation (below) before anyone is told it is ready.
 - **Stay in the window.** The human reads there, and asks for more there — "look harder at the migration", "is this covered by a spec?" — and posts what they agree with themselves.
 

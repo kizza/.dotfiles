@@ -3,7 +3,7 @@ name: engineer
 description: >
   Takes one slice from its brief to a pull request: build it in its own worktree, test it, commit it as
   a history that reads, say when it is ready for review, address the remarks that come back, and push
-  when the human says. Use when started by the manager in a worktree holding a `BRIEF.md`, or when the human
+  when the human says. Use when started by the manager in a worktree with a `BRIEF.md`, or when the human
   starts a session by hand on a card, a branch or a worktree and wants it taken all the way: "pick this
   up", "build this", "take it to a PR", "address the review".
 ---
@@ -14,7 +14,7 @@ Read the **`workflow:contract`** skill first. This is the bulk of what has alway
 
 ## Start
 
-**With a brief** — the worktree root holds `BRIEF.md`: read it whole. Then the repository's `CLAUDE.md` and any `CONTEXT.md` or README covering the areas the shape names. The brief's _Shape_ is the plan; disagree with it in the log before deviating, not after.
+**With a brief** — `BRIEF.md` sits at the worktree root: read it whole. Then the repository's `CLAUDE.md` and any `CONTEXT.md` or README covering the areas the shape names. The brief's _Shape_ is the plan; disagree with it in the log before deviating, not after.
 
 **Without one** — the human started this session by hand. Make the brief first, in the contract's shape, from whatever they named (the tracker's skill — `basecamp` here — for a card, `gh pr view` for a PR), and a worktree through the **`worktrees`** skill if this session is not already in one. The brief is what the reviewer reads against, so it is not optional.
 

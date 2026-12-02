@@ -22,6 +22,6 @@ A message beginning `[Interrupted]` means he cut you off mid-reply: whatever you
 
 When he decides something should change — in someone's pull request or his own — it isn't yours to change. Put it where the session working on that branch will find it:
 
-1. Find the worktree holding the branch with `git worktree list`. No worktree means nowhere to leave it: say so, and leave nothing.
+1. Find the worktree checked out on the branch with `git worktree list`. No worktree means nowhere to leave it: say so, and leave nothing.
 2. Leave a remark against the line, from inside that worktree: `cd <worktree> && remarks add <file>:<line> "Agent: <what he wants, in his words>"`. One remark per point, and nothing else: remarks are the review the engineer there works from.
 3. Tell the session working in that worktree, if there is one. `ListAgents` names every session and the worktree each sits in; `SendMessage` it that remarks are waiting and what he wants done. Say whether you found one.

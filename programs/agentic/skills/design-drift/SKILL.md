@@ -31,7 +31,7 @@ Prefer the candidate that breaks the most rules for the fewest call sites. That 
 
 ## Ask, don't decide
 
-Stop and ask, giving the evidence and a recommendation, when any of these hold:
+Stop and ask, giving the evidence and a recommendation, when any of these apply:
 
 - **The guide is ambiguous.** The rule is unclear, marked as undecided, or has an open comment thread against it.
 - **A caller is data-facing.** An export, API, serialiser, mailer, job or filename reaches the seam. Offer to split the display callers from the data ones.

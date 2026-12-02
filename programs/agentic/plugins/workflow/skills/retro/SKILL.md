@@ -32,7 +32,7 @@ Every correction has exactly one place it belongs, and the test is _who would ha
 | this repository's conventions | its `CLAUDE.md` or `REVIEW.md`, never a skill |
 | the words a skill triggers on | that skill's `description` — a routing fix, not a wording one |
 
-A correction that seems to belong in two places belongs in the more specific one, and the other gets a pointer at most. Global `CLAUDE.md` is for what holds in every repository and every language, and almost nothing new qualifies.
+A correction that seems to belong in two places belongs in the more specific one, and the other gets a pointer at most. Global `CLAUDE.md` is for what applies in every repository and every language, and almost nothing new qualifies.
 
 ## 3. Diagnose before editing
 

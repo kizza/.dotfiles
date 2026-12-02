@@ -42,7 +42,7 @@ Reconstruct the clearest available explanation:
 
 ## Before saying anything
 
-Read enough to hold the change whole: the description and its comment thread, the commits, the diff, the tests, the code around them, the history of the files that moved, and the card or issue if one is linked — the requirement frequently moved in the comments rather than the body.
+Read enough to see the change whole: the description and its comment thread, the commits, the diff, the tests, the code around them, the history of the files that moved, and the card or issue if one is linked — the requirement frequently moved in the comments rather than the body.
 
 Establish:
 
@@ -69,7 +69,7 @@ Not a file-by-file summary. Then begin.
 
 ## Order
 
-Choose the order that minimises what has to be held in the head at once:
+Choose the order that minimises what has to be kept in the head at once:
 
 1. the code expressing the central behavioural change;
 2. its immediate consequences;
@@ -108,7 +108,7 @@ Don't quiz the user. This is not a test, and nobody has to prove they read every
 
 Sparingly. If the change is straightforward, do not manufacture complexity to justify the walkthrough.
 
-Where the shape will not fit in prose — a diff too wide to hold, a flow crossing many files — the `visualise` skill draws it. Offer it; don't reach for it unasked.
+Where the shape will not fit in prose — a diff too wide to take in, a flow crossing many files — the `visualise` skill draws it. Offer it; don't reach for it unasked.
 
 ## Closing
 

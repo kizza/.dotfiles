@@ -31,12 +31,12 @@ A lens is a way of reading, not a process. The default is to read the change thr
 | Guarantees | `lenses/guarantees.md` | What the chosen primitive promises, and whether the code leans on a promise it has not got. |
 | Adversarial | `lenses/adversarial.md` | What the change displaces outside its own lines: a reader shadowed, a type changed under callers, a side effect on a read, an outcome no spec observes. Proven by running it. |
 | Spec | `lenses/spec.md` | Whether this builds the thing that was asked for. |
-| History | `lenses/history.md` | Whether a branch of several commits holds up at every commit, not just its tip. |
+| History | `lenses/history.md` | Whether a branch of several commits stands at every commit, not just its tip. |
 | Security | _not here yet_ — `/security-review` | See below. |
 
-Nothing here is invoked to _run_ a review. The skill is loaded when review comes up, and what it holds is the standard: which lens applies, what clears the bar, where findings land. The review itself happens in the conversation you are already in.
+Nothing here is invoked to _run_ a review. The skill is loaded when review comes up, and what it gives is the standard: which lens applies, what clears the bar, where findings land. The review itself happens in the conversation you are already in.
 
-**Guarantees is the one worth having.** Correctness tools look for code that is wrong. This looks for code that is right today by accident — an order that holds because the rows happen to come back that way, a uniqueness that holds because nothing has raced yet. Those are the defects that survive review, survive tests, and surface in production a quarter later.
+**Guarantees is the one worth having.** Correctness tools look for code that is wrong. This looks for code that is right today by accident — an order that exists because the rows happen to come back that way, a uniqueness that exists because nothing has raced yet. Those are the defects that survive review, survive tests, and surface in production a quarter later.
 
 ## Two lenses are deliberately absent
 

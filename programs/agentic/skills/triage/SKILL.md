@@ -19,7 +19,7 @@ It is the fast half of a workup. Same discipline about evidence, none of the cer
 
 ## Budget — the whole point
 
-Triage that sprawls is just a worse workup. Hold the line:
+Triage that sprawls is just a worse workup. Keep to these:
 
 - **One context.** No subagents, ever. Spawning one costs more than the packet is worth.
 - **Grep before read.** Read only the files a search actually implicated, and read the relevant span, not the file.

@@ -16,7 +16,7 @@ Push the branch (--force-with-lease only!) and create a pull request for the fin
   - Terse, one or two sentences per bullet point are best
   - More than a dozen bullet points is a smell
 - Create the pull request as a DRAFT ONLY
-- **Read the live description before replacing it.** Once the draft is open, the author may have edited it on GitHub. Fetch it with `gh pr view <n> --json body -q .body`, make your change on that text rather than a local copy, and check it hasn't moved again before `gh pr edit --body-file`. If an edit was overwritten, the pull request's `userContentEdits` (GraphQL) holds every past version
+- **Read the live description before replacing it.** Once the draft is open, the author may have edited it on GitHub. Fetch it with `gh pr view <n> --json body -q .body`, make your change on that text rather than a local copy, and check it hasn't moved again before `gh pr edit --body-file`. If an edit was overwritten, the pull request's `userContentEdits` (GraphQL) lists every past version
 
 ## Description
 

@@ -8,9 +8,9 @@ read_when:
 
 Every primitive a change reaches for — a collection, a column, a query, a transaction, a job — makes a set of promises, and withholds others. This lens looks for the place where the code depends on a promise that was never made.
 
-This is not bug-hunting. A bug is code that is wrong now. What you are looking for is code that is **right by accident**: an order that holds because the rows happen to come back that way, a uniqueness that holds because nothing has raced yet, a rounding that is exact because the test data was small. It passes review, it passes CI, and it fails in production a quarter later under different data. It is the single highest yield of any review lens, because nothing else in the toolchain is looking for it.
+This is not bug-hunting. A bug is code that is wrong now. What you are looking for is code that is **right by accident**: an order that exists because the rows happen to come back that way, a uniqueness that exists because nothing has raced yet, a rounding that is exact because the test data was small. It passes review, it passes CI, and it fails in production a quarter later under different data. It is the single highest yield of any review lens, because nothing else in the toolchain is looking for it.
 
-For each finding, name **the promise relied on**, **the promise actually held**, and **the conditions that separate them**. A finding without those three is a guess.
+For each finding, name **the promise relied on**, **the promise actually made**, and **the conditions that separate them**. A finding without those three is a guess.
 
 ## Ordering
 
@@ -22,7 +22,7 @@ For each finding, name **the promise relied on**, **the promise actually held**,
 ## Identity and uniqueness
 
 - An array where membership is tested repeatedly: the wrong primitive, and quadratic besides.
-- A `Set` or a hash key holding objects that define `==` but not `eql?` and `hash`, or neither. Deduplication silently does nothing.
+- A `Set` or a hash key of objects that define `==` but not `eql?` and `hash`, or neither. Deduplication silently does nothing.
 - Uniqueness enforced only in the application — a `validates_uniqueness_of`, a `find_or_create_by`, a check-then-insert — with no unique index underneath. Two requests is all it takes.
 - `first`/`last`/`find_by` where more than one row can match and the choice between them matters.
 
@@ -30,7 +30,7 @@ For each finding, name **the promise relied on**, **the promise actually held**,
 
 - A column made nullable, or left nullable, where every consumer assumes a value.
 - An association declared `has_one` that the data permits to be many, or vice versa.
-- A new column added without a backfill, so existing rows hold `NULL` through code that has never seen it.
+- A new column added without a backfill, so existing rows have `NULL` through code that has never seen it.
 - Optional made required, or required made optional, without the callers being walked.
 - Empty collections through a path that only makes sense non-empty — `max`, `first`, division by `count`.
 
@@ -79,14 +79,14 @@ For each finding, name **the promise relied on**, **the promise actually held**,
 
 Every boundary is a place where a guarantee can be dropped, because what comes back is not what went in.
 
-- A job argument, a cache entry or an API payload holding something that does not survive the round trip: a symbol returning as a string, a `BigDecimal` as a float, a `Time` as a string, a record as a stale copy.
+- A job argument, a cache entry or an API payload with something that does not survive the round trip: a symbol returning as a string, a `BigDecimal` as a float, a `Time` as a string, a record as a stale copy.
 - A job taking a record rather than an identifier, so it runs against a snapshot.
 - A cache key that does not include everything the cached value depends on — the stale read is the finding.
 - A schema changed on one side of a queue or an API without the other side, where both are deployed separately and old messages are still in flight.
 
 ## External contracts and their doubles
 
-A suite proves only what its doubles promise. Where the change talks to an outside system, hold each fake, stub, cassette and fixture against that system's documented contract, not against the code that calls it.
+A suite proves only what its doubles promise. Where the change talks to an outside system, check each fake, stub, cassette and fixture against that system's documented contract, not against the code that calls it.
 
 - A double that answers differently from the contract: a body where the real API sends none, a field under another name, a status the real one never returns. Every spec built on it passes while production fails, so the double is the finding.
 - A value one side of a boundary accepts and the other rejects: a size, a content type, a length, an enum member. Work that passes a value across must check it against the narrower side, or it fails late, after the wider side has committed to it.
@@ -103,4 +103,4 @@ A suite proves only what its doubles promise. Where the change talks to an outsi
 
 - **Critical** — data loss, corruption, or money wrong. Missing unique constraint on a real race; float money; a migration that breaks the running deployment.
 - **Major** — behaviour wrong under conditions that will occur. Unstable pagination; a boundary off by one; a job that races its own transaction.
-- **Minor** — a guarantee relied on that happens to hold, with no current path to breaking it. Worth a remark, because the next change is what breaks it.
+- **Minor** — a guarantee relied on that happens to be true, with no current path to breaking it. Worth a remark, because the next change is what breaks it.

@@ -11,11 +11,11 @@ A message is read by someone reconstructing a decision months later, with the di
 
 ## Body
 
-- **A body only when it earns one.** What changed is the subject's job; the body holds why, and what a reviewer would otherwise have to reconstruct.
+- **A body only when it earns one.** What changed is the subject's job; the body says why, and what a reviewer would otherwise have to reconstruct.
 - **Wraps at 72 columns.** The 120-column rule for code comments does not reach here. `textwidth=72` enforces it in the editor, but a message written with `-m` or a heredoc bypasses that — wrap it yourself.
-- **Bullets beat paragraphs.** One line per decision or trade-off. Reach for prose only when the why needs a sentence to hold together.
+- **Bullets beat paragraphs.** One line per decision or trade-off. Reach for prose only when the why needs a sentence to hang together.
 - **Every code mention is backticked.** A domain word used as prose stays lowercase (`sah`); inside an identifier it keeps its casing (`Finance::SAH::ClaimCSVTotalsRow`).
-- **Never "carries".** It names no relation: a rate provides a tax, a record has a column, a line applies a tax. Say which one.
+- **Never "carries" or "holds".** Neither names a relation: a rate provides a tax, a record has a column, a line applies a tax. Say which one.
 
 ## Voice
 

@@ -2,7 +2,7 @@
 name: obsidian
 description: >
   Capture into and read from the Obsidian vault — the dated period notes (daily, weekly, monthly)
-  and the effort notes that hold an initiative's durable understanding. Use whenever the user says
+  and the effort notes that record an initiative's durable understanding. Use whenever the user says
   "add this to today / this week / this month", "jot this down", "put this in obsidian", names a
   daily, weekly, monthly or effort note, asks what they were working on or where an investigation
   got to, or wants findings kept somewhere that survives the session.
@@ -10,7 +10,7 @@ description: >
 
 # Obsidian
 
-The vault is where understanding accumulates across sessions. Issue trackers hold _what the team is doing_; the vault holds _what the user has worked out_ — and links out to the systems of record rather than copying them. Keep that division or the vault turns into a worse copy of the tracker.
+The vault is where understanding accumulates across sessions. Issue trackers record _what the team is doing_; the vault records _what the user has worked out_ — and links out to the systems of record rather than copying them. Keep that division or the vault turns into a worse copy of the tracker.
 
 ## Resolve the vault first
 
@@ -39,7 +39,7 @@ This is forward-looking. Older notes predate the rule and contain things it woul
 
 ## The two shapes
 
-**Effort notes** are the hub. One per initiative, at `Effort*/<Name>.md`, holding everything durable about it. An effort outlives any month, so this is what gets read first and what a session returns to. Five headings, in this order:
+**Effort notes** are the hub. One per initiative, at `Effort*/<Name>.md`, with everything durable about it. An effort outlives any month, so this is what gets read first and what a session returns to. Five headings, in this order:
 
 ```markdown
 ## Links
