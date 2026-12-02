@@ -6,7 +6,7 @@ read_when:
 
 # Guarantees
 
-Every primitive a change reaches for — a collection, a column, a query, a transaction, a job — carries a set of promises, and withholds others. This lens looks for the place where the code depends on a promise that was never made.
+Every primitive a change reaches for — a collection, a column, a query, a transaction, a job — makes a set of promises, and withholds others. This lens looks for the place where the code depends on a promise that was never made.
 
 This is not bug-hunting. A bug is code that is wrong now. What you are looking for is code that is **right by accident**: an order that holds because the rows happen to come back that way, a uniqueness that holds because nothing has raced yet, a rounding that is exact because the test data was small. It passes review, it passes CI, and it fails in production a quarter later under different data. It is the single highest yield of any review lens, because nothing else in the toolchain is looking for it.
 
@@ -17,7 +17,7 @@ For each finding, name **the promise relied on**, **the promise actually held**,
 - A query whose results are consumed in order without `ORDER BY`. Postgres makes no promise; a plan change, an index-only scan or a vacuum silently changes the answer.
 - `ORDER BY` on a non-unique column with no tiebreak, then paginated. Rows repeat and rows vanish between pages. The tiebreak is the primary key.
 - Relying on hash insertion order, `Set` iteration order, or the order a `group_by` yields.
-- Order established in one place and assumed in another, with a boundary between them — a job, a serialiser, a cache — that does not carry it.
+- Order established in one place and assumed in another, with a boundary between them — a job, a serialiser, a cache — that does not preserve it.
 
 ## Identity and uniqueness
 
@@ -30,7 +30,7 @@ For each finding, name **the promise relied on**, **the promise actually held**,
 
 - A column made nullable, or left nullable, where every consumer assumes a value.
 - An association declared `has_one` that the data permits to be many, or vice versa.
-- A new column added without a backfill, so existing rows carry `NULL` through code that has never seen it.
+- A new column added without a backfill, so existing rows hold `NULL` through code that has never seen it.
 - Optional made required, or required made optional, without the callers being walked.
 - Empty collections through a path that only makes sense non-empty — `max`, `first`, division by `count`.
 
@@ -79,7 +79,7 @@ For each finding, name **the promise relied on**, **the promise actually held**,
 
 Every boundary is a place where a guarantee can be dropped, because what comes back is not what went in.
 
-- A job argument, a cache entry or an API payload carrying something that does not survive the round trip: a symbol returning as a string, a `BigDecimal` as a float, a `Time` as a string, a record as a stale copy.
+- A job argument, a cache entry or an API payload holding something that does not survive the round trip: a symbol returning as a string, a `BigDecimal` as a float, a `Time` as a string, a record as a stale copy.
 - A job taking a record rather than an identifier, so it runs against a snapshot.
 - A cache key that does not include everything the cached value depends on — the stale read is the finding.
 - A schema changed on one side of a queue or an API without the other side, where both are deployed separately and old messages are still in flight.
@@ -89,7 +89,7 @@ Every boundary is a place where a guarantee can be dropped, because what comes b
 A suite proves only what its doubles promise. Where the change talks to an outside system, hold each fake, stub, cassette and fixture against that system's documented contract, not against the code that calls it.
 
 - A double that answers differently from the contract: a body where the real API sends none, a field under another name, a status the real one never returns. Every spec built on it passes while production fails, so the double is the finding.
-- A value one side of a boundary accepts and the other rejects: a size, a content type, a length, an enum member. Work that carries a value across must check it against the narrower side, or it fails late, after the wider side has committed to it.
+- A value one side of a boundary accepts and the other rejects: a size, a content type, a length, an enum member. Work that passes a value across must check it against the narrower side, or it fails late, after the wider side has committed to it.
 - Fixture data outside the contract, so the spec exercises a case production cannot produce, or never the one it will.
 
 ## Do not flag

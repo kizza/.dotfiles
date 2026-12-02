@@ -14,18 +14,18 @@ The rubric is `~/.claude/CLAUDE.md`, plus any `CLAUDE.md` covering the changed p
 
 - A name that does not say what the thing is. The standard here is spelled-out over terse: `subscription_provider_identifier`, not `sp_identifier`; `membership_commenced_on`, not `commenced_on`.
 - An abbreviated alias coined only to shorten a call site.
-- A local or a `let` named differently from the attribute or keyword it feeds, where matching the name would let shorthand assignment carry it — `create(:x, account_owner_id:)` over `create(:x, account_owner_id: account_owner_id)`.
+- A local or a `let` named differently from the attribute or keyword it feeds, where matching the name would let shorthand assignment make it — `create(:x, account_owner_id:)` over `create(:x, account_owner_id: account_owner_id)`.
 - A name that suggests one thing and does another. This is the severe case: misleading beats unclear.
 - Deviation from a naming pattern the same file or module already establishes. Cite the existing code.
 
 ## Comments
 
-Judge against the `## Comments` rules. A comment earns its place by carrying what the code cannot.
+Judge against the `## Comments` rules. A comment earns its place by saying what the code cannot.
 
 - **Preamble.** The point is not in the first few words.
 - **Restating the code.** A note narrating what the next line plainly does, or repeating the signature.
 - **One on every line.** Four consecutive annotated lines is noise — the reader stops telling signal from habit. Flag the block, not each line, and say which one or two deserve to survive.
-- **Narrow and fragmented.** Wrapped short where 120 columns would have carried it in fewer, denser lines.
+- **Narrow and fragmented.** Wrapped short where 120 columns would have held it in fewer, denser lines.
 - **Drifted upward.** Sitting on the method or `it` when the line it is about is several lines in. Say which line it belongs beside.
 - **Stale.** The comment no longer describes what happens. The code is the truth: it gets rewritten or removed. This is the most severe comment finding and it is always worth a remark.
 
@@ -54,7 +54,7 @@ If the change touches a test file, read the `test-clarity` skill (`~/.claude/ski
 
 ## Do not flag
 
-- Complexity the problem genuinely carries. Necessary is not the same as accidental.
+- Complexity the problem genuinely has. Necessary is not the same as accidental.
 - Well-known standard library or framework idiom.
 - Taste where the rules are silent — you would have written it differently and both are fine.
 - Anything a formatter or linter handles.

@@ -38,12 +38,12 @@ Stop and ask, giving the evidence and a recommendation, when any of these hold:
 - **The blast radius is large.** More than about 50 call sites. Offer to split it by area of the app.
 - **The app disagrees with the guide.** The non-conforming style is the majority in the code, so following the guide will feel like churn. The guide may be the thing that's wrong; quote the rule and let the human decide.
 
-Everything else is decided by the guide, so carry on without asking.
+Everything else is decided by the guide, so continue without asking.
 
 ## Steps
 
 1. **Read the effort note**, `Design drift.md`, if it exists (see below). Its backlog may already name the next slice.
-2. **Survey.** Read the seam before the call sites. Shared format definitions usually carry their output in a comment, so the whole surface reads in minutes. Specs are the cheapest place to find drift: an exact rendered string in an assertion is drift written down.
+2. **Survey.** Read the seam before the call sites. Shared format definitions usually show their output in a comment, so the whole surface reads in minutes. Specs are the cheapest place to find drift: an exact rendered string in an assertion is drift written down.
 3. **Choose one slice** and say in a line why it beats the others. Count its call sites, and sort every caller into display and data.
 4. **Make a worktree** off the main branch through the `worktrees` skill. Never build in the human's checkout.
 5. **Change the seam** and every spec that pins its old output. Specs pin it in two ways, and each needs its own grep:

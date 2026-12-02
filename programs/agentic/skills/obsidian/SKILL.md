@@ -23,13 +23,13 @@ VAULT=$(find "$OBSIDIAN_ROOT" -maxdepth 2 -type d -name 'Effort*' -exec dirname 
 
 Other vaults under that root are personal. Don't read them, don't write them, don't mention them.
 
-**Every path has spaces, and most have emoji.** Quote every path, every time. Match folders with a glob on the leading word (`Calendar*/`, `Effort*/`, `Wiki*/`) rather than typing the emoji — several carry a trailing variation selector that survives a copy-paste from one terminal and not another, so a literal match that worked once will silently match nothing later.
+**Every path has spaces, and most have emoji.** Quote every path, every time. Match folders with a glob on the leading word (`Calendar*/`, `Effort*/`, `Wiki*/`) rather than typing the emoji — several have a trailing variation selector that survives a copy-paste from one terminal and not another, so a literal match that worked once will silently match nothing later.
 
 ## What never goes in
 
 The vault syncs through a consumer file-sync account and has no access control of its own. Treat it as the least protected place anything lands.
 
-**Never write:** credentials, tokens, API keys, connection strings, encryption keys. A named individual's personal, financial or health details. Records belonging to a customer's own customers. Exported rows, dataset dumps, or query output carrying real identifiers.
+**Never write:** credentials, tokens, API keys, connection strings, encryption keys. A named individual's personal, financial or health details. Records belonging to a customer's own customers. Exported rows, dataset dumps, or query output containing real identifiers.
 
 **Fine to write:** the user's own reasoning. How a system mechanically behaves. `file:line` references and code shapes. Query _shapes_ with the identifiers elided. Links into systems that enforce their own auth — a link is a pointer, not the data.
 
@@ -59,7 +59,7 @@ This is forward-looking. Older notes predate the rule and contain things it woul
 | Weekly | `YYYY-Www.md` | `Calendar*/Weekly notes/` |
 | Monthly | `YYYY-MM.md`, optionally `YYYY-MM <name>.md` | `Calendar*/Monthly notes/` |
 
-Resolve a period note by globbing its prefix (`2026-10*`), never by exact filename — a monthly note may carry a trailing name and a daily one may not exist yet.
+Resolve a period note by globbing its prefix (`2026-10*`), never by exact filename — a monthly note may have a trailing name and a daily one may not exist yet.
 
 The promotion discipline is what keeps the hub readable: a finding starts in the daily note, moves to the effort's `Working notes` once it matters beyond today, and graduates into `Mental model`, `Open questions` or `Decisions` once it's settled. Don't skip straight to the top; don't leave everything at the bottom.
 
@@ -81,9 +81,9 @@ When asked **what they're working on** or **where something got to**, read in th
 
 So a note never raises "did I write this, or did something go wrong?". The tag is `#agent` and it is permanent — context, not a workflow. Nothing tracks it, nothing clears it, and no ritual gets built around it.
 
-**Tag what the agent authored, not what it typed.** Dictated capture is the user's: "add this to today — the 403 was a backend mismatch" puts _their_ words in the note and carries no tag, because they did write it. The tag belongs on what the agent produced itself — a finding it worked out, a summary it synthesised, a section it drafted, a note it wrote from scratch.
+**Tag what the agent authored, not what it typed.** Dictated capture is the user's: "add this to today — the 403 was a backend mismatch" puts _their_ words in the note and gets no tag, because they did write it. The tag belongs on what the agent produced itself — a finding it worked out, a summary it synthesised, a section it drafted, a note it wrote from scratch.
 
-**One tag per block, never per line.** A tag against each of four bullets is noise, and the reader stops telling signal from habit. Tag the parent and let the nesting carry it:
+**One tag per block, never per line.** A tag against each of four bullets is noise, and the reader stops telling signal from habit. Tag the parent and let the nesting apply it:
 
 ```markdown
 - Rollover gap — some accounts were never moved to the v2 integration #agent

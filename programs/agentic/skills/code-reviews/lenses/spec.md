@@ -31,7 +31,7 @@ Take the first of these that exists, and say which you used:
 
 ## Do not flag
 
-- Requirements the intent does not carry. You are checking against what was asked, not against what you would have asked for.
+- Requirements the intent does not state. You are checking against what was asked, not against what you would have asked for.
 - Implementation choices the spec left open. How is the author's call; what is the spec's.
 - Anything the other lenses own. Wrong logic is correctness; unclear naming is expression; a missing `ORDER BY` is guarantees. Here, only the gap between intent and behaviour.
 - A spec that has plainly been superseded, where the code is the newer decision. Note it and move on.

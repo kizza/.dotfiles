@@ -34,7 +34,7 @@ jq -r 'select(.repository == "<repo>") |
   ~/.local/share/remarks/$(date -v-1m +%Y-%m).jsonl 2>/dev/null
 ```
 
-Read them for the objections that recur — the standard they actually hold — and carry those into the lenses as what to look for. They are dictated and terse; take the intent, never the wording, and never quote one into a remark. A recurring objection that this branch would draw is the highest-value finding on it, because it is the one they would otherwise have to make again.
+Read them for the objections that recur — the standard they actually hold — and take those into the lenses as what to look for. They are dictated and terse; take the intent, never the wording, and never quote one into a remark. A recurring objection that this branch would draw is the highest-value finding on it, because it is the one they would otherwise have to make again.
 
 ## 3. Bounded, and told to the manager
 

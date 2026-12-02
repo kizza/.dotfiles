@@ -103,7 +103,7 @@ beside "$WORKTREE_PATH"
 
 Skip it for a fan-out; a window per worktree is noise, and he will ask for the one he wants.
 
-`cd "$WORKTREE_PATH"` and carry on. Run commands under `direnv exec .` so the nix shell and the worktree's own env are loaded. Where that env shells out to a credential manager (1Password's `op`, say), set its skip flag in an agent shell — an agent cannot authorize the prompt and otherwise waits out the full timeout for nothing.
+`cd "$WORKTREE_PATH"` and continue. Run commands under `direnv exec .` so the nix shell and the worktree's own env are loaded. Where that env shells out to a credential manager (1Password's `op`, say), set its skip flag in an agent shell — an agent cannot authorize the prompt and otherwise waits out the full timeout for nothing.
 
 ## Fan-out
 
@@ -136,7 +136,7 @@ He pulls a branch into the slot with `grab` (`git checkout --ignore-other-worktr
 - A branch is a single ref, so only one tree may commit on it. The worktree is that tree; the slot reads and runs. A commit in the slot moves the ref under whoever is working in the worktree, whose `git status` then shows the new commit inverted — every addition as a deletion.
 - `git worktree list` says what sits where; `git branch --list <branch> --format='%(worktreepath)'` names the holder of one branch.
 
-Asked for a worktree on a branch already grabbed into the slot, `git worktree add` refuses (`fatal: '<branch>' is already used by worktree at …`). `--force` is the supported way to put the branch back in a worktree while the slot carries on reading it:
+Asked for a worktree on a branch already grabbed into the slot, `git worktree add` refuses (`fatal: '<branch>' is already used by worktree at …`). `--force` is the supported way to put the branch back in a worktree while the slot keeps reading it:
 
 ```bash
 git -C "$REPO_ROOT" worktree add --force "$WORKTREE_PATH" "$BRANCH"

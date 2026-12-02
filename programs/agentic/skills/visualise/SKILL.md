@@ -47,7 +47,7 @@ A diagram is a claim about how something works, made in a form that is hard to h
 
 **One figure, one claim, and the caption states it.** "Payments retry three times before the ledger is touched" is a caption. "Payment flow" is a label.
 
-**Summary before detail, always.** The first screen carries the answer. Detail sits below it or behind `<details>`. If he has to scroll to find out what the page is telling him, the page failed.
+**Summary before detail, always.** The first screen gives the answer. Detail sits below it or behind `<details>`. If he has to scroll to find out what the page is telling him, the page failed.
 
 **Three levels, never more on one screen.** The whole → its parts → the leaf rows. Parts visible, leaves collapsed. Nesting is exactly what he could not hold in his head; reproducing all of it at once reproduces the problem in a nicer font.
 
