@@ -9,7 +9,7 @@ description: >
 
 # Code reviews
 
-**This is context, not a pipeline.** It does not run a review — it tells you how to do one, and hands you the lens to read the change through. Load it, take what the change warrants, and then review in this conversation. Reach for agents only for the correctness pass and the deflation, which are always forked, and where a change is genuinely too big for one context.
+**This is context, not a pipeline.** It does not run a review — it tells you how to do one, and hands you the lens to read the change through. Load it, take what the change warrants, and then review in this conversation. Reach for agents only for the correctness pass, the deflation and the rebuttal, which are always forked, and where a change is genuinely too big for one context.
 
 Read `README.md` first for the intent: why review is split into lenses, why the reviewer never edits, and how findings reach `.remarks/`.
 
@@ -90,7 +90,15 @@ Two reasons are never enough to drop a defect in a method or path this change ad
 
 What does drop: a race between two processes the code gives no reason to expect, an input no caller can send, a deploy window, and a shape a consumer outside the diff might want. Those are the findings the author declines. In doubt between those and a defect in the change's own lines, it keeps. It returns each finding as _keep_, _for later_ or _drop_, with one line of why. _For later_ is for insight about code the change does not own, never a defect in its own lines. Only _keep_ goes on to the next step; _for later_ and _drop_ go in the report, one line each, so a reader can pull one back.
 
-**9. Write each surviving finding as a remark** against the file and line it concerns:
+**9. Rebut before anything is written.** The deflation attacks a finding from the code; the rebuttal attacks the reviewer's conviction, from the author's chair. A finding can survive the deflation and still be one its reviewer would not defend when asked what it meant, and today the author finds that out after a round trip. So, for each finding the deflation kept:
+
+1. **Write it as the reply to a sceptical author**, here, where the reasoning lives: the input, the wrong result, the line that lets it through, and what it costs. A finding that cannot be written that way is withdrawn now, by the reviewer that found it. A refinement or a `Nit:` is written as what to change and why.
+2. **Fork an author.** One fresh subagent (`Agent`), handed the diff, the worktree and every remark as written in 1 — never the lenses or the reasoning — with the verbatim line from step 6. It answers each remark as the author would, with the code open: _fair_, or _I don't see it_ with the reason: the guard it found, the call that never happens, the claim it cannot follow from the remark alone. It is not the deflation again. It is not asked to disprove anything, only to say whether a reasonable author would act on this remark without a second conversation. A `Nit:` passes on sight.
+3. **Stand by it or withdraw it.** Each _I don't see it_ comes back here once: the remark is restated with the evidence the author missed, or it is withdrawn. Never a third turn — a remark that needs one is a question for the author, and goes in the report as that.
+
+The text that survives is the remark. Withdrawn findings go in the report beside the dropped ones, one line each with the author's reason, so a reader can pull one back, and the tally says how many the rebuttal took. A pass with nothing kept skips this.
+
+**10. Write each surviving finding as a remark** against the file and line it concerns:
 
 ```bash
 remarks add path/to/file.rb:42 <<'EOF'
@@ -98,15 +106,15 @@ One or two sentences: what is wrong, and what it costs. Concrete, not a category
 EOF
 ```
 
-Open a refinement with `Consider:` so the author knows it is offered, and a remark closed with a reason is a fine outcome for it. On a branch of more than one commit, end the remark with the commit that introduced the line — `Fold into <sha>.` — so the fix lands in that commit rather than on the end.
+Open a refinement with `Consider:` so the author knows it is offered, and a remark closed with a reason is a fine outcome for it. A matter of style or taste opens with `Nit:`. On a branch of more than one commit, end the remark with the commit that introduced the line — `Fold into <sha>.` — so the fix lands in that commit rather than on the end.
 
-**10. Report**, in this order:
+**11. Report**, in this order:
 
 1. **The reading** — the outcome, where it sits, the decisions and the concepts introduced, from step 3. Short; it is the frame, not the review.
 2. **The verdict** — ready to approve; ready once the oversights are addressed; or not yet, with the one reason. Lead with it.
 3. **Oversights**, then **risks**, then **refinements** — each as `file:line` and one line, the lens that found it in brackets.
-4. **For later**, then **dropped** — one line each, with the deflation's reason, so a reader can pull one back.
-5. **The lenses run and skipped**, including whether `/code-review` ran and at what effort, kept against found from the deflation, and the count of remarks written. `remarks list` now shows them.
+4. **For later**, then **dropped**, then **withdrawn** — one line each, with the deflation's or the author's reason, so a reader can pull one back.
+5. **The lenses run and skipped**, including whether `/code-review` ran and at what effort, kept against found from the deflation, withdrawn under rebuttal, and the count of remarks written. `remarks list` now shows them.
 
 A clean pass is reported as a clean pass: the reading, the verdict, and what was checked. Nothing to say is the good outcome, not a review that found nothing to say.
 
@@ -114,7 +122,7 @@ A clean pass is reported as a clean pass: the reading, the verdict, and what was
 
 - **Never edit, commit, push or post.** Not on your own branch, not on anyone's. Findings go to remarks; applying them is a separate turn through the `remarks` skill. The one exception is a pending review the human asks for, which publishes nothing (`references/pending-review.md`).
 - **Never loop.** One pass per lens. Re-reviewing after fixes is a new review, asked for by a human.
-- **Never fan out by default.** The correctness fork and the deflation are the two standing exceptions. Beyond them, the expense of a review is agents re-reading the same diff: one context reading carefully beats four contexts reading the same thing shallowly, and it is the common case.
+- **Never fan out by default.** The correctness fork, the deflation and the rebuttal are the three standing exceptions. Beyond them, the expense of a review is agents re-reading the same diff: one context reading carefully beats four contexts reading the same thing shallowly, and it is the common case.
 - **Never let a brief spawn a reviewer.** Review skills trigger on the words a review brief is made of, so a lens that re-invokes one cascades. That is what the verbatim line in step 6 is for.
 - **Never skip the correctness pass silently.** If `/code-review` could not run, the report says so.
 - **Never flag what CI already catches**, or CI's own status. Formatting, imports, type errors, lint, and a red or pending check are the author's to see on the pull request. A round trip for nothing.
