@@ -4,7 +4,7 @@
 # the manager would read — pull requests, review requests, cards, worktrees, sessions, annotations, remarks —
 # into ~/.config/workflow/state.json every five minutes, and only when something changed does it notify
 # Keiran and wake the manager session, through a one-shot Claude that sends it the message. A quiet day
-# costs no tokens. See the manager skill's scripts/state.py for the graph and the diff, and the skill itself for the standup.
+# costs no tokens. See the manager skill's scripts/state.py for the graph and the diff; the skill for the standup.
 #
 # `workflow-review`: opens the reading room for a pull request Keiran was asked to review — worktree, `Review`
 # tmux window and reviewer session, the last two named for the pull request's title, and a paddck annotation
