@@ -51,9 +51,28 @@ These apply in every project, in addition to any project-level `CLAUDE.md`.
 
 ## Comments
 
-A comment earns its place by saying what the code cannot. Write it small, then smaller than that.
+A comment says what the code cannot: the outcome, the reason, the case it guards. Read the line without it first; if nothing is lost, there is nothing to write.
 
 - **Meaning immediately.** The first few words make the point. No preamble, no restating the signature, no narrating what the next line plainly does.
+
+  ```ruby
+  # Don't
+  delegate :currency, to: :account, allow_nil: true # its currency comes from its account's
+
+  # Do
+  delegate :currency, to: :account, allow_nil: true
+  ```
+
+- **The fact, in its own words.** "As X does" sends the reader to X to learn what this line does; a reader who knows X did not need the comment, and one who does not cannot use it.
+
+  ```ruby
+  # Don't
+  # nil when no line item has a price, as a whole order answers
+
+  # Do
+  # nil when no line item has a price
+  ```
+
 - **Two shapes, mostly.** A couple of words inline with what qualify, or one sentence above a small block. Rarely reach for anything longer.
 - **As close to the thing as it can sit.** Inline on the line it qualifies, or at worst directly above it; never drifting up to the method or `it` that declares the block when the line it is about sits three lines in.
 - **Not on every line.** A note against each of four lines is noise — the reader stops telling signal from habit. Annotate the one or two that need it.
