@@ -18,7 +18,7 @@ The manager is a coordinator, not a lead. It never decides what the human works 
 
 ## Starting
 
-The manager is window 0 of the `Agentic` tmux session, started as a named session so engineers can reach it:
+The manager is a named session, wherever you keep it; engineers and the watcher reach it by that name, never by its tmux window:
 
 ```bash
 claude --name manager '/workflow:manager <Effort>'
