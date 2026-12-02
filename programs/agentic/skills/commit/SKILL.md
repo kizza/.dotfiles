@@ -13,7 +13,17 @@ Review the uncommitted changes, determine how they naturally group into a set of
 - Build towards a change, introducing elements or foundations, before their use
 - A new method lands in the commit with its first caller. A commit that adds a method nothing calls yet asks the reader to trust its use; folded together, the caller shows what it is for.
 - Rename or remove as a clean commit _before_ a refactor for clarity
-- Balance the above with the fewest commits that still clearly separate unrelated concerns.
+- A commit whose subject names a refactor, an extraction, a rename or a removal changes no behaviour. Diff it against its parent and ask what a caller gets differently; a behaviour change found inside it moves to a commit of its own, before or after, named for what it changes. Only then the fewest commits.
+
+  ```
+  # Don't
+  Extract price validation into Priceable      # and makes Refund priceable in the same diff
+
+  # Do
+  Extract price validation into Priceable      # Order and Subscription pass the same specs as before
+  Allow Refund to validate its price
+  ```
+
 - Do not create commits for incidental fixes made while developing the branch (typos, formatting, small corrections).
 - Create separate commits when a change solves a different problem, represents an important design decision, or would reasonably be reverted independently.
 
