@@ -48,11 +48,11 @@ Three in flight at most. The stage says whose hands a slice is in, and that is a
 claude --name manager '/workflow:manager <Effort>'
 ```
 
-That is all: the `workflow-state` watcher (`programs/workflow`, a launchd timer) re-reads the world every five minutes and messages the manager only when something moved, so a quiet day starts no Claude at all. `workflow-state status` shows what it last saw.
+That is all: the `workflow-state` watcher ([`state.py`](skills/manager/scripts/state.py), a launchd timer) re-reads the world every five minutes and messages the manager only when something moved, so a quiet day starts no Claude at all. `workflow-state status` shows what it last saw.
 
 `<Effort>` names the **effort note** the workflow runs under — `Effort*/<Effort>.md` in the vault: the workflow's own note, `Workflow`, whose `Links` name the tracker project the piles come from and the initiatives' notes behind them. One note, one manager. The manager opens each engineer in its own `Agentic` window, in the worktree, and paddck's sidebar shows them all.
 
-It also watches for pull requests you have been asked to review by name — a request to a team you belong to is left alone. Each one with no window yet gets a window named for its title in a `Review` session, in a worktree of that branch, with a reviewer reading it (`workflow-review`, in `programs/workflow`). By the time you look, the briefing is waiting, already argued down by an adversarial second pass to what is worth raising: what it does, the risks that survived, the questions to ask, the comments worth posting, and a line for each finding dropped. Nothing is posted; you do that.
+It also watches for pull requests you have been asked to review by name — a request to a team you belong to is left alone. Each one with no window yet gets a window named for its title in a `Review` session, in a worktree of that branch, with a reviewer reading it ([`workflow-review`](skills/manager/scripts/review.sh)). By the time you look, the briefing is waiting, already argued down by an adversarial second pass to what is worth raising: what it does, the risks that survived, the questions to ask, the comments worth posting, and a line for each finding dropped. Nothing is posted; you do that.
 
 Comments on your own pull requests — Copilot's, a colleague's — go to whichever session sits in that branch's worktree, whether this workflow started it or you did. The engineer addresses them, the reviewer takes one more pass, the branch is rebased and pushed, and the replies to paste wait in the engineer's window.
 

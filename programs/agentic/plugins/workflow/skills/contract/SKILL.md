@@ -140,7 +140,7 @@ A second session, **`Review`**, is for the pull requests the human has been aske
 workflow-review "$PR_URL"
 ```
 
-`workflow-review` (`programs/workflow`) reads the title from GitHub, adds the worktree at `pr-<number>` if there is none, opens the window named for the title and starts `claude --name "<title>" '/workflow:reviewer <url>'` in it; a window already named for the title means it is open, and it does nothing. The title is the window's name and the session's `--name`, since that is what the human sees in paddck and the prompt box — never the worktree's slug, which is the only thing that keeps `pr-<number>`. Target a window by its id: a title's `:` and `.` read as tmux target separators.
+`workflow-review` ([`review.sh`](../manager/scripts/review.sh)) reads the title from GitHub, adds the worktree at `pr-<number>` if there is none, opens the window named for the title and starts `claude --name "<title>" '/workflow:reviewer <url>'` in it; a window already named for the title means it is open, and it does nothing. The title is the window's name and the session's `--name`, since that is what the human sees in paddck and the prompt box — never the worktree's slug, which is the only thing that keeps `pr-<number>`. Target a window by its id: a title's `:` and `.` read as tmux target separators.
 
 It also writes `~/.config/paddck/annotations/pr-<number>.json` on the worktree's `checkoutPath`, headed `#<number>: <title>` and linking the pull request. The number stays in view with several open at once, and the headline outranks the session's first typed prompt, which in a review is a follow-up in warm context rather than what the session is for. It has no `progress`: a review is not a slice and has no stage.
 
