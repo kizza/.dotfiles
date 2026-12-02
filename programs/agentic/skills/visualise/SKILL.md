@@ -11,7 +11,7 @@ description: >-
 
 # Visualise
 
-Prose asks the reader to hold every relationship in working memory at once. Past about four moving parts that fails, and re-reading does not help — the paragraph is the problem, not the reader. This skill stops describing the structure and builds it.
+Prose asks the reader to keep every relationship in working memory at once. Past about four moving parts that fails, and re-reading does not help — the paragraph is the problem, not the reader. This skill stops describing the structure and builds it.
 
 The test is never "does it look good". It is: **can he now answer a question he could not answer before?** Name that question in one sentence before writing anything. Everything on the page either serves it or comes off.
 
@@ -49,7 +49,7 @@ A diagram is a claim about how something works, made in a form that is hard to h
 
 **Summary before detail, always.** The first screen gives the answer. Detail sits below it or behind `<details>`. If he has to scroll to find out what the page is telling him, the page failed.
 
-**Three levels, never more on one screen.** The whole → its parts → the leaf rows. Parts visible, leaves collapsed. Nesting is exactly what he could not hold in his head; reproducing all of it at once reproduces the problem in a nicer font.
+**Three levels, never more on one screen.** The whole → its parts → the leaf rows. Parts visible, leaves collapsed. Nesting is exactly what he could not keep in his head; reproducing all of it at once reproduces the problem in a nicer font.
 
 **Depict the mechanism, not its name.** The path a request takes through the cache says something. A box labelled "cache" says nothing. Label every arrow — `writes`, `invalidates`, `polls every 30s`. An unlabelled arrow only claims "related somehow".
 
@@ -81,7 +81,7 @@ Structure must encode something true: numbered markers only when order matters, 
 - The page states its question, and answers it in the first screen.
 - Every figure and path traces to something you read; nothing was invented to complete a pattern.
 - Complete HTML document, no console errors, no horizontal overflow at desktop width.
-- Both colour schemes hold up, or single-theme was a deliberate choice.
+- Both colour schemes work, or single-theme was a deliberate choice.
 - Tables keep their rows and columns and wrap long text; wide content scrolls in its own container.
 - Every Mermaid diagram sits in a `.diagram-shell` with working zoom, and a `<figcaption>` that states the claim.
 - Numbers use `tabular-nums` and a stated convention — see `references/money.md`.

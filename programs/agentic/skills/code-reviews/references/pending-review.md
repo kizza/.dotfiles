@@ -52,7 +52,7 @@ Every line of every comment starts with a chevron, `> `, so it reads as agent co
 
    A top-level conversation comment cannot be pending, so a reply to one is drafted in the conversation for the human to post instead.
 
-4. **Read it back.** Confirm the review is still `PENDING` and holds the expected number of threads.
+4. **Read it back.** Confirm the review is still `PENDING` and has the expected number of threads.
 
 ## Writing the comments
 

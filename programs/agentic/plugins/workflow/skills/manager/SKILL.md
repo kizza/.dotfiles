@@ -24,7 +24,7 @@ The manager is window 0 of the `Agentic` tmux session, started as a named sessio
 claude --name manager '/workflow:manager <Effort>'
 ```
 
-The argument names the **effort note** this workflow runs under — `Effort*/<Effort>.md` — which holds the piles, what "valuable" means, and every proposal and outcome so far. It is the workflow's own note, `Workflow`, whose `Links` name the tracker project and the initiatives' notes; it is not one initiative's note. No argument means ask which; never pick one. Confirm it exists and has `Links` before the first tick; an empty one is theirs to fill, and the manager says so and waits.
+The argument names the **effort note** this workflow runs under — `Effort*/<Effort>.md` — which records the piles, what "valuable" means, and every proposal and outcome so far. It is the workflow's own note, `Workflow`, whose `Links` name the tracker project and the initiatives' notes; it is not one initiative's note. No argument means ask which; never pick one. Confirm it exists and has `Links` before the first tick; an empty one is theirs to fill, and the manager says so and waits.
 
 Once up, run one standup, then wait. There is no loop: the **`workflow-state`** watcher, a launchd timer, re-reads the world every five minutes and messages this session only when something moved — "Workflow watcher: n change(s) …, run your standup". A quiet day costs nothing. There is no state to lose if the session dies; start another the same way, and the next change finds it. `workflow-state status` on the command line shows when the watcher last ran and what it last saw.
 
@@ -77,7 +77,7 @@ git -C ~/Code/<repo> branch -D "$BRANCH"
 rm -f ~/.config/paddck/annotations/pr-<number>.json
 ```
 
-Say what was cleared in the roll-up. A review worktree holds nothing of the human's, which is why it needs no yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/`, such as a file they added, it is no longer only a review: ask before clearing.
+Say what was cleared in the roll-up. A review worktree contains nothing of the human's, which is why it needs no yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/`, such as a file they added, it is no longer only a review: ask before clearing.
 
 The approval has to be theirs. `latestReviews` must list their own login as `APPROVED`; a colleague's approval does not count. A request drops off `user-review-requested:@me` at their first review, so an approval after a comment never shows there. `reviews` follows it instead: a `review` line moving `state` to `MERGED` or `his_review` to `APPROVED` is the signal to clear. Some windows are stale but not finished, because they may be asked again:
 

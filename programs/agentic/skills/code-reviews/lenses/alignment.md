@@ -14,7 +14,7 @@ This is the lens a diff cannot run. The neighbour is never in the hunk. Search f
 
 - A new concept that an existing one already covers under another name. "We have a helper for that" is the highest-value review comment there is, and it is invisible from the diff by construction. Point at the existing one by `file:line`.
 - One name with two meanings on the same path: an `invoiced?` that counts drafts beside an `invoiced?` that counts published lines, and a caller that reads one meaning while the other applies.
-- One name for several different sets across the branch — the concern, the argument, the instance variable and the reader all called the same thing, each holding a different kind of object. A reader who meets the name cannot tell which set they have.
+- One name for several different sets across the branch — the concern, the argument, the instance variable and the reader all called the same thing, each referring to a different kind of object. A reader who meets the name cannot tell which set they have.
 - A term a mount's `CONTEXT.md` or glossary says to avoid, or a term used for something the glossary already names differently.
 
 ## Type and shape parity
@@ -32,7 +32,7 @@ This is the lens a diff cannot run. The neighbour is never in the hunk. Search f
 
 ## Pattern parity
 
-- A shape the codebase already has a convention for, done another way here: a literal error message beside locale keys, a bespoke query beside the query class that holds its siblings, a join table without the model its siblings have.
+- A shape the codebase already has a convention for, done another way here: a literal error message beside locale keys, a bespoke query beside the query class where its siblings live, a join table without the model its siblings have.
 - A deviation from a pattern the same file or module establishes. Cite the line that establishes it.
 - A method added to a shared model to serve another model's need, with fewer than three callers outside it. The work belongs with the model that asks, such as a concern on the association. A method named for its host rather than for the argument it takes (`<host>_*_for(x)`) is the same smell.
 

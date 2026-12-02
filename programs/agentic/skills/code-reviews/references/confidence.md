@@ -8,7 +8,7 @@ read_when:
 
 A remark costs the reader a round trip: they stop, read the line, reconstruct the context and decide. A finding that turns out to be nothing spends that for nothing, and spends the credibility of the next one with it. Two false positives and the reader starts skimming; four and they stop reading.
 
-So the bar is deliberately high. **Better to miss a minor finding than to write a remark that does not hold up.** Score every finding before it becomes a remark.
+So the bar is deliberately high. **Better to miss a minor finding than to write a remark that does not stand up.** Score every finding before it becomes a remark.
 
 ## Rubric
 

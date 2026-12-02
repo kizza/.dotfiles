@@ -61,7 +61,7 @@ If arrange is outgrowing assert, the scenario is too big. Split it, or find the 
 
 - **Derive later values from earlier ones, and state the relationship.** Expressing the second period in terms of the first says how they relate. Recomputing both from a common origin makes the reader do arithmetic and verify they abut.
 
-- **Prefer the concrete named operation over intermediate variables.** Locals that exist only to make the mechanics work are things the reader must hold; a named operation on the value states intent in place.
+- **Prefer the concrete named operation over intermediate variables.** Locals that exist only to make the mechanics work are things the reader must keep track of; a named operation on the value states intent in place.
 
 - **Walk a chain by recursion, not by reassigning a local in a loop.**
 
@@ -97,7 +97,7 @@ Comment craft is global — see the `## Comments` rules in the global instructio
 The outcome never changes; at the outermost tier the means invert.
 
 - **Unit, model, service, component:** the setup floor is near zero. Inline everything. A helper for one call site is pure noise.
-- **End-to-end, system, browser, request:** the setup floor is irreducible — an authenticated actor, a tenant, navigation. Here _one well-named helper per journey step_ is precisely what buys the one-screen read, and refusing to extract it destroys the outcome in the name of the rule. Everything else still holds: arrange/act/assert, comment discipline, domain naming, fewer cases.
+- **End-to-end, system, browser, request:** the setup floor is irreducible — an authenticated actor, a tenant, navigation. Here _one well-named helper per journey step_ is precisely what buys the one-screen read, and refusing to extract it destroys the outcome in the name of the rule. Everything else still applies: arrange/act/assert, comment discipline, domain naming, fewer cases.
 
 Judge which tier you are in before applying the helper rule.
 

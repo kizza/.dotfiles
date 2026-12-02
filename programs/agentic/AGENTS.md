@@ -59,7 +59,7 @@ A comment earns its place by saying what the code cannot. Write it small, then s
 - **Not on every line.** A note against each of four lines is noise — the reader stops telling signal from habit. Annotate the one or two that need it.
 - **Full width, not narrow.** Wrap around 120 columns; fewer dense lines read better than many fragments. Keep method comments succinct — the how and why in as few lines as it takes.
 - **A stale comment is worse than none.** If it no longer describes what happens, the code is the truth: rewrite the comment to match reality, or remove it.
-- **Never "carries".** It names no relation, so the reader learns nothing: a rate provides a tax, a record has a column, an invoice line applies a tax. Say which one. The same goes for commit bodies and PR descriptions.
+- **Never "carries" or "holds".** Neither names a relation, so the reader learns nothing: a rate provides a tax, a record has a column, an invoice line applies a tax. Say which one. The same goes for commit bodies and PR descriptions.
 
 ## Commit messages
 
@@ -68,7 +68,7 @@ A comment earns its place by saying what the code cannot. Write it small, then s
 - **Body wraps at 72 columns**, and only when it earns one. The 120-column rule under Comments is for code, and does not reach here.
 - **Bullets beat paragraphs.** One line per decision or trade-off — the why, not the what.
 
-Documented in full as the `commit` skill under `programs/agentic/skills/` — read its `references/commit-messages.md` before writing any message. The skill itself holds the grouping rules: which changes belong in which commit.
+Documented in full as the `commit` skill under `programs/agentic/skills/` — read its `references/commit-messages.md` before writing any message. The skill itself states the grouping rules: which changes belong in which commit.
 
 ## Pull request comments
 
@@ -103,4 +103,4 @@ A test's job is to be read. A reviewer must be able to judge the scenario from o
 - **Avoid helper methods**: keep setup inline, or heavily consider factories and variants for composability
 - **Fewer tests, not more.**
 
-Documented in full as the `test-clarity` skill under `programs/agentic/skills/` — read it before writing or editing any test file. It holds the tier rule: at the end-to-end tier the helper guidance inverts, because there the named helper is what buys the one-screen read.
+Documented in full as the `test-clarity` skill under `programs/agentic/skills/` — read it before writing or editing any test file. It states the tier rule: at the end-to-end tier the helper guidance inverts, because there the named helper is what buys the one-screen read.

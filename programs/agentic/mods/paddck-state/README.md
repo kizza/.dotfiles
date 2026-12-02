@@ -10,7 +10,7 @@ Two facts the old wiring had to infer, and now does not have to.
 
 **A finished subagent.** `SubagentStop` fires for a subagent the turn _waited_ for and one it left running, and the two payloads are identical. Paddck told them apart by reading back what the pane already said, over tmux, on every one. The mod watched the foreground turn end, so it knows.
 
-**Whether anything changed at all.** Every hook firing was a `bash` and a `bun`, most of them to conclude that the pane already said what they were about to write. The mod holds the last thing it said and spends a subprocess only on a transition.
+**Whether anything changed at all.** Every hook firing was a `bash` and a `bun`, most of them to conclude that the pane already said what they were about to write. The mod remembers the last thing it said and spends a subprocess only on a transition.
 
 ## What a mod cannot do, and what that cost
 
@@ -32,7 +32,7 @@ Clearing the amber is the mod's half of the bargain, and `announced` is the catc
 | --- | --- | --- |
 | `session.start` | Before the first prompt. Not raised again by `/clear`, `/resume` or `/branch`, which is why identity is read per message rather than cached. | `SessionStart` |
 | `turn.start` | A turn beginning. A subagent's run raises none, so every one of these is the foreground. | `UserPromptSubmit` |
-| `agent.spawn` | A subagent starting. Counted, because the payload that used to hold the count was `Stop`'s. | nothing |
+| `agent.spawn` | A subagent starting. Counted, because the payload that used to include the count was `Stop`'s. | nothing |
 | `turn.complete` | The foreground's is the resting point — whatever is still running then is what the turn left behind. A subagent's says nothing until the foreground has already stopped. | `Stop`, with the running count |
 | `tool.call` on `AskUserQuestion` | A question, as it is asked, and the far side of it in the same hook — answered, escaped out of or failed, the turn has it back either way. | `PreToolUse` then `PostToolUse` |
 | `tool.check` | What the engine decided, counted and not acted on. `ask` does not mean anybody was asked. | nothing; the tally rides along |
@@ -55,7 +55,7 @@ Clearing the amber is the mod's half of the bargain, and `announced` is the catc
 
 ## Running it
 
-Two gates, and only the first is a version. Mods want Claude Code **2.1.287 or later**; below that a mod is not loaded and says nothing about it. Above it, whether a mod loads is also decided by a switch Anthropic serves per process, which no local setting overrides. Measured here over thirteen runs it served off three times, so roughly one session in five starts with no sender at all and paddck's row holds whatever it last knew.
+Two gates, and only the first is a version. Mods want Claude Code **2.1.287 or later**; below that a mod is not loaded and says nothing about it. Above it, whether a mod loads is also decided by a switch Anthropic serves per process, which no local setting overrides. Measured here over thirteen runs it served off three times, so roughly one session in five starts with no sender at all and paddck's row shows whatever it last knew.
 
 The cure is a new process: the switch is rolled afresh each time, and `claude --resume` picks the conversation up and rolls again. The row going quiet is the symptom; this is the confirmation:
 

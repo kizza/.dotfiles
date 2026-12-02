@@ -11,14 +11,14 @@ description: >
 
 # Layout
 
-Keiran works in one tmux server, with paddck over the top of it. tmux holds the panes, windows and sessions; paddck knows what each is _for_ — which agent is in which pane, what it was asked, whether it wants him. The agent sits in a window of its own, and the things it is working on sit near it. Where they sit is a habit worth keeping, because it is what lets him find them without thinking.
+Keiran works in one tmux server, with paddck over the top of it. tmux has the panes, windows and sessions; paddck knows what each is _for_ — which agent is in which pane, what it was asked, whether it wants him. The agent sits in a window of its own, and the things it is working on sit near it. Where they sit is a habit worth keeping, because it is what lets him find them without thinking.
 
 ## The picture
 
 - **A session is an effort.** One per piece of work or per repo he has in play; paddck's `prefix m` moves a pane between them.
 - **A window is a thing.** An agent, a shell in a worktree, an editor, a server. Tabs show the directory's basename, or paddck's label for an agent, so a window needs no name of its own.
 - **New windows open to the right.** `prefix c` is `new-window -a`, and windows renumber, so "to the right of this one" is a stable place rather than an index.
-- **The sidebar is not furniture.** Paddck's toolbar is one pane moved between windows, and every other window holds an empty slot for it. Panes stamped `@paddck_slot`, and the sidebar itself, are never split, resized, killed or moved by the agent.
+- **The sidebar is not furniture.** Paddck's toolbar is one pane moved between windows, and every other window keeps an empty slot for it. Panes stamped `@paddck_slot`, and the sidebar itself, are never split, resized, killed or moved by the agent.
 
 ## Finding yourself
 

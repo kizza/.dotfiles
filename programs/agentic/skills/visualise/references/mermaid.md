@@ -14,7 +14,7 @@ Most Mermaid failures are silent: the parser gives up and the diagram renders as
 
 **`TD`, almost always.** `LR` spreads horizontally and Mermaid scales everything down to fit the width, which is how you get unreadable 9px labels. Use `LR` only for a genuinely linear 3–4 node pipeline.
 
-**Max 10–12 nodes.** Past that, readability collapses even with zoom. For 15+ elements use the hybrid pattern: a 5–8 node Mermaid overview of the module relationships, then CSS grid cards holding the detail. Never cram it all into one diagram.
+**Max 10–12 nodes.** Past that, readability collapses even with zoom. For 15+ elements use the hybrid pattern: a 5–8 node Mermaid overview of the module relationships, then CSS grid cards with the detail. Never cram it all into one diagram.
 
 ## Syntax that silently breaks
 

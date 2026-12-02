@@ -35,7 +35,7 @@ Ask two questions of each item.
 
 **Is it a procedure or a fact?**
 
-- A **procedure** has ordered steps, branches, or a non-obvious mechanism someone would have to rediscover (a specific API needing an undocumented parameter, a permission that must be granted before step 3 or step 3 silently hangs, a probe loop against a vendor). Procedures need a **skill** — memory bullets can't hold ordered steps, and a fact that says "there is a procedure" without the procedure is worse than nothing because it creates false confidence.
+- A **procedure** has ordered steps, branches, or a non-obvious mechanism someone would have to rediscover (a specific API needing an undocumented parameter, a permission that must be granted before step 3 or step 3 silently hangs, a probe loop against a vendor). Procedures need a **skill** — memory bullets can't express ordered steps, and a fact that says "there is a procedure" without the procedure is worse than nothing because it creates false confidence.
 - A **fact** is a single thing that's true: an ID, a trap, a constraint, a decision that was made and why. Facts belong in **memory** (or a repo doc if the whole team needs it and it's about the code rather than the environment).
 
 **Does an existing skill or doc already own this territory?**

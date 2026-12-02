@@ -18,7 +18,7 @@ One worktree per unit of work, all of them under one root:
 
 `<repo>` is the main checkout's directory name, `<slug>` the branch with `/` turned to `-` — so `api/fix-stale-cache` lands at `~/Code/worktrees/<repo>/api-fix-stale-cache`.
 
-Worktrees live outside `~/Code` proper on purpose: `~/Code` holds real repositories, and a worktree sitting at `~/Code/<repo>-something` would be indistinguishable from a repo of that name. Keep `~/Code` for repos.
+Worktrees live outside `~/Code` proper on purpose: `~/Code` is for real repositories, and a worktree sitting at `~/Code/<repo>-something` would be indistinguishable from a repo of that name. Keep `~/Code` for repos.
 
 Nothing about the location is load-bearing — worktree tooling keys off `git worktree list` and the canonical path rather than the directory name, so any directory works. The convention is for Keiran's benefit, not the tooling's.
 

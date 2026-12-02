@@ -22,7 +22,7 @@ Five short parts. A line or two each, in the author's own terms where they gave 
 
    - a complete change;
    - a step towards a larger outcome — name the outcome, and what is deliberately left for a later step;
-   - a temporary measure — name what it holds in place, and what the author says replaces it.
+   - a temporary measure — name what it props up, and what the author says replaces it.
 
    A consideration the author has named as known, deferred or out of scope is known. It is not a finding, however much a lens would otherwise have to say about it.
 
@@ -45,6 +45,6 @@ Anything that is none of these is not a finding.
 ## Do not
 
 - Grade the change against an ideal end state. A step towards it is judged as a step.
-- Mark a temporary measure as incomplete. It is complete when it holds what it was meant to hold.
+- Mark a temporary measure as incomplete. It is complete when it does what it was meant to do.
 - Reconstruct the intent from the diff and then check the diff against it. The reading comes from what the author wrote; where they wrote nothing, say so and ask.
 - Spend the reading narrating the diff. The diff is below it; the reading is what the diff is for.

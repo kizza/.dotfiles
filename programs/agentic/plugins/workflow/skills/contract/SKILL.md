@@ -35,7 +35,7 @@ proposed → in flight → in PR → done
 - **in PR** — pushed and a draft pull request open. The team's work is finished; the humans' begins.
 - **done** — merged or abandoned. The worktree can go.
 
-The two gates the human holds are the two transitions out of their hands: into _in flight_ (which slice) and into _in PR_ (push). Everything between runs without them.
+The human's two gates are the two transitions out of their hands: into _in flight_ (which slice) and into _in PR_ (push). Everything between runs without them.
 
 _In PR_ is where they intervene. They read the PR, or go into the worktree and review the commits directly, and leave remarks. Remarks on a branch in PR send it **back to in flight**: the engineer addresses them, pushes, and it is in PR again. Comments on the pull request — a colleague's, Copilot's — do the same: the engineer answers them, the reviewer looks once more, the engineer rebases and pushes, and the replies wait in its window for the human to post. The stage says whose hands it is in, which is the only thing the board needs to know.
 
@@ -43,7 +43,7 @@ A slice reaching _done_ gets an **outcome** line in the vault beside the proposa
 
 ## The limit
 
-**Three in flight.** Hard-coded here, and the manager's to enforce. A fourth proposal waits in the vault until a slot frees. Three is what one person can hold in their head while doing their own work; it is not a throughput number.
+**Three in flight.** Hard-coded here, and the manager's to enforce. A fourth proposal waits in the vault until a slot frees. Three is what one person can keep in their head while doing their own work; it is not a throughput number.
 
 ## Where state lives
 
@@ -134,7 +134,7 @@ tmux send-keys -t "Agentic:$SLUG" "claude --name $SLUG '/workflow:engineer'" Ent
 
 `send-keys` rather than a command argument to `new-window` so the interactive shell runs its direnv hook before Claude starts. Paddck's hooks register the new agent in the sidebar by themselves.
 
-A second session, **`Review`**, holds the pull requests the human has been asked to review by name, not through a team: one window per pull request, named for the pull request's title as GitHub shows it, whose shell sits in a worktree of that branch. The human places a pull request by its title, not its number. The window name is the state — a request with no window is unhandled, and the manager opens one:
+A second session, **`Review`**, is for the pull requests the human has been asked to review by name, not through a team: one window per pull request, named for the pull request's title as GitHub shows it, whose shell sits in a worktree of that branch. The human places a pull request by its title, not its number. The window name is the state — a request with no window is unhandled, and the manager opens one:
 
 ```bash
 workflow-review "$PR_URL"

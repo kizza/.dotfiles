@@ -25,7 +25,7 @@ Judge against the `## Comments` rules. A comment earns its place by saying what 
 - **Preamble.** The point is not in the first few words.
 - **Restating the code.** A note narrating what the next line plainly does, or repeating the signature.
 - **One on every line.** Four consecutive annotated lines is noise — the reader stops telling signal from habit. Flag the block, not each line, and say which one or two deserve to survive.
-- **Narrow and fragmented.** Wrapped short where 120 columns would have held it in fewer, denser lines.
+- **Narrow and fragmented.** Wrapped short where 120 columns would have fitted it in fewer, denser lines.
 - **Drifted upward.** Sitting on the method or `it` when the line it is about is several lines in. Say which line it belongs beside.
 - **Stale.** The comment no longer describes what happens. The code is the truth: it gets rewritten or removed. This is the most severe comment finding and it is always worth a remark.
 

@@ -23,7 +23,7 @@ For each guard, validation, callback or derived value the change adds, list ever
 
 ## Every transition
 
-Create, update, move to another owner, remove the last child, empty a collection, cancel, undo, reopen. For each one the change touches, what does the other side of the transition still hold?
+Create, update, move to another owner, remove the last child, empty a collection, cancel, undo, reopen. For each one the change touches, what does the other side of the transition still show?
 
 ## Mixed collections
 

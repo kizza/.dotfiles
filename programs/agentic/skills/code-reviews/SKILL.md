@@ -67,15 +67,15 @@ Effort is `high` for anything with behaviour in it, `medium` for a rename or a c
 
 **6. Read the chosen lens files and review here, inline.** One lens at a time, finishing each before the next, so the categories do not compete for attention. Say which lens you are on as you go.
 
-Spawn lens agents only when the change will not fit one context — many files, or a diff long enough that holding it alongside the lenses would crowd out the reading. Then it is **one agent per lens, one pass, no loop and no fixer**, each handed the diff, the changed-file list, the intent reading, the relevant `CLAUDE.md` and `REVIEW.md`, and its own lens file. Give each brief this line verbatim:
+Spawn lens agents only when the change will not fit one context — many files, or a diff long enough that keeping it alongside the lenses would crowd out the reading. Then it is **one agent per lens, one pass, no loop and no fixer**, each handed the diff, the changed-file list, the intent reading, the relevant `CLAUDE.md` and `REVIEW.md`, and its own lens file. Give each brief this line verbatim:
 
 > Perform this review directly. Do not invoke `/code-review`, `/security-review`, the `code-reviews` skill or any other review skill, and do not spawn agents.
 
-**7. Collect the correctness findings** when the fork returns, and hold every finding to the bar. Apply `references/confidence.md` to the fork's findings exactly as to your own: verified against the code, not inferred from naming, and discarded below 70. Two lenses flagging one line from different angles are two findings; two flagging the same thing are one. If the fork did not return, say so in the report; a review without a correctness pass is reported as one.
+**7. Collect the correctness findings** when the fork returns, and judge every finding against the bar. Apply `references/confidence.md` to the fork's findings exactly as to your own: verified against the code, not inferred from naming, and discarded below 70. Two lenses flagging one line from different angles are two findings; two flagging the same thing are one. If the fork did not return, say so in the report; a review without a correctness pass is reported as one.
 
 **8. Deflate before anything is written.** A first read finds more than is worth the author's time. Fork an **adversarial** subagent (`Agent`, fresh context) whose job is to disprove each finding: state it as a failure, the input and the wrong result, then read the code that would stop that failure. A pass with no findings above the bar skips this.
 
-Hand it the diff, the worktree and the findings: each one's `file:line` and claim, never the reasoning behind it, so it does not inherit the case for it. Give its brief the verbatim line from step 6 as well; findings are made of the words a review skill triggers on. A finding is kept only when all of these hold:
+Hand it the diff, the worktree and the findings: each one's `file:line` and claim, never the reasoning behind it, so it does not inherit the case for it. Give its brief the verbatim line from step 6 as well; findings are made of the words a review skill triggers on. A finding is kept only when all of these are true:
 
 - **Concrete.** It can be written as an input and the wrong result it produces, or as an insight that changes how this or later work is built. A finding that cannot be stated that way drops here.
 - **Disproved by reading, not argued.** It looked in the worktree for the guard, the scope or the spec that would stop the failure, and did not find one.
@@ -106,7 +106,7 @@ Open a refinement with `Consider:` so the author knows it is offered, and a rema
 2. **The verdict** — ready to approve; ready once the oversights are addressed; or not yet, with the one reason. Lead with it.
 3. **Oversights**, then **risks**, then **refinements** — each as `file:line` and one line, the lens that found it in brackets.
 4. **For later**, then **dropped** — one line each, with the deflation's reason, so a reader can pull one back.
-5. **The lenses run and skipped**, including whether `/code-review` ran and at what effort, kept against found from the deflation, and the count of remarks written. `remarks list` now holds them.
+5. **The lenses run and skipped**, including whether `/code-review` ran and at what effort, kept against found from the deflation, and the count of remarks written. `remarks list` now shows them.
 
 A clean pass is reported as a clean pass: the reading, the verdict, and what was checked. Nothing to say is the good outcome, not a review that found nothing to say.
 
