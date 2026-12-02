@@ -63,8 +63,6 @@ If arrange is outgrowing assert, the scenario is too big. Split it, or find the 
 
 - **Prefer the concrete named operation over intermediate variables.** Locals that exist only to make the mechanics work are things the reader must keep track of; a named operation on the value states intent in place.
 
-- **Walk a chain by recursion, not by reassigning a local in a loop.**
-
 ## Assertions
 
 - **Assert the one thing the name promised**, using the most expressive form available — a before/after change, an attribute set, an unordered collection match — rather than capturing values into locals and comparing them by hand.
@@ -107,7 +105,8 @@ Judge which tier you are in before applying the helper rule.
 2. **Read the subject under test, and the fixture layer it draws on** — so names can state domain truth, and so existing named states get used instead of hand-written ones.
 3. **Rewrite case by case.** Coverage must stay equal or improve. Where a case is genuinely redundant, or setup proves not load-bearing, remove it and say which and why — never narrow coverage silently.
 4. **Run exactly those test files**, then the linters. Never a whole directory: a broad run costs many minutes and buys nothing the diff hadn't already told you.
-5. **Report** what shrank, which shared declarations and helpers dissolved, which produced preconditions became stated ones, anything intentionally dropped, and any place the principles pulled against each other so the call was a judgement.
+5. **Run them once more against the change reverted.** For each behaviour the commit body or an example's name claims, stash the source hunk, keep the test, and run the file: it should go red, and for that reason. A file that stays green has pinned nothing; add the example that fails, or take the claim out of the body. The reviewer runs this same check (`code-reviews/references/pull-request.md`, question 3), so it is cheaper to run it first.
+6. **Report** what shrank, which shared declarations and helpers dissolved, which produced preconditions became stated ones, anything intentionally dropped, and any place the principles pulled against each other so the call was a judgement.
 
 If the language has no established convention for one of these, apply the principle, choose the idiomatic local equivalent, and name the choice in your report.
 
