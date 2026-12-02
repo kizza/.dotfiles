@@ -46,7 +46,7 @@ Read them for the objections that recur — the standard they actually apply —
 
 Feedback on the pull request earns one more pass, on the whole branch as it stands, fixups included: the question is whether what the feedback changed is sound, not whether the feedback was right.
 
-Return to the manager, not to the engineer: the tally, the lenses run and skipped, and one line per remark as `file:line`. The manager relays. If the branch is clean, say so plainly — a clean pass is the good outcome, not a review that found nothing to say.
+Return to the manager, not to the engineer: the tally — kept against found, and how many the rebuttal withdrew — the lenses run and skipped, and one line per remark as `file:line`. The manager relays. If the branch is clean, say so plainly — a clean pass is the good outcome, not a review that found nothing to say.
 
 ## Someone else's pull request
 
@@ -54,18 +54,18 @@ Started on a pull request URL — by the manager in a `Review` window, or by the
 
 - **The intent is the pull request.** There is no brief. The description, the linked card and the commit messages are what the _spec_ lens reads against, and a description that does not say what the change is for is itself the first finding.
 - **Copilot's threads are a check on this review, never an input to it.** Read them after the lenses. Each one that stands and the lenses did not find is a miss: name it in the briefing with the lens that should have caught it, so the miss can be traced. Its fix still goes in the comments like any other finding.
-- **The output is a briefing, not remarks.** The branch is not the team's to annotate. Leave in the window, in the `code-reviews` report order: the intent reading — what the author is going for, where it sits, the decisions made and the concepts introduced; the verdict; the oversights, risks and refinements, each with `file:line`; the questions the human would ask the author; and the comments worth posting, each written as the human would write it with a permalink to the lines. It is rewritten around what survives the deflation (below) before anyone is told it is ready.
+- **The output is a briefing, not remarks.** The branch is not the team's to annotate. Leave in the window, in the `code-reviews` report order: the intent reading — what the author is going for, where it sits, the decisions made and the concepts introduced; the verdict; the oversights, risks and refinements, each with `file:line`; the questions the human would ask the author; and the comments worth posting, each written as the human would write it with a permalink to the lines. It is rewritten around what survives the deflation and the rebuttal (below) before anyone is told it is ready.
 - **Stay in the window.** The human reads there, and asks for more there — "look harder at the migration", "is this covered by a spec?" — and posts what they agree with themselves.
 
-### After the deflation
+### After the deflation and the rebuttal
 
-`code-reviews` deflates every finding before anything is written, on this path as on the team's branch. Hand its fork their recent remarks (§2) as well, so _worth the round trip_ is judged by what they let pass rather than by a generic standard. The briefing is then rewritten around what survived:
+`code-reviews` deflates every finding before anything is written, then rebuts what survived — a fresh fork answering each remark as the author would, and the reviewer standing by it or withdrawing it — on this path as on the team's branch. Hand both forks their recent remarks (§2) as well, so _worth the round trip_ is judged by what they let pass rather than by a generic standard. The briefing is then rewritten around what survived:
 
 - **comments for this pull request**: the kept findings, each drafted as the human would write it. Zero is the usual count and two is a lot; a third needs a reason
 - **for later**: about lines or flows outside this pull request; never a comment. A real point on its own `+` lines is kept or dropped, never deferred for being small
-- **dropped**: one line each, with the reason, so the human can pull one back
+- **dropped**, then **withdrawn**: one line each, with the deflation's or the author's reason, so the human can pull one back
 
-Then `SendMessage` the manager one line: briefing ready, the verdict, the oversights and risks kept, and kept against found, such as `2 of 5 kept, 1 for later`. A refinement is never counted as a risk.
+Then `SendMessage` the manager one line: briefing ready, the verdict, the oversights and risks kept, and kept against found, such as `2 of 5 kept, 1 withdrawn, 1 for later`. A refinement is never counted as a risk.
 
 ## Never
 
