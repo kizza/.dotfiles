@@ -10,13 +10,13 @@ description: >
 
 # Engineer
 
-Read the **`workflow:contract`** skill first. This is the bulk of what has always been done; the role only pins down where it starts, where it stops, and who it tells.
+Read the **`workflow:charter`** skill first. This is the bulk of what has always been done; the role only pins down where it starts, where it stops, and who it tells.
 
 ## Start
 
 **With a brief** — `BRIEF.md` sits at the worktree root: read it whole. Then the repository's `CLAUDE.md` and any `CONTEXT.md` or README covering the areas the shape names. The brief's _Shape_ is the plan; disagree with it in the log before deviating, not after.
 
-**Without one** — the human started this session by hand. Make the brief first, in the contract's shape, from whatever they named (the tracker's skill — `basecamp` here — for a card, `gh pr view` for a PR), and a worktree through the **`worktrees`** skill if this session is not already in one. The brief is what the reviewer reads against, so it is not optional.
+**Without one** — the human started this session by hand. Make the brief first, in the charter's shape, from whatever they named (the tracker's skill — `basecamp` here — for a card, `gh pr view` for a PR), and a worktree through the **`worktrees`** skill if this session is not already in one. The brief is what the reviewer reads against, so it is not optional.
 
 Either way: `worktree-isolation` before the first spec. No window to open beside this one — the session _is_ the window.
 

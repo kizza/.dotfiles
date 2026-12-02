@@ -2,7 +2,7 @@
 
 A small team of Claude roles that takes work from a pile to a pull request, with you deciding only two things: **which slice to pick up**, and **when to push**. Everything between those runs on its own.
 
-The roles are skills, not agents. Each is a lens over the craft skills that already exist — `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `triage`, `worktrees` — saying who reads what, what they produce, and who they hand to. `skills/contract/` is the contract they all read first.
+The roles are skills, not agents. Each is a lens over the craft skills that already exist — `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `triage`, `worktrees` — saying who reads what, what they produce, and who they hand to. `skills/charter/` is the charter they all read first.
 
 It is packaged as a Claude Code plugin, so the skills are `workflow:manager`, `workflow:product` and so on — loaded from this directory through `CLAUDE_CODE_PLUGIN_DIRS`, or installed from a marketplace.
 
@@ -80,7 +80,7 @@ The manager remembers nothing between ticks on purpose. Kill it and start it aga
 
 ## What it leans on
 
-Craft skills: `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `remarks-retro`, `triage`, `worktrees`, `worktree-isolation`, `obsidian`, `run`, `cherry-rebase`, and whichever skill owns the tracker (`basecamp` here). Tools: tmux, `gh`, the `remarks` CLI and its archive, paddck for the sidebar and annotations, an Obsidian vault with `Effort*/` notes. Swap any of them for your own equivalent; the contract names what each is for, not how it is built.
+Craft skills: `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `remarks-retro`, `triage`, `worktrees`, `worktree-isolation`, `obsidian`, `run`, `cherry-rebase`, and whichever skill owns the tracker (`basecamp` here). Tools: tmux, `gh`, the `remarks` CLI and its archive, paddck for the sidebar and annotations, an Obsidian vault with `Effort*/` notes. Swap any of them for your own equivalent; the charter names what each is for, not how it is built.
 
 ## Measuring product
 
