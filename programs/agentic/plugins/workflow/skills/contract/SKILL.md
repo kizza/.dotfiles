@@ -144,6 +144,27 @@ workflow-review "$PR_URL"
 
 It also writes `~/.config/paddck/annotations/pr-<number>.json` on the worktree's `checkoutPath`, headed `#<number>: <title>` and linking the pull request. The number stays in view with several open at once, and the headline outranks the session's first typed prompt, which in a review is a follow-up in warm context rather than what the session is for. It has no `progress`: a review is not a slice and has no stage.
 
+Reviews are partitioned so the human can spend attention by group rather than by window. `Review` takes whatever
+belongs to no group; a group is its own session named `Review · <group>`, so everything that reads review
+windows finds them all by the `Review` prefix:
+
+```bash
+workflow-review --session "Review · <stack>" --note "<author>" --order 61 <url>...   # a stack, in stack order
+workflow-review --session "Review · Code health" --order 70 <url>
+```
+
+- **A stack** is a run of pull requests the human names, usually one author's. GitHub knows only chains (a pull
+  request whose base is another's head), so a stack is named by the human and its members come from that
+  conversation; `workflow-review` orders them base first, chain by chain, and a window joins the end of its
+  session, so the session reads in that order.
+- **Code health** is for maintenance pull requests: the ones outside every effort in flight, by the rule the human
+  gave for whose and which, kept in the manager's memory.
+- `--note` and `--order` file a note against the session itself, `~/.config/paddck/annotations/session-<slug>.json`
+  on `workspace` by the session's name: the author beside its window count, and where it sits in paddck, lower
+  first. Unnumbered sessions count as 50; `Review` is 60, each stack 61, code health 70, so the review sessions
+  sit together after the working ones, plain first and code health last.
+- A window already open in another review session is moved, not reopened; its reviewer keeps running.
+
 These windows are the human's reading room, not slots: they do not count against the limit of three, and nothing in them is posted to the pull request. The human closes a window when they are done with it; once its pull request merges or they approve it, the manager closes it and removes its worktree.
 
 ## Gates, restated for every role

@@ -63,19 +63,21 @@ Two reviewer passes at most. The second is the bound, not the target: a clean fi
 
 Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` names the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line records the number seen.
 
-**4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window name in `review_windows` gets one: `workflow-review <url>`, as the contract shows, adds the worktree, opens the `Review` window named for the title and starts the reviewer in it. The window and the session are named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not building, and do not count against the three. _Briefing ready_ comes only after the reviewer's own adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again from here.
+**4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window name in `review_windows` gets one: `workflow-review <url>`, as the contract shows, adds the worktree, opens a window named for the title in a review session and starts the reviewer in it. Route it as it arrives: into the group it plainly belongs to (`--session`, the contract's review groups) — a member of a stack the human has named, or code health by the rule the human gave, kept in memory — else into `Review`. Say in the roll-up where each one went, so the human can move it. A new stack is the human's to name: when several requests arrive from one author on chained branches, offer them as a stack rather than filing them into one. The window and the session are named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not building, and do not count against the three. _Briefing ready_ comes only after the reviewer's own adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again from here.
 
 A review whose pull request has merged, or which the human has approved, is finished, and the manager clears it without asking: the window and the reviewer session in it, the worktree, the local branch it checked out, and its annotation. Find the window by the worktree its pane sits in, not by name, and close it by id:
 
 ```bash
 WORKTREE=~/Code/worktrees/<repo>/pr-<number>
 BRANCH=$(git -C "$WORKTREE" branch --show-current)
-tmux list-windows -t Review -F '#{window_id} #{pane_current_path}' \
+tmux list-windows -a -F '#{window_id} #{pane_current_path}' \
   | awk -v w="$WORKTREE" '$2 == w { print $1 }' | xargs -n1 tmux kill-window -t
 git -C ~/Code/<repo> worktree remove --force "$WORKTREE"
 git -C ~/Code/<repo> branch -D "$BRANCH"
 rm -f ~/.config/paddck/annotations/pr-<number>.json
 ```
+
+When that leaves a group's session with no window, tmux closes it; remove its `session-<slug>.json` note too.
 
 Say what was cleared in the roll-up. A review worktree contains nothing of the human's, which is why it needs no yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/`, such as a file they added, it is no longer only a review: ask before clearing.
 
@@ -112,7 +114,7 @@ Then the same board, dated, appended to `Working notes` — one write, through t
 
 ## Notifications
 
-Tracker mentions and assignments are rolled up, not relayed. Two piles: _needs you_ (a question to them, a card assigned) and _for information_ (everything else, one line each). A review request is neither: it is opened in the `Review` session, and the roll-up says where its briefing stands. Never reply to any of it; never post to a card. If a notification is plainly about a slice in flight, note it in that brief's log so the engineer sees it.
+Tracker mentions and assignments are rolled up, not relayed. Two piles: _needs you_ (a question to them, a card assigned) and _for information_ (everything else, one line each). A review request is neither: it is opened in a review session, and the roll-up says where its briefing stands. Never reply to any of it; never post to a card. If a notification is plainly about a slice in flight, note it in that brief's log so the engineer sees it.
 
 ## Never
 

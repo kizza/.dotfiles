@@ -6,9 +6,11 @@
 # Keiran and wake the manager session, through a one-shot Claude that sends it the message. A quiet day
 # costs no tokens. See the manager skill's scripts/state.py for the graph and the diff; the skill for the standup.
 #
-# `workflow-review`: opens the reading room for a pull request Keiran was asked to review — worktree, `Review`
-# tmux window and reviewer session, the last two named for the pull request's title, and a paddck annotation
-# headed with its number. See the manager skill's scripts/review.sh.
+# `workflow-review`: opens the reading room for each pull request Keiran was asked to review — worktree, a
+# window in a review tmux session and reviewer session, the last two named for the pull request's title, and a
+# paddck annotation headed with its number. Several open in stack order, and `--session` files them into a
+# group of their own (`Review · <group>`), with a note and an order for its row. See the manager skill's
+# scripts/review.sh.
 
 let
   logFile = "${config.home.homeDirectory}/Library/Logs/workflow-state.log";
