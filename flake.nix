@@ -136,6 +136,7 @@
             ./programs/pi.nix
             ./programs/piper
             ./programs/workflow
+            ./programs/zen
           ];
         };
 
