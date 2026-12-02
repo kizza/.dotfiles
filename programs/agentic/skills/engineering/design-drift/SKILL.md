@@ -6,7 +6,8 @@ description: >
   reviewer approves it in a minute: the change as a diff, the guide's rule quoted, before and after screenshots, and
   where it shows and where it doesn't. Use on "design drift", "find the next drift", "another style guide PR", or
   when handed a style guide and asked to bring the code into line with it. One run, one pull request. It asks rather
-  than decides whenever the guide or the code leaves room for argument.
+  than decides whenever the guide or the code leaves room for argument. In the workflow charter's terms it is a
+  ratchet: work drawn from a rule and the code, not from a card.
 ---
 
 # Design drift
