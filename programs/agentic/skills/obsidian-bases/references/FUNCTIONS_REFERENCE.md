@@ -3,7 +3,7 @@
 ## Global Functions
 
 | Function | Signature | Description |
-|----------|-----------|-------------|
+| --- | --- | --- |
 | `date()` | `date(string): date` | Parse string to date. Format: `YYYY-MM-DD HH:mm:ss` |
 | `duration()` | `duration(string): duration` | Parse duration string |
 | `now()` | `now(): date` | Current date and time |
@@ -22,35 +22,36 @@
 
 ## Any Type Functions
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `isTruthy()` | `any.isTruthy(): boolean` | Coerce to boolean |
-| `isType()` | `any.isType(type): boolean` | Check type |
-| `toString()` | `any.toString(): string` | Convert to string |
+| Function     | Signature                   | Description       |
+| ------------ | --------------------------- | ----------------- |
+| `isTruthy()` | `any.isTruthy(): boolean`   | Coerce to boolean |
+| `isType()`   | `any.isType(type): boolean` | Check type        |
+| `toString()` | `any.toString(): string`    | Convert to string |
 
 ## Date Functions & Fields
 
 **Fields:** `date.year`, `date.month`, `date.day`, `date.hour`, `date.minute`, `date.second`, `date.millisecond`
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `date()` | `date.date(): date` | Remove time portion |
-| `format()` | `date.format(string): string` | Format with Moment.js pattern |
-| `time()` | `date.time(): string` | Get time as string |
-| `relative()` | `date.relative(): string` | Human-readable relative time |
-| `isEmpty()` | `date.isEmpty(): boolean` | Always false for dates |
+| Function     | Signature                     | Description                   |
+| ------------ | ----------------------------- | ----------------------------- |
+| `date()`     | `date.date(): date`           | Remove time portion           |
+| `format()`   | `date.format(string): string` | Format with Moment.js pattern |
+| `time()`     | `date.time(): string`         | Get time as string            |
+| `relative()` | `date.relative(): string`     | Human-readable relative time  |
+| `isEmpty()`  | `date.isEmpty(): boolean`     | Always false for dates        |
 
 ## Duration Type
 
 When subtracting two dates, the result is a **Duration** type (not a number). Duration has its own properties and methods.
 
 **Duration Fields:**
-| Field | Type | Description |
-|-------|------|-------------|
-| `duration.days` | Number | Total days in duration |
-| `duration.hours` | Number | Total hours in duration |
-| `duration.minutes` | Number | Total minutes in duration |
-| `duration.seconds` | Number | Total seconds in duration |
+
+| Field                   | Type   | Description                    |
+| ----------------------- | ------ | ------------------------------ |
+| `duration.days`         | Number | Total days in duration         |
+| `duration.hours`        | Number | Total hours in duration        |
+| `duration.minutes`      | Number | Total minutes in duration      |
+| `duration.seconds`      | Number | Total seconds in duration      |
 | `duration.milliseconds` | Number | Total milliseconds in duration |
 
 **IMPORTANT:** Duration does NOT support `.round()`, `.floor()`, `.ceil()` directly. You must access a numeric field first (like `.days`), then apply number functions.
@@ -94,7 +95,7 @@ When subtracting two dates, the result is a **Duration** type (not a number). Du
 **Field:** `string.length`
 
 | Function | Signature | Description |
-|----------|-----------|-------------|
+| --- | --- | --- |
 | `contains()` | `string.contains(value): boolean` | Check substring |
 | `containsAll()` | `string.containsAll(...values): boolean` | All substrings present |
 | `containsAny()` | `string.containsAny(...values): boolean` | Any substring present |
@@ -112,21 +113,21 @@ When subtracting two dates, the result is a **Duration** type (not a number). Du
 
 ## Number Functions
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `abs()` | `number.abs(): number` | Absolute value |
-| `ceil()` | `number.ceil(): number` | Round up |
-| `floor()` | `number.floor(): number` | Round down |
-| `round()` | `number.round(digits?): number` | Round to digits |
+| Function    | Signature                           | Description          |
+| ----------- | ----------------------------------- | -------------------- |
+| `abs()`     | `number.abs(): number`              | Absolute value       |
+| `ceil()`    | `number.ceil(): number`             | Round up             |
+| `floor()`   | `number.floor(): number`            | Round down           |
+| `round()`   | `number.round(digits?): number`     | Round to digits      |
 | `toFixed()` | `number.toFixed(precision): string` | Fixed-point notation |
-| `isEmpty()` | `number.isEmpty(): boolean` | Not present |
+| `isEmpty()` | `number.isEmpty(): boolean`         | Not present          |
 
 ## List Functions
 
 **Field:** `list.length`
 
 | Function | Signature | Description |
-|----------|-----------|-------------|
+| --- | --- | --- |
 | `contains()` | `list.contains(value): boolean` | Element exists |
 | `containsAll()` | `list.containsAll(...values): boolean` | All elements exist |
 | `containsAny()` | `list.containsAny(...values): boolean` | Any element exists |
@@ -144,7 +145,7 @@ When subtracting two dates, the result is a **Duration** type (not a number). Du
 ## File Functions
 
 | Function | Signature | Description |
-|----------|-----------|-------------|
+| --- | --- | --- |
 | `asLink()` | `file.asLink(display?): Link` | Convert to link |
 | `hasLink()` | `file.hasLink(otherFile): boolean` | Has link to file |
 | `hasTag()` | `file.hasTag(...tags): boolean` | Has any of the tags |
@@ -153,21 +154,21 @@ When subtracting two dates, the result is a **Duration** type (not a number). Du
 
 ## Link Functions
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `asFile()` | `link.asFile(): file` | Get file object |
-| `linksTo()` | `link.linksTo(file): boolean` | Links to file |
+| Function    | Signature                     | Description     |
+| ----------- | ----------------------------- | --------------- |
+| `asFile()`  | `link.asFile(): file`         | Get file object |
+| `linksTo()` | `link.linksTo(file): boolean` | Links to file   |
 
 ## Object Functions
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `isEmpty()` | `object.isEmpty(): boolean` | No properties |
-| `keys()` | `object.keys(): list` | List of keys |
-| `values()` | `object.values(): list` | List of values |
+| Function    | Signature                   | Description    |
+| ----------- | --------------------------- | -------------- |
+| `isEmpty()` | `object.isEmpty(): boolean` | No properties  |
+| `keys()`    | `object.keys(): list`       | List of keys   |
+| `values()`  | `object.values(): list`     | List of values |
 
 ## Regular Expression Functions
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
+| Function    | Signature                         | Description     |
+| ----------- | --------------------------------- | --------------- |
 | `matches()` | `regexp.matches(string): boolean` | Test if matches |

@@ -154,7 +154,7 @@ Inline footnote.^[This is inline.]
 
 ## Complete Example
 
-````markdown
+```markdown
 ---
 title: Project Alpha
 date: 2024-01-15
@@ -185,7 +185,7 @@ The algorithm uses $O(n \log n)$ sorting. See [[Algorithm Notes#Sorting]] for de
 ![[Architecture Diagram.png|600]]
 
 Reviewed in [[Meeting Notes 2024-01-10#Decisions]].
-````
+```
 
 ## References
 

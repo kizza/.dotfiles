@@ -89,8 +89,7 @@ Full CLI coverage: 155 endpoints across todos, cards, messages, files, schedule,
    - **`[@Name](mention:SGID)`** — zero API calls, embeds SGID directly (preferred for agents)
    - **`[@Name](person:ID)`** — one API call, resolves person ID to SGID via pingable set
    - **`@sgid:VALUE`** — inline SGID embed for pipeline composability
-   - **`@Name` / `@First.Last`** — fuzzy name resolution (may be ambiguous)
-   For todos, documents, and cards, content is sent as-is — use plain text or HTML directly.
+   - **`@Name` / `@First.Last`** — fuzzy name resolution (may be ambiguous) For todos, documents, and cards, content is sent as-is — use plain text or HTML directly.
 6. **Project scope is mandatory for most commands** — via `--in <project>` or `.basecamp/config.json`. Cross-project exceptions: `basecamp reports assigned` for assigned work, `basecamp assignments` for structured assignment views, `basecamp reports overdue` for overdue todos, `basecamp reports schedule` for upcoming schedule across all projects, `basecamp recordings <type>` for browsing by type, `basecamp notifications` for notifications, `basecamp gauges list` for account-wide gauges.
 
 ### Output Modes
@@ -98,7 +97,7 @@ Full CLI coverage: 155 endpoints across todos, cards, messages, files, schedule,
 **Choosing a mode:**
 
 | Goal | Flag | Format |
-|------|------|--------|
+| --- | --- | --- |
 | Filter/extract JSON data | `--jq '<expr>'` | Built-in jq filter (no external jq needed). Implies `--json`; filter runs on the envelope. |
 | Filter in agent mode | `--agent --jq '<expr>'` | Filter runs on data-only payload (no envelope), matching `--agent` contract. |
 | Full JSON output | `--json` | JSON envelope: `{ok, data, summary, breadcrumbs, meta}` |
@@ -147,7 +146,7 @@ basecamp <cmd> --page 1     # First page only, no auto-pagination
 > **Note:** Most queries require project scope (via `--in <project>` or `.basecamp/config.json`). Cross-project exceptions: `basecamp reports assigned`, `basecamp assignments`, `basecamp reports overdue`, `basecamp reports schedule`, `basecamp recordings <type>`, `basecamp notifications`, `basecamp gauges list`.
 
 | Task | Command |
-|------|---------|
+| --- | --- |
 | List projects | `basecamp projects list --json` |
 | My todos (in project) | `basecamp todos list --assignee me --in <project> --json` |
 | My todos (cross-project) | `basecamp reports assigned --json` (defaults to "me") |
@@ -202,6 +201,7 @@ basecamp url parse "https://3.basecamp.com/2914079/buckets/41746046/messages/947
 Returns: `account_id`, `project_id`, `type`, `recording_id`, `comment_id` (from fragment).
 
 **URL patterns:**
+
 - `/buckets/27/messages/123` - Message 123 in project 27
 - `/buckets/27/messages/123#__recording_456` - Comment 456 on message 123
 - `/buckets/27/card_tables/cards/789` - Card 789
@@ -212,6 +212,7 @@ Returns: `account_id`, `project_id`, `type`, `recording_id`, `comment_id` (from 
 - `/buckets/27/schedule_entries/404` - Schedule entry 404
 
 **Replying to comments:**
+
 ```bash
 # Comments are flat - reply to the parent recording_id, not the comment_id
 basecamp url parse "https://...messages/123#__recording_456" --json
@@ -348,13 +349,10 @@ basecamp files download <upload_id> --out - --in <project>
 
 ### Working with Attachments (Multimodal Agent Workflow)
 
-Messages, todos, cards, and documents may contain images and file attachments
-(mockups, screenshots, annotated designs). Show commands surface these as
-field-scoped collections — `content_attachments` and/or `description_attachments`
-— keyed by which rich-text attribute contained them. The notice field hints at
-the download command.
+Messages, todos, cards, and documents may contain images and file attachments (mockups, screenshots, annotated designs). Show commands surface these as field-scoped collections — `content_attachments` and/or `description_attachments` — keyed by which rich-text attribute contained them. The notice field hints at the download command.
 
 **Step 1: Fetch the recording and check for attachments**
+
 ```bash
 basecamp todos show <id> --json
 # Response includes description_attachments when attachments are present
@@ -363,6 +361,7 @@ basecamp todos show <id> --json
 ```
 
 **Step 2 (one-shot): Download attachments with the show command**
+
 ```bash
 # --download-attachments fetches + downloads in one shot
 basecamp todos show <id> --download-attachments --json
@@ -371,16 +370,13 @@ basecamp todos show <id> --download-attachments --json
 ```
 
 **Step 2 (two-step alternative): Download separately**
+
 ```bash
 # Download all at once (shows progress on stderr)
 basecamp attachments download <id> --out /tmp/attachments
 ```
 
-**Step 3: View images with your native file-read tool**
-For multimodal LLMs (Claude, Gemini), use your file-read tool on the `path`
-from the response to view downloaded images directly — no browser needed.
-This surfaces visual context (mockups, screenshots, annotated designs) that
-is often the most important part of a Basecamp todo or message.
+**Step 3: View images with your native file-read tool** For multimodal LLMs (Claude, Gemini), use your file-read tool on the `path` from the response to view downloaded images directly — no browser needed. This surfaces visual context (mockups, screenshots, annotated designs) that is often the most important part of a Basecamp todo or message.
 
 ```bash
 # Stream a single image to stdout for piping
@@ -390,10 +386,7 @@ basecamp attachments download <id> --file mockup.png --out -
 basecamp attachments download <id> --index 2 --out -
 ```
 
-**Key pattern:** When a show command response contains `content_attachments`
-or `description_attachments`, always download and view them — visual context is
-often more important than the text content. Use `--download-attachments` for
-one-shot fetch+download, or follow the breadcrumb hint for two-step control.
+**Key pattern:** When a show command response contains `content_attachments` or `description_attachments`, always download and view them — visual context is often more important than the text content. Use `--download-attachments` for one-shot fetch+download, or follow the breadcrumb hint for two-step control.
 
 ## Resource Reference
 
@@ -468,6 +461,7 @@ basecamp cards move <id> --to <column_id> --on-hold   # Move to on-hold of targe
 **Limitation:** Basecamp does not track when cards are moved between columns. The `updated_at` field updates on any modification and cannot reliably indicate when a card was completed.
 
 **Card Steps (checklists):**
+
 ```bash
 basecamp cards steps <card_id> --in <project>     # List steps
 basecamp cards step create "Step" --card <id> --in <project>
@@ -476,6 +470,7 @@ basecamp cards step uncomplete <step_id>
 ```
 
 **Column management:**
+
 ```bash
 basecamp cards column show <id> --in <project>
 basecamp cards column create "Name" --in <project>
@@ -602,6 +597,7 @@ basecamp recordings cards --status archived --all --json  # Include archived car
 **Status filtering:** By default, only `active` recordings are returned. Use `--status archived` or `--status trashed` to query other statuses. You may need separate queries to get complete data (e.g., active + archived).
 
 **Status management:**
+
 ```bash
 basecamp recordings trash <id> --in <project>     # Move to trash
 basecamp recordings archive <id> --in <project>   # Archive
@@ -773,6 +769,7 @@ The CLI uses two directory namespaces: `basecamp` for your Basecamp identity and
 ```
 
 **Per-repo config:** `.basecamp/config.json`
+
 ```json
 {
   "project_id": "12345",
@@ -781,6 +778,7 @@ The CLI uses two directory namespaces: `basecamp` for your Basecamp identity and
 ```
 
 **Initialize:**
+
 ```bash
 basecamp config init
 basecamp config set project_id <id>
@@ -800,6 +798,7 @@ basecamp config untrust /path/to/.basecamp/config.json  # Revoke trust for speci
 ```
 
 **Check context:**
+
 ```bash
 cat .basecamp/config.json 2>/dev/null || echo "No project configured"
 ```
@@ -809,6 +808,7 @@ cat .basecamp/config.json 2>/dev/null || echo "No project configured"
 ## Error Handling
 
 **General diagnostics:**
+
 ```bash
 basecamp doctor --json                            # Check CLI health, auth, connectivity
 ```
@@ -816,6 +816,7 @@ basecamp doctor --json                            # Check CLI health, auth, conn
 **Rate limiting (429):** The CLI handles backoff automatically. If you see 429 errors, reduce request frequency.
 
 **Authentication errors:**
+
 ```bash
 basecamp auth status                              # Check auth
 basecamp auth login                               # Re-authenticate
@@ -824,6 +825,7 @@ basecamp auth login --device-code                 # Headless: display URL, paste
 ```
 
 **Network errors / localhost URLs:**
+
 ```bash
 # Check for dev config
 cat ~/.config/basecamp/config.json
@@ -832,12 +834,14 @@ cat ~/.config/basecamp/config.json
 ```
 
 **Not found errors:**
+
 ```bash
 basecamp auth status                              # Verify auth working
 cat ~/.config/basecamp/accounts.json              # Check available accounts
 ```
 
 **Required arguments are positional (not flags):**
+
 - `basecamp todo "Buy milk"` (not `--content`)
 - `basecamp card "New feature"` (not `--title`)
 - `basecamp message "Subject" "Body"` (not `--subject`)
@@ -847,9 +851,7 @@ cat ~/.config/basecamp/accounts.json              # Check available accounts
 - `basecamp checkins answer create <question-id> "content"` (not `--question`)
 - `--date YYYY-MM-DD` is optional for `checkins answer create`; if omitted, it defaults to today
 
-**Missing argument errors (code: "usage"):**
-When a required positional argument is missing, the CLI returns a structured error naming
-the specific argument. Use this for elicitation:
+**Missing argument errors (code: "usage"):** When a required positional argument is missing, the CLI returns a structured error naming the specific argument. Use this for elicitation:
 
 ```bash
 $ basecamp todo --json
@@ -888,7 +890,7 @@ basecamp people list --jq '[.data[] | {name: .name, email: .email_address}]'
 ## Exit Codes
 
 | Exit | Meaning | Fix |
-|------|---------|-----|
+| --- | --- | --- |
 | 0 | OK | — |
 | 1 | Usage error | Check `basecamp <cmd> --help` |
 | 2 | Not found | Verify ID/URL exists |

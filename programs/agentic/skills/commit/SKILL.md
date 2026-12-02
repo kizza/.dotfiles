@@ -9,25 +9,24 @@ Review the uncommitted changes, determine how they naturally group into a set of
 
 # Guidelines:
 
-* Group changes by intent, not by file.
-* Build towards a change, introducing elements or foundations, before their use
-* A new method lands in the commit with its first caller. A commit that adds a method nothing calls
-  yet asks the reader to trust its use; folded together, the caller shows what it is for.
-* Rename or remove as a clean commit _before_ a refactor for clarity
-* Balance the above with the fewest commits that still clearly separate unrelated concerns.
-* Do not create commits for incidental fixes made while developing the branch (typos, formatting, small corrections).
-* Create separate commits when a change solves a different problem, represents an important design decision, or would reasonably be reverted independently.
-- Specs covering a change MUST always be within the commit that they are covering, they are a coherent and logic change.
-- Before committing, any test file in the tree gets a `test-clarity` read — each example judgeable from one screen, preconditions stated rather than produced, no helper for a single call site. Fold the cleanup into the commit that owns the test, never a follow-up.
-* Each commit should be understandable in isolation and answer:
-  * What changed?
-  * Why did it change?
+- Group changes by intent, not by file.
+- Build towards a change, introducing elements or foundations, before their use
+- A new method lands in the commit with its first caller. A commit that adds a method nothing calls yet asks the reader to trust its use; folded together, the caller shows what it is for.
+- Rename or remove as a clean commit _before_ a refactor for clarity
+- Balance the above with the fewest commits that still clearly separate unrelated concerns.
+- Do not create commits for incidental fixes made while developing the branch (typos, formatting, small corrections).
+- Create separate commits when a change solves a different problem, represents an important design decision, or would reasonably be reverted independently.
+
+* Specs covering a change MUST always be within the commit that they are covering, they are a coherent and logic change.
+* Before committing, any test file in the tree gets a `test-clarity` read — each example judgeable from one screen, preconditions stated rather than produced, no helper for a single call site. Fold the cleanup into the commit that owns the test, never a follow-up.
+
+- Each commit should be understandable in isolation and answer:
+  - What changed?
+  - Why did it change?
 
 ## Commit messages
 
-Read `references/commit-messages.md` before writing any message — it owns the subject and body
-rules: the 50-column label naming the operation, the artefact spelled as the code spells it, the
-72-column body that only appears when it earns one.
+Read `references/commit-messages.md` before writing any message — it owns the subject and body rules: the 50-column label naming the operation, the artefact spelled as the code spells it, the 72-column body that only appears when it earns one.
 
 Before committing, briefly explain the proposed commit plan and why the chosen boundaries exist.
 

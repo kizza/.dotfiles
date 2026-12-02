@@ -40,3 +40,4 @@ Use this schema unless the user asks otherwise:
 
 ```csv
 note,theme,cluster,type,priority,colour,tags,source
+```
