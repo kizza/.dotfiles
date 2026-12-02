@@ -40,7 +40,7 @@ Judge against the `## Comments` rules. A comment earns its place by saying what 
 
 ## Tests
 
-If the change touches a test file, read the `test-clarity` skill (`~/.claude/skills/test-clarity/SKILL.md`) and judge against it. A reviewer must be able to take the scenario from one screen.
+If the change touches a test file, read the `test-clarity` skill and judge against it. A reviewer must be able to take the scenario from one screen.
 
 - An example that cannot be read alone — setup hoisted above it, or a helper it makes the reader chase.
 - Setup that reaches a state by running the system under test, where it could assert the state into being.
