@@ -120,7 +120,8 @@ in
   programs.claude-code = {
     enable = true;
     package = edgePkgs.claude-code; # Use edge packages for latest
-    skills = ./agentic/skills;
+    # Flattened from the grouped directory by `agentic/skills.nix`, since this module reads one level.
+    skills = import ./agentic/skills.nix { inherit lib; };
 
     # Global instructions loaded in every project. One `AGENTS.md` under `agentic/` serves every harness;
     # this module writes it as `~/.claude/CLAUDE.md`, the name Claude Code reads.

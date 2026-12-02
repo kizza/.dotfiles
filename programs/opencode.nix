@@ -1,4 +1,4 @@
-{ config, pkgs, edgePkgs, ... }:
+{ config, pkgs, edgePkgs, lib, ... }:
 
 let
   # TEMP: 1.18.30 currently crashes when sending prompts.
@@ -91,10 +91,9 @@ in
         You are QA. Run security checks (grep for secrets, basic static analysis) and spelling (use aspell or similar if available). Report issues only — no fixes. Flag anything blocking.
       '';
     };
-    # The same directory Claude Code reads (see claude.nix) — both agents expect
-    # <dir>/<name>/SKILL.md, so one copy serves both and a new skill lands in
-    # each of them at once.
-    skills = ./agentic/skills;
+    # The same skills Claude Code gets (see claude.nix): both modules expect <dir>/<name>/SKILL.md, so
+    # `agentic/skills.nix` flattens the grouped directory once and a new skill lands in each at once.
+    skills = import ./agentic/skills.nix { inherit lib; };
     commands = {
       commit = ''
         ---

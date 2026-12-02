@@ -1,14 +1,15 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 # `conversation`: a session where speech is the whole reply. Keiran dictates with VoiceInk on Right
 # Option and hears the agent through piper-server (programs/piper); the agent speaks for itself with
-# `piper_say`. See conversation.py for how the pieces fit, and ../skills/speaking for how it talks.
+# `piper_say`. See conversation.py for how the pieces fit, and the `speaking` skill for how it talks.
 
 let
   # Karabiner's shell has neither aerospace (self-installed to ~/.local/bin) nor the nix profile on PATH
   userPath = ''export PATH="$HOME/.local/bin:$HOME/.nix-profile/bin:$PATH"'';
 
-  speaking = ../skills/speaking;
+  # Found through the same map the harnesses use, so regrouping the skills cannot leave this behind.
+  speaking = (import ../skills.nix { inherit lib; }).speaking;
 
   # The agent runs without skills, so the speaking skill travels inside its instructions: the skill
   # body with its frontmatter stripped, then the wording rules it points at.
