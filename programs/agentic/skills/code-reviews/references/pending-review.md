@@ -7,14 +7,9 @@ read_when:
 
 # Pending review
 
-Everything an agent writes on a pull request goes into a pending review — findings, replies to Copilot, replies
-to another agent. Nothing is ever published. A review's findings still stay in the conversation and in remarks
-by default; they go on the pull request only when the human asks ("draft comments", "a pending review", "leave
-them unsubmitted"). A pending review is visible only to its author, the owner of the `gh` token, until they
-submit it from GitHub's Files changed tab.
+Everything an agent writes on a pull request goes into a pending review — findings, replies to Copilot, replies to another agent. Nothing is ever published. A review's findings still stay in the conversation and in remarks by default; they go on the pull request only when the human asks ("draft comments", "a pending review", "leave them unsubmitted"). A pending review is visible only to its author, the owner of the `gh` token, until they submit it from GitHub's Files changed tab.
 
-Every line of every comment starts with a chevron, `> `, so it reads as agent content and never as the human's.
-They write their own words around it, unquoted, before submitting.
+Every line of every comment starts with a chevron, `> `, so it reads as agent content and never as the human's. They write their own words around it, unquoted, before submitting.
 
 `gh pr review` cannot do this. Every one of its modes submits. Use `gh api` and nothing that publishes:
 
@@ -23,8 +18,7 @@ They write their own words around it, unquoted, before submitting.
 
 ## Steps
 
-1. **Reuse a pending review if there is one.** GitHub allows one per author per pull request, and creating
-   a second fails.
+1. **Reuse a pending review if there is one.** GitHub allows one per author per pull request, and creating a second fails.
 
    ```bash
    gh api graphql -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){
@@ -46,11 +40,9 @@ They write their own words around it, unquoted, before submitting.
        thread{id}}}' -f id=<review node id> -f path=<path> -F line=<line> -f body=<comment>
    ```
 
-   The line must be in the pull request's diff. A finding about a file the pull request does not touch goes
-   on the changed line that caused it, and names the other file in its body.
+   The line must be in the pull request's diff. A finding about a file the pull request does not touch goes on the changed line that caused it, and names the other file in its body.
 
-   A reply to an existing thread, such as one of Copilot's, joins the same pending review rather than
-   publishing on its own:
+   A reply to an existing thread, such as one of Copilot's, joins the same pending review rather than publishing on its own:
 
    ```bash
    gh api graphql -f query='mutation($id:ID!,$thread:ID!,$body:String!){
@@ -58,22 +50,17 @@ They write their own words around it, unquoted, before submitting.
        comment{id}}}' -f id=<review node id> -f thread=<thread node id> -f body=<reply>
    ```
 
-   A top-level conversation comment cannot be pending, so a reply to one is drafted in the conversation for
-   the human to post instead.
+   A top-level conversation comment cannot be pending, so a reply to one is drafted in the conversation for the human to post instead.
 
 4. **Read it back.** Confirm the review is still `PENDING` and holds the expected number of threads.
 
 ## Writing the comments
 
-Every comment is a draft in a pending review, never published. Add it to the pull request's pending review
-if one exists; otherwise create one (steps 1 and 2 above).
+Every comment is a draft in a pending review, never published. Add it to the pull request's pending review if one exists; otherwise create one (steps 1 and 2 above).
 
-A comment is a helpful, succinct suggestion for the human to take or leave. When they use one, they usually
-write their own words below it, unquoted, and submit. So write the quote for them to build on, not as the
-final word.
+A comment is a helpful, succinct suggestion for the human to take or leave. When they use one, they usually write their own words below it, unquoted, and submit. So write the quote for them to build on, not as the final word.
 
-The quote is the whole comment. Quote every line with `> `, blank lines and code blocks included, and write
-nothing outside it:
+The quote is the whole comment. Quote every line with `> `, blank lines and code blocks included, and write nothing outside it:
 
 ```markdown
 > `Claim#total` sums lines across every company.
@@ -81,8 +68,7 @@ nothing outside it:
 > Scoping it to `company_id` fixes it.
 ```
 
-The chevron is the only sign of where the comment came from. Never write any of these, inside the quote or
-out:
+The chevron is the only sign of where the comment came from. Never write any of these, inside the quote or out:
 
 - a label or severity, such as `**Oversight:**` or `[refinement]`
 - an icon or emoji, such as 🤖
@@ -91,17 +77,8 @@ out:
 
 The review's own top-level body stays empty. One finding is one comment, on the line it is about.
 
-Keep it short, one or two sentences: the mechanism in a clause, then the suggestion, often as a question
-("Could … ?"). State it plainly, with no "might" or "not blocking". They add their own unquoted line saying
-how much it matters, or post it as it stands. A matter of taste is prefixed `Nit:`, as in
-`> Nit: a guard could read more clearly than this ternary.` They edit before they submit, so a comment that
-says too little is better than one that says too much.
+Keep it short, one or two sentences: the mechanism in a clause, then the suggestion, often as a question ("Could … ?"). State it plainly, with no "might" or "not blocking". They add their own unquoted line saying how much it matters, or post it as it stands. A matter of taste is prefixed `Nit:`, as in `> Nit: a guard could read more clearly than this ternary.` They edit before they submit, so a comment that says too little is better than one that says too much.
 
-Link every file, class or method a comment names elsewhere in the repository, so it can be clicked
-through: a GitHub URL on `main`, at the line or range, such as
-`` [`Foo#bar`](https://github.com/<owner>/<repo>/blob/main/app/models/foo.rb#L21-L25) ``. Take the line numbers
-from `origin/main`, not the branch. Never link to the pull request's own branch, which goes stale once it
-is rebased or merged. Code that exists only on the branch is named without a link, since the comment
-already sits on the diff. Link a card or an issue the same way when the comment mentions one.
+Link every file, class or method a comment names elsewhere in the repository, so it can be clicked through: a GitHub URL on `main`, at the line or range, such as ``[`Foo#bar`](https://github.com/<owner>/<repo>/blob/main/app/models/foo.rb#L21-L25)``. Take the line numbers from `origin/main`, not the branch. Never link to the pull request's own branch, which goes stale once it is rebased or merged. Code that exists only on the branch is named without a link, since the comment already sits on the diff. Link a card or an issue the same way when the comment mentions one.
 
 Report the pull request URL and the number of draft comments. Submitting is theirs.

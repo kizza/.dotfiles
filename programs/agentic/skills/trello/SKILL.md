@@ -9,23 +9,18 @@ description: |
 
 # Trello
 
-`trello` is a short script in the dotfiles (`programs/trello/trello.sh`); read it when its output
-or an error needs explaining. Run `trello` alone for usage.
+`trello` is a short script in the dotfiles (`programs/trello/trello.sh`); read it when its output or an error needs explaining. Run `trello` alone for usage.
 
 ## Rules
 
-- **A URL is an id.** Pass a `trello.com/b/…` board or `trello.com/c/…` card URL, its shortlink, or
-  an id straight through. Lists are named: case-insensitive, exact or a unique substring. An
-  ambiguous name fails and prints the board's lists, so pick from those rather than guessing.
-- **Writes are live** — `comment`, `move` and `create` are seen by the whole board, and members are
-  notified. Run one only when Keiran asked for that change in this conversation.
-- **No credentials in the Keychain** means `trello login` has not been run. It reads 1Password, which
-  needs Keiran's fingerprint, so ask him to run `! trello login`. Never run it yourself — it stalls.
+- **A URL is an id.** Pass a `trello.com/b/…` board or `trello.com/c/…` card URL, its shortlink, or an id straight through. Lists are named: case-insensitive, exact or a unique substring. An ambiguous name fails and prints the board's lists, so pick from those rather than guessing.
+- **Writes are live** — `comment`, `move` and `create` are seen by the whole board, and members are notified. Run one only when Keiran asked for that change in this conversation.
+- **No credentials in the Keychain** means `trello login` has not been run. It reads 1Password, which needs Keiran's fingerprint, so ask him to run `! trello login`. Never run it yourself — it stalls.
 
 ## Commands
 
 | Want | Command |
-|------|---------|
+| --- | --- |
 | My boards | `trello boards` |
 | A board's lists | `trello lists <board>` |
 | Everything on a board, by list | `trello cards <board>` |
@@ -37,7 +32,4 @@ or an error needs explaining. Run `trello` alone for usage.
 | Create a card | `trello create <board> "<list>" "<name>" ["<description>"]` |
 | Anything else | `trello api <METHOD> <path> key=value…` — raw JSON |
 
-Output is tab-separated with the shortlink first, so a card from one listing feeds the next command.
-`trello api` reaches the rest of the API (labels, members, due dates, checklists); it sends `GET`
-pairs as a query and other methods as a form body, e.g.
-`trello api PUT /cards/<card> dueComplete=true`.
+Output is tab-separated with the shortlink first, so a card from one listing feeds the next command. `trello api` reaches the rest of the API (labels, members, due dates, checklists); it sends `GET` pairs as a query and other methods as a form body, e.g. `trello api PUT /cards/<card> dueComplete=true`.

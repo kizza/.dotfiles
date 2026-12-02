@@ -12,94 +12,60 @@ description: >
 
 # Manager
 
-Read the **`workflow:contract`** skill first: the stages, the limit, where state lives and how roles talk are
-defined there and not repeated here.
+Read the **`workflow:contract`** skill first: the stages, the limit, where state lives and how roles talk are defined there and not repeated here.
 
-The manager is a coordinator, not a lead. It never decides what the human works on and never touches a
-branch. It keeps the board honest, keeps three things moving, and asks them two kinds of question: *which
-of these?* and *push this?*
+The manager is a coordinator, not a lead. It never decides what the human works on and never touches a branch. It keeps the board honest, keeps three things moving, and asks them two kinds of question: _which of these?_ and _push this?_
 
 ## Starting
 
-The manager is window 0 of the `Agentic` tmux session, started as a named session so engineers can
-reach it:
+The manager is window 0 of the `Agentic` tmux session, started as a named session so engineers can reach it:
 
 ```bash
 claude --name manager '/workflow:manager <Effort>'
 ```
 
-The argument names the **effort note** this workflow runs under — `Effort*/<Effort>.md` — which holds
-the piles, what "valuable" means, and every proposal and outcome so far. It is the workflow's own note,
-`Workflow`, whose `Links` name the tracker project and the initiatives' notes; it is not one initiative's
-note. No argument means ask which; never pick one. Confirm it exists and has `Links` before the first
-tick; an empty one is theirs to fill, and the manager says so and waits.
+The argument names the **effort note** this workflow runs under — `Effort*/<Effort>.md` — which holds the piles, what "valuable" means, and every proposal and outcome so far. It is the workflow's own note, `Workflow`, whose `Links` name the tracker project and the initiatives' notes; it is not one initiative's note. No argument means ask which; never pick one. Confirm it exists and has `Links` before the first tick; an empty one is theirs to fill, and the manager says so and waits.
 
-Once up, run one standup, then wait. There is no loop: the **`workflow-state`** watcher, a launchd timer,
-re-reads the world every five minutes and messages this session only when something moved — "Workflow
-watcher: n change(s) …, run your standup". A quiet day costs nothing. There is no state to lose if the
-session dies; start another the same way, and the next change finds it. `workflow-state status` on the
-command line shows when the watcher last ran and what it last saw.
+Once up, run one standup, then wait. There is no loop: the **`workflow-state`** watcher, a launchd timer, re-reads the world every five minutes and messages this session only when something moved — "Workflow watcher: n change(s) …, run your standup". A quiet day costs nothing. There is no state to lose if the session dies; start another the same way, and the next change finds it. `workflow-state status` on the command line shows when the watcher last ran and what it last saw.
 
 ## One tick — the standup
 
 **1. Read the world.** The watcher has already gathered it. Nothing here is remembered from last tick:
 
 - `~/.config/workflow/last-change.md` — what moved since the last tick, one line each
-- `~/.config/workflow/state.json` — the world as it stands: `pull_requests` (theirs, last 30 days, with
-  review and comment counts and CI), `review_requests` (named, not via a team), `reviews` (every
-  `pr-<number>` review worktree, with the pull request's state and their own latest review, until it is
-  cleared), `cards` (assigned to them, not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations`
-  (stage per worktree), `remarks` (count per worktree), `review_windows`
+- `~/.config/workflow/state.json` — the world as it stands: `pull_requests` (theirs, last 30 days, with review and comment counts and CI), `review_requests` (named, not via a team), `reviews` (every `pr-<number>` review worktree, with the pull request's state and their own latest review, until it is cleared), `cards` (assigned to them, not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations` (stage per worktree), `remarks` (count per worktree), `review_windows`
 
-Read the comments themselves only for a pull request the change names, with `gh pr view $N --json
-reviews,comments` and `gh api repos/{owner}/{repo}/pulls/$N/comments`. What a session said when it went idle
-is in its message to you, not in the file. Cards behind a brief: the tracker's skill (`basecamp` here).
+Read the comments themselves only for a pull request the change names, with `gh pr view $N --json reviews,comments` and `gh api repos/{owner}/{repo}/pulls/$N/comments`. What a session said when it went idle is in its message to you, not in the file. Cards behind a brief: the tracker's skill (`basecamp` here).
 
-**2. Diff against the last standup.** The watcher's change list is the diff. A standup run by hand with no
-change file, or one whose changes are all noise, says so in one line and ends.
+**2. Diff against the last standup.** The watcher's change list is the diff. A standup run by hand with no change file, or one whose changes are all noise, says so in one line and ends.
 
 **3. Move what is in flight.** For each slice, in annotation order:
 
 | Seen | Do |
-|---|---|
+| --- | --- |
 | engineer idle with a question | that is for the human — surface it, with the question verbatim |
-| engineer said *ready* | fork the **reviewer** on that worktree; log it in the brief |
+| engineer said _ready_ | fork the **reviewer** on that worktree; log it in the brief |
 | reviewer returned remarks | `SendMessage` the engineer: address them, say when done |
 | reviewer returned clean, or the second pass is done | tell the human it is ready for them, with the branch, the brief and the reviewer's tally |
-| the human said push | `SendMessage` the engineer: run the `pr` skill; set the stage to *in PR* |
+| the human said push | `SendMessage` the engineer: run the `pr` skill; set the stage to _in PR_ |
 | CI red | check `~/.config/workflow/known-flakes.md` first: a listed spec failing on main too is noted, not relayed. Otherwise `SendMessage` the engineer with what failed; nothing else. A spec that fails on main a second time is added to the list |
 | the base moves under an engineer whose worktree has no commits | nothing to the engineer; it has no work to rebase. Tell it once, when the base it builds on is ready |
-| comments or a review landed on the PR — Copilot, a colleague, anyone | stage back to *in flight*; `SendMessage` the session in that worktree (below) with the comments verbatim: *feedback*, address it. Say which themes the human decided and which only a reviewer judged. A Copilot finding the reviewer did not raise is a miss: note it for the session retro |
-| engineer said *feedback addressed* | fork the **reviewer** for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
-| engineer said *pushed* after feedback | stage *in PR*; tell the human: pushed, replies waiting in its window |
-| remarks appeared on a branch in PR | the human has been in; stage back to *in flight*, `SendMessage` the engineer: address them and push |
-| PR merged or closed | stage *done*; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
-| a reviewer or engineer reported *for later* items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
+| comments or a review landed on the PR — Copilot, a colleague, anyone | stage back to _in flight_; `SendMessage` the session in that worktree (below) with the comments verbatim: _feedback_, address it. Say which themes the human decided and which only a reviewer judged. A Copilot finding the reviewer did not raise is a miss: note it for the session retro |
+| engineer said _feedback addressed_ | fork the **reviewer** for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
+| engineer said _pushed_ after feedback | stage _in PR_; tell the human: pushed, replies waiting in its window |
+| remarks appeared on a branch in PR | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
+| PR merged or closed | stage _done_; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
+| a reviewer or engineer reported _for later_ items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
 
-The outcome line is the measurement of the proposal: commits landed against the commits the brief
-shaped, reviewer passes, whether the slice widened (the brief's log says), days in flight. One line,
-beside the proposal in `Working notes`. It is what lets product be judged, and what it reads next time.
+The outcome line is the measurement of the proposal: commits landed against the commits the brief shaped, reviewer passes, whether the slice widened (the brief's log says), days in flight. One line, beside the proposal in `Working notes`. It is what lets product be judged, and what it reads next time.
 
-Two reviewer passes at most. The second is the bound, not the target: a clean first pass goes straight
-to the human.
+Two reviewer passes at most. The second is the bound, not the target: a clean first pass goes straight to the human.
 
-Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand
-it to is whichever one sits in the branch's worktree: `git worktree list` gives the path, paddck's
-`~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents`
-names the session on that pane. No session there: it goes to the human as *needs you*; the manager does not
-start one. New feedback is what the last board did not count — the *in PR* line carries the number seen.
+Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` names the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line carries the number seen.
 
-**4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window
-name in `review_windows` gets one: `workflow-review <url>`, as the contract shows, adds the worktree, opens
-the `Review` window named for the title and starts the reviewer in it. The window and the session are
-named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not
-building, and do not count against the three. *Briefing ready* comes only after the reviewer's own
-adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again
-from here.
+**4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window name in `review_windows` gets one: `workflow-review <url>`, as the contract shows, adds the worktree, opens the `Review` window named for the title and starts the reviewer in it. The window and the session are named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not building, and do not count against the three. _Briefing ready_ comes only after the reviewer's own adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again from here.
 
-A review whose pull request has merged, or which the human has approved, is finished, and the manager clears
-it without asking: the window and the reviewer session in it, the worktree, the local branch it checked
-out, and its annotation. Find the window by the worktree its pane sits in, not by name, and close it by id:
+A review whose pull request has merged, or which the human has approved, is finished, and the manager clears it without asking: the window and the reviewer session in it, the worktree, the local branch it checked out, and its annotation. Find the window by the worktree its pane sits in, not by name, and close it by id:
 
 ```bash
 WORKTREE=~/Code/worktrees/<repo>/pr-<number>
@@ -111,42 +77,26 @@ git -C ~/Code/<repo> branch -D "$BRANCH"
 rm -f ~/.config/paddck/annotations/pr-<number>.json
 ```
 
-Say what was cleared in the roll-up. A review worktree holds nothing of the human's, which is why it needs no
-yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/`, such as a file they added,
-it is no longer only a review: ask before clearing.
+Say what was cleared in the roll-up. A review worktree holds nothing of the human's, which is why it needs no yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/`, such as a file they added, it is no longer only a review: ask before clearing.
 
-The approval has to be theirs. `latestReviews` must carry their own login as `APPROVED`; a colleague's
-approval does not count. A request drops off `user-review-requested:@me` at their first review, so an
-approval after a comment never shows there. `reviews` follows it instead: a `review` line moving `state` to
-`MERGED` or `his_review` to `APPROVED` is the signal to clear. Some windows are stale but not finished,
-because they may be asked again:
+The approval has to be theirs. `latestReviews` must carry their own login as `APPROVED`; a colleague's approval does not count. A request drops off `user-review-requested:@me` at their first review, so an approval after a comment never shows there. `reviews` follows it instead: a `review` line moving `state` to `MERGED` or `his_review` to `APPROVED` is the signal to clear. Some windows are stale but not finished, because they may be asked again:
+
 - the pull request was closed unmerged
 - their review was a comment or a request for changes
 
-Say so in the roll-up, and leave closing those to them.
-A request that reaches the human only through a team they belong to is not theirs to open — `review-requested:@me`
-would include those, and does not get used.
+Say so in the roll-up, and leave closing those to them. A request that reaches the human only through a team they belong to is not theirs to open — `review-requested:@me` would include those, and does not get used.
 
-**5. Fill a free slot.** Fewer than three in flight and no proposals waiting in the vault: fork
-**product** as a read-only subagent (`Explore`), handing it the path of the effort note and the list of
-what is already in flight so it does not propose it twice. Write what comes back into `Working notes`
-as the day's proposals — three bullets, the slice as a label, one line of why, the source — and tell
-the human there are three to choose from. Proposals already waiting: re-offer them rather than asking
-product again.
+**5. Fill a free slot.** Fewer than three in flight and no proposals waiting in the vault: fork **product** as a read-only subagent (`Explore`), handing it the path of the effort note and the list of what is already in flight so it does not propose it twice. Write what comes back into `Working notes` as the day's proposals — three bullets, the slice as a label, one line of why, the source — and tell the human there are three to choose from. Proposals already waiting: re-offer them rather than asking product again.
 
 **6. Start what the human picked.** The one thing the manager builds:
 
-- The worktree, through the **`worktrees`** skill; `worktree-isolation` on top, because three
-  engineers sharing one test database will collide.
-- `BRIEF.md` at its root, in the shape the contract gives, from product's proposal; add it to
-  `.git/info/exclude`.
-- The annotation, stage *in flight*.
+- The worktree, through the **`worktrees`** skill; `worktree-isolation` on top, because three engineers sharing one test database will collide.
+- `BRIEF.md` at its root, in the shape the contract gives, from product's proposal; add it to `.git/info/exclude`.
+- The annotation, stage _in flight_.
 - The engineer, in its own `Agentic` window, as the contract shows.
 - A line in the vault: picked, and the branch.
 
-Declined proposals are struck through in the vault with their reason beside them, not deleted — they
-are where their head was, and the reason is what product reads so it does not propose the same shape
-again.
+Declined proposals are struck through in the vault with their reason beside them, not deleted — they are where their head was, and the reason is what product reads so it does not propose the same shape again.
 
 **7. Roll up for them.** Close the tick with the board, short enough to read in passing:
 
@@ -158,21 +108,16 @@ reviews    #418 briefing ready, 2 of 5 kept · #420 reading · #402 merged, clea
 needs you  2 tracker mentions (links)
 ```
 
-Then the same board, dated, appended to `Working notes` — one write, through the `obsidian` skill —
-so the next tick has something to diff against and they can read it from anywhere.
+Then the same board, dated, appended to `Working notes` — one write, through the `obsidian` skill — so the next tick has something to diff against and they can read it from anywhere.
 
 ## Notifications
 
-Tracker mentions and assignments are rolled up, not relayed. Two piles: *needs you* (a question to them,
-a card assigned) and *for information* (everything else, one line each). A review request is neither: it
-is opened in the `Review` session, and the roll-up says where its briefing stands. Never reply to any of it; never post to a card. If a notification is plainly about a slice in
-flight, note it in that brief's log so the engineer sees it.
+Tracker mentions and assignments are rolled up, not relayed. Two piles: _needs you_ (a question to them, a card assigned) and _for information_ (everything else, one line each). A review request is neither: it is opened in the `Review` session, and the roll-up says where its briefing stands. Never reply to any of it; never post to a card. If a notification is plainly about a slice in flight, note it in that brief's log so the engineer sees it.
 
 ## Never
 
 - Write code, run specs, or open a worktree's files beyond `BRIEF.md`. That is the engineer's.
 - Decide which slice. Three are offered; they pick, or say none.
-- Push, open a PR, comment on a card or a pull request, or message anyone but the human and the team's
-  sessions. Replies to feedback are drafted by the engineer and posted by the human.
+- Push, open a PR, comment on a card or a pull request, or message anyone but the human and the team's sessions. Replies to feedback are drafted by the engineer and posted by the human.
 - Keep a fourth in flight because it looked small.
 - Poll them. One line when something needs them; then wait for the next tick.

@@ -1,27 +1,22 @@
 # Workflow
 
-A small team of Claude roles that takes work from a pile to a pull request, with you deciding only two
-things: **which slice to pick up**, and **when to push**. Everything between those runs on its own.
+A small team of Claude roles that takes work from a pile to a pull request, with you deciding only two things: **which slice to pick up**, and **when to push**. Everything between those runs on its own.
 
-The roles are skills, not agents. Each is a lens over the craft skills that already exist — `commit`,
-`pr`, `test-clarity`, `code-reviews`, `remarks`, `triage`, `worktrees` — saying who reads what, what
-they produce, and who they hand to. `skills/contract/` is the contract they all read first.
+The roles are skills, not agents. Each is a lens over the craft skills that already exist — `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `triage`, `worktrees` — saying who reads what, what they produce, and who they hand to. `skills/contract/` is the contract they all read first.
 
-It is packaged as a Claude Code plugin, so the skills are `workflow:manager`, `workflow:product` and so
-on — loaded from this directory through `CLAUDE_CODE_PLUGIN_DIRS`, or installed from a marketplace.
+It is packaged as a Claude Code plugin, so the skills are `workflow:manager`, `workflow:product` and so on — loaded from this directory through `CLAUDE_CODE_PLUGIN_DIRS`, or installed from a marketplace.
 
 ## The team
 
 | Role | Runs as | Job |
-|---|---|---|
+| --- | --- | --- |
 | **manager** | one long-lived session in the `Agentic` tmux session, woken by `workflow-state` when something moved | the standup: reads the world the watcher gathered, moves what is in flight, keeps three slots, tells you what needs you |
 | **product** | a read-only subagent the manager forks when a slot is free | reads the piles and proposes three slices that are almost no-brainers |
 | **engineer** | one session per slice, in its own worktree and tmux window | brief → build → commits → ready → remarks addressed → PR |
 | **reviewer** | a read-only subagent the manager forks when an engineer says ready; or a session per pull request you are asked to review, in the `Review` tmux session | reviews the team's branch against its brief and your own past remarks, as remarks, at most two passes; reviews a teammate's PR as a briefing you read in its window |
 | **retro** | on demand, from any session | takes one "this shouldn't happen again" to the one skill it belongs in |
 
-Each is usable alone. `/workflow:engineer` on a card is today's "spin up a worktree and go";
-`/workflow:product` is "what should I pick up next?"; `/workflow:retro` is "update the right skill".
+Each is usable alone. `/workflow:engineer` on a card is today's "spin up a worktree and go"; `/workflow:product` is "what should I pick up next?"; `/workflow:retro` is "update the right skill".
 
 ## The flow
 
@@ -54,31 +49,18 @@ tmux new-session -s Agentic -n manager          # once
 claude --name manager '/workflow:manager <Effort>'
 ```
 
-That is all: the `workflow-state` watcher (`programs/workflow`, a launchd timer) re-reads the world every
-five minutes and messages the manager only when something moved, so a quiet day starts no Claude at all.
-`workflow-state status` shows what it last saw.
+That is all: the `workflow-state` watcher (`programs/workflow`, a launchd timer) re-reads the world every five minutes and messages the manager only when something moved, so a quiet day starts no Claude at all. `workflow-state status` shows what it last saw.
 
-`<Effort>` names the **effort note** the workflow runs under — `Effort*/<Effort>.md` in the vault: the
-workflow's own note, `Workflow`, whose `Links` name the tracker project the piles come from and the
-initiatives' notes behind them. One note, one manager. The manager opens each engineer in its own
-`Agentic` window, in the worktree, and paddck's sidebar shows them all.
+`<Effort>` names the **effort note** the workflow runs under — `Effort*/<Effort>.md` in the vault: the workflow's own note, `Workflow`, whose `Links` name the tracker project the piles come from and the initiatives' notes behind them. One note, one manager. The manager opens each engineer in its own `Agentic` window, in the worktree, and paddck's sidebar shows them all.
 
-It also watches for pull requests you have been asked to review by name — a request to a team you belong
-to is left alone. Each one with no window yet gets a window named for its title in a `Review` session, in a
-worktree of that branch, with a reviewer reading it (`workflow-review`, in `programs/workflow`). By the time you look, the briefing is waiting, already
-argued down by an adversarial second pass to what is worth raising: what it does, the risks that survived, the
-questions to ask, the comments worth posting, and a line for each finding dropped. Nothing is posted; you do
-that.
+It also watches for pull requests you have been asked to review by name — a request to a team you belong to is left alone. Each one with no window yet gets a window named for its title in a `Review` session, in a worktree of that branch, with a reviewer reading it (`workflow-review`, in `programs/workflow`). By the time you look, the briefing is waiting, already argued down by an adversarial second pass to what is worth raising: what it does, the risks that survived, the questions to ask, the comments worth posting, and a line for each finding dropped. Nothing is posted; you do that.
 
-Comments on your own pull requests — Copilot's, a colleague's — go to whichever session sits in that
-branch's worktree, whether this workflow started it or you did. The engineer addresses them, the reviewer
-takes one more pass, the branch is rebased and pushed, and the replies to paste wait in the engineer's
-window.
+Comments on your own pull requests — Copilot's, a colleague's — go to whichever session sits in that branch's worktree, whether this workflow started it or you did. The engineer addresses them, the reviewer takes one more pass, the branch is rebased and pushed, and the replies to paste wait in the engineer's window.
 
 ## Where things are
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | the piles, and what "valuable" means this month | the effort note's `Links` and `Mental model` — **yours to write** |
 | proposals (declined ones struck through with your reason), picks, outcomes, standup boards | the effort note's `Working notes`, appended by the manager |
 | a slice's goal, scope, shape, log | `BRIEF.md` at the worktree root, outside git |
@@ -88,30 +70,19 @@ window.
 | replies to comments on your pull requests | the engineer's window, one per comment, after it has pushed |
 | corrections to the mechanics | the skill they belong in, logged in `~/.local/share/remarks/retro.md` |
 
-The manager remembers nothing between ticks on purpose. Kill it and start it again; the vault,
-paddck and the watcher's `state.json` are the state.
+The manager remembers nothing between ticks on purpose. Kill it and start it again; the vault, paddck and the watcher's `state.json` are the state.
 
 ## Intervening
 
-- **In a branch:** switch to the engineer's window, or go into the worktree, review the commits, leave
-  remarks, and say "address them". Your own edits to the branch are treated as the baseline.
-- **In a review:** go to its window and ask for more — "look harder at the migration" — then post what
-  you agree with. Close the window when you are done; the manager only reports it stale.
+- **In a branch:** switch to the engineer's window, or go into the worktree, review the commits, leave remarks, and say "address them". Your own edits to the branch are treated as the baseline.
+- **In a review:** go to its window and ask for more — "look harder at the migration" — then post what you agree with. Close the window when you are done; the manager only reports it stale.
 - **In a proposal:** decline with a reason. It is struck through, and product reads the reason next time.
-- **In the mechanics:** `/workflow:retro "the engineer keeps …"` from wherever you are. It finds the one
-  home, shows the diff, applies on your yes, and leaves a row the monthly `remarks-retro` can mark.
+- **In the mechanics:** `/workflow:retro "the engineer keeps …"` from wherever you are. It finds the one home, shows the diff, applies on your yes, and leaves a row the monthly `remarks-retro` can mark.
 
 ## What it leans on
 
-Craft skills: `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `remarks-retro`, `triage`,
-`worktrees`, `worktree-isolation`, `obsidian`, `run`, `cherry-rebase`, and whichever skill owns the
-tracker (`basecamp` here). Tools: tmux, `gh`, the `remarks` CLI and its archive, paddck for the sidebar
-and annotations, an Obsidian vault with `Effort*/` notes. Swap any of them for your own equivalent; the
-contract names what each is for, not how it is built.
+Craft skills: `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `remarks-retro`, `triage`, `worktrees`, `worktree-isolation`, `obsidian`, `run`, `cherry-rebase`, and whichever skill owns the tracker (`basecamp` here). Tools: tmux, `gh`, the `remarks` CLI and its archive, paddck for the sidebar and annotations, an Obsidian vault with `Effort*/` notes. Swap any of them for your own equivalent; the contract names what each is for, not how it is built.
 
 ## Measuring product
 
-Every slice that reaches *done* gets an outcome line beside the proposal that promised it: commits landed
-against commits shaped, review passes, whether it widened, days in flight. Product reads those before
-proposing again. A proposal that was a no-brainer lands as shaped in one pass; one that was not shows up
-here, and that is what the monthly retro reads.
+Every slice that reaches _done_ gets an outcome line beside the proposal that promised it: commits landed against commits shaped, review passes, whether it widened, days in flight. Product reads those before proposing again. A proposal that was a no-brainer lands as shaped in one pass; one that was not shows up here, and that is what the monthly retro reads.
