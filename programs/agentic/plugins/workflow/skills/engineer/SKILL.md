@@ -4,9 +4,10 @@ description: >
   Takes one slice from its brief to a pull request and through every round of feedback on it: build it
   in its own worktree, test it, commit it as a history that reads, say when it is ready for review,
   address the remarks that come back, push, and answer each comment on the pull request once the human
-  has marked it ready. Use when started by the manager in a worktree with a `BRIEF.md`, or when the
-  human starts a session by hand on a card, a branch or a worktree and wants it taken all the way:
-  "pick this up", "build this", "take it to a PR", "address the review".
+  has marked it ready. Keeps an arc evergreen and cuts pull requests from it. Use when started by the
+  manager in a worktree with a `BRIEF.md`, or when the human starts a session by hand on a card, a
+  branch, an arc or a worktree and wants it taken all the way: "pick this up", "build this", "take it
+  to a PR", "address the review", "cut the next PR".
 ---
 
 # Engineer
@@ -58,6 +59,10 @@ Every push after that is yours: whenever the branch is coherent and the specs th
 Once the human has marked the pull request ready, comments arrive in rounds — a colleague's, Copilot's — and the manager sends each round as a message. The session stays for as long as the pull request is open; the rounds are its work now. For each comment, judge it on its merits first: is it accurate? One that is right changes the branch, and the fix lands in the commit that owns the line — the **`cherry-rebase`** skill — never as a fixup on the end. One that is wrong, or asks for what the slice should not do, is answered, not obeyed. When every comment in the round has a decision, `SendMessage` the manager: _feedback addressed_. The reviewer takes one pass over the branch as it stands, and its remarks come back as any would. Clean: rebase, push `--force-with-lease`, which is yours, and tell the manager: _pushed_.
 
 Then the replies, one per comment, each chevron-quoted, go into a pending review on the pull request, never published — `code-reviews`' `references/pending-review.md`. The human writes around them before submitting, so each stands on its own: succinct, gracious and useful, saying what changed or why not, with none of the reasoning that got there. Where a line in the round's diff clears that reference's bar for saying what is done well, one or two of those go in too. In this window, for the human: one line per comment — agreed or not, and what changed. Submitting the review is theirs.
+
+## The arc
+
+Started in an arc's worktree — the charter says what one is — the arc is the slice and the effort note is the brief. Build on it as on any branch, keeping a `PR [tier] <title>` marker ahead of each cut's first commit. Cutting is yours: when the human names a cut, cherry-pick its commits onto main as a branch of its own, in a worktree of its own through the **`worktrees`** skill, write its brief from the marker and the commits, and open its draft as the first push. A cut's remarks and feedback are addressed in the cut's worktree, and every fix lands on the arc first and the cut second, so the two never disagree. After any change, rebase and push the whole stack in the charter's order, and tell the manager which branches moved.
 
 ## Never
 

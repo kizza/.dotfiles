@@ -1,11 +1,12 @@
 ---
 name: charter
 description: >
-  The charter of the workflow roles — manager, product, engineer, reviewer, retro — that move
-  work from a pile to a merged pull request with the human deciding only what to pick up and when a
-  pull request is ready for review. Read first by every role skill in this plugin, and whenever work is described in terms of
-  the team: "what's in flight", "what's proposed", "the standup", "is this ready for me", or how a
-  piece of work gets from a card to a PR without them driving every step.
+  The charter of the workflow roles — manager, product, engineer, reviewer, retro — that move work
+  from a pile to a merged pull request, and keep an arc moving towards its destination, with the
+  human deciding only what to pick up and when a pull request is ready for review. Read first by
+  every role skill in this plugin, and whenever work is described in terms of the team: "what's in
+  flight", "what's proposed", "the standup", "is this ready for me", "the arc", or how a piece of
+  work gets from a card to a PR without them driving every step.
 ---
 
 # Workflow
@@ -16,7 +17,7 @@ A small team of roles, each a lens over skills that already exist. Craft skills 
 | --- | --- | --- |
 | **manager** | one long-lived session, woken by the `workflow-state` watcher when something moved | advances what is in flight, keeps the limit, surfaces what needs the human |
 | **product** | a read-only subagent the manager forks | reads the piles and proposes three slices |
-| **engineer** | one session per slice, in its own worktree and tmux window | brief to a pull request the human can mark ready, then every round of feedback on it |
+| **engineer** | one session per slice, in its own worktree and tmux window; one per arc, which also cuts from it | brief to a pull request the human can mark ready, then every round of feedback on it |
 | **reviewer** | a read-only subagent the manager forks; or one session per pull request the human is asked to review | reviews the team's branch against its brief, as remarks; reviews a teammate's pull request as a briefing for the human |
 | **retro** | on demand, from any session | takes one correction to the single place it belongs |
 
@@ -33,7 +34,7 @@ proposed → in flight → in review → done
 - **proposed** — product has described it and the human has not yet picked it. Lives in the vault.
 - **in flight** — the human picked it; a worktree, a brief and an engineer exist. The reviewer's passes happen inside this stage, and so does the draft pull request: it opens on the first push, so CI runs on every push after.
 - **in review** — the human marked the pull request ready for review. Colleagues and their tooling comment in rounds; the engineer answers each round, and the human submits the replies.
-- **done** — merged or abandoned. The worktree can go.
+- **done** — merged or abandoned. The worktree can go; a cut's arc rebases over main.
 
 The human's two gates are the two transitions out of their hands: into _in flight_ (which slice) and into _in review_ (marking the pull request ready). The first push is on their word as well, since it is the moment they want the branch on GitHub; every push after it is the engineer's own, with a lease, once the specs that reach the change have run. Everything between runs without them.
 
@@ -41,9 +42,24 @@ _In review_ is a loop the engineer runs without them. Each round of comments on 
 
 A slice reaching _done_ gets an **outcome** line in the vault beside the proposal that promised it — commits as shaped or not, review passes, whether it widened, time in flight. Product reads those before proposing again; it is how a proposal earns the right to be called a no-brainer.
 
+## The arc
+
+Most slices are cut from a pile. Some work is a destination months out — a platform that cannot be reached one card at a time, only by one branch that stretches ahead to show what is possible and stays coherent the whole way. That branch is an **arc**: one evergreen branch in one worktree, under the effort note that says where it is going. It is not a slice. It is never _in review_ and never _done_, and it takes none of the three slots.
+
+What ships from an arc is a **cut**: a run of its commits, cherry-picked onto main as a branch of its own, in its own worktree, with its own brief. From there a cut is an ordinary slice through the stages above, with its brief's _Shape_ already written: on the arc an empty marker commit, `PR [tier] <title>`, stands before the first commit of each cut, so the cuts read off the log and a commit moves between cuts by moving the marker. The tier says what review is gating — no-brainer, touches flows, changes behaviour, design-gated. The markers stay on the arc and never enter a cut.
+
+The arc's engineer is the one that cuts, since coherence across the arc and every open cut is one head's job. The mechanics never vary:
+
+1. A change lands on the arc first, in the commit that owns it, whichever cut it belongs to.
+2. Each open cut is rebased onto its base, base first along the stack, so each stays its own commits on the one below.
+3. Every branch that moved is force-pushed with a lease, base first, and a pull request body is re-pointed wherever a permalink named a line that moved (the `pr` skill says when to pin them).
+4. When a cut merges, the arc rebases over main, its merged commits fall away, and the next cut is the bottom of the stack.
+
+A cut's _done_ ends at step 4. The arc's standing brief is the effort note: _Mental model_ says the destination, and _Working notes_ records each cut as it is shaped and shipped. Its annotation has the arc's title as its headline and no stage, as a review's has none; a cut's annotation links its arc.
+
 ## The limit
 
-**Three in flight.** Hard-coded here, and the manager's to enforce. A fourth proposal waits in the vault until a slot frees. Three is what one person can keep in their head while doing their own work; it is not a throughput number.
+**Three in flight.** Hard-coded here, and the manager's to enforce. A fourth proposal waits in the vault until a slot frees. Three is what one person can keep in their head while doing their own work; it is not a throughput number. An arc is not in flight and takes no slot; its cuts do.
 
 ## Where state lives
 
@@ -54,6 +70,7 @@ There is no state the manager alone remembers. Every tick re-derives from these,
 | The piles, and what "valuable" means right now | the **effort note** the manager was started under — `Links` names the piles, `Mental model` says what a good slice is this month | the human |
 | Proposals, picked or declined with a reason, and outcomes | the same note, `Working notes`, dated | manager |
 | A slice's prose: goal, scope, shape, log | `BRIEF.md` at the worktree root, kept out of git via `.git/info/exclude` | manager creates, engineer appends |
+| An arc's destination, and its cuts as they ship | the effort note: `Mental model`, and `Working notes` dated | the human; the manager |
 | A slice's stage, lane and links | a paddck annotation on the worktree's `checkoutPath` | manager |
 | Review findings | remarks in the worktree, through the `remarks` CLI | reviewer, and the human |
 | Corrections that outlive a branch | the remarks archive and `retro.md` under `~/.local/share/remarks/` | the remarks tooling, retro |
