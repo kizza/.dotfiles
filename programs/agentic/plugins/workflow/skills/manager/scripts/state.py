@@ -283,11 +283,17 @@ def remarks(worktree_list: list[dict]) -> dict:
 
 
 def review_windows() -> list[dict]:
+    """Every window in a review session: `Review` itself, and the groups `workflow-review --session` files reviews
+    into, which all begin `Review`."""
     try:
-        listing = run("tmux", "list-windows", "-t", "Review", "-F", "#W\t#{pane_current_path}")
+        listing = run("tmux", "list-windows", "-a", "-F", "#S\t#W\t#{pane_current_path}")
     except SourceFailed:
-        return []  # No Review session
-    return sorted(({"name": name, "path": path} for name, path in (line.split("\t") for line in listing.splitlines())), key=lambda window: window["path"])
+        return []  # No tmux server
+    windows = (line.split("\t") for line in listing.splitlines())
+    return sorted(
+        ({"session": session, "name": name, "path": path} for session, name, path in windows if session.startswith("Review")),
+        key=lambda window: window["path"],
+    )
 
 
 def run(*command: str, cwd: Path | str | None = None, timeout: int = 60) -> str:
