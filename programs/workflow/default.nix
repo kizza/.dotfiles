@@ -11,6 +11,10 @@
 # paddck annotation headed with its number. Several open in stack order, and `--session` files them into a
 # group of their own (`Review · <group>`), with a note and an order for its row. See the manager skill's
 # scripts/review.sh.
+#
+# `workflow-folders`: the reviewed pull requests as standing folders in Zen — the project's, by author, the rest
+# of engineering's, and code health — each synced in merge order wherever Keiran has moved it. A review is marked
+# reviewed on its paddck annotation. See the manager skill's scripts/folders.py.
 
 let
   logFile = "${config.home.homeDirectory}/Library/Logs/workflow-state.log";
@@ -33,9 +37,18 @@ let
       exec bash ${../agentic/plugins/workflow/skills/manager/scripts/review.sh} "$@"
     '';
   };
+
+  workflow-folders = pkgs.writeShellApplication {
+    name = "workflow-folders";
+    runtimeInputs = [ pkgs.python312 pkgs.gh pkgs.tmux ];
+    text = ''
+      export PATH="$HOME/.nix-profile/bin:$PATH"  # zen-folder
+      exec python3 ${../agentic/plugins/workflow/skills/manager/scripts/folders.py} "$@"
+    '';
+  };
 in
 {
-  home.packages = [ workflow-state workflow-review ];
+  home.packages = [ workflow-state workflow-review workflow-folders ];
 
   launchd.agents.workflow-state = {
     enable = true;
