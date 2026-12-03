@@ -143,8 +143,8 @@ def authored_pull_requests() -> list[dict]:
 
 
 def review_requested_pull_requests() -> list[dict]:
-    # Named reviews only: `review-requested:@me` would include requests that reach him through a team
-    return open_pull_requests("user-review-requested:@me")
+    # Through a team too, so a request from the wider engineering team is never missed
+    return open_pull_requests("review-requested:@me")
 
 
 def open_pull_requests(search: str) -> list[dict]:
