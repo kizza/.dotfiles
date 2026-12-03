@@ -236,6 +236,8 @@ def worktrees() -> list[dict]:
             path = line.removeprefix("worktree ")
         elif line.startswith("branch ") and path:
             found.append({"path": path, "branch": line.removeprefix("branch refs/heads/")})
+        elif line == "detached" and path:  # mid-rebase too; without it the worktree reads as gone and back
+            found.append({"path": path, "branch": None})
     return sorted(found, key=lambda worktree: worktree["path"])
 
 
@@ -315,7 +317,10 @@ def changes(before: dict, after: dict) -> list[str]:
     lines += collection_changes("review request", before["review_requests"], after["review_requests"], "number", pull_request_label, ignore=("updated_at",))
     lines += collection_changes("review", before.get("reviews", []), after["reviews"], "number", pull_request_label)
     lines += collection_changes("card", before["cards"], after["cards"], "id", lambda card: card["title"])
-    lines += collection_changes("worktree", before["worktrees"], after["worktrees"], "path", lambda worktree: Path(worktree["path"]).name)
+    lines += collection_changes(
+        "worktree", before["worktrees"], after["worktrees"], "path", lambda worktree: Path(worktree["path"]).name,
+        ignore=("branch",),  # a rebase detaches it for a while
+    )
     lines += collection_changes("session", before["sessions"], after["sessions"], "name", lambda session: session["name"])
     lines += collection_changes("annotation", before["annotations"], after["annotations"], "worktree", lambda annotation: annotation["headline"])
     lines += collection_changes("remarks in", items_of(before["remarks"]), items_of(after["remarks"]), "path", lambda item: Path(item["path"]).name)
