@@ -38,6 +38,6 @@ Take the first of these that exists, and say which you used:
 
 ## Reporting
 
-Each finding names **the requirement** and **what is missing or different**, with the source quoted. Where the requirement is met, say nothing — a spec lens that reports its passes buries its failures.
+Each finding names **the requirement** and **what is missing or different**, with the source quoted. A requirement with nothing behind it, or a claim with no test, is an oversight and is raised as one: with the example that ran (`references/confidence.md`), so the remark shows the clause unmet rather than asserting it. Where the requirement is met, say nothing — a spec lens that reports its passes buries its failures.
 
 Close with the shape of it: how many clauses you checked, how many have code, how many have a test that earns its keep.

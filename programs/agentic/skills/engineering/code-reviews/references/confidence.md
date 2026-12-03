@@ -15,21 +15,23 @@ So the bar is deliberately high. **Better to miss a minor finding than to write 
 | Score | Meaning | Action |
 | --- | --- | --- |
 | **0** | Does not survive scrutiny, or the line was not touched by this change. | Discard |
-| **25** | Might be real. Could not verify it from the code in front of you. | Discard |
+| **25** | Might be real. Read but not run, or could not verify it from the code in front of you. | Discard |
 | **50** | Verified, but a nitpick, or unlikely to matter against the rest of the change. | Discard |
 | **70** | Verified and real. Has a workaround, needs an edge case to bite, or sits in a method this change adds that no caller reaches yet. | Remark |
 | **75** | Double-checked. Likely to be hit. Directly affects behaviour, or a rule in `CLAUDE.md`/`REVIEW.md` names it. | Remark |
-| **100** | Certain, with the evidence to prove it. | Remark |
+| **100** | Certain, with the evidence to prove it: the example that ran, or the line cited. | Remark |
 
 **Discard below 70.** If a run produces nothing above the bar, say so — "no findings above the bar" is a result, and a real one.
 
 ## Verify before you score
 
-A finding is verified when you have read the code that makes it true, not when the diff suggests it. Open the caller. Check whether the constraint exists in the schema. Confirm the method does what its name says.
+What verifies a finding follows from which of the posture's three kinds it is:
 
-The strongest verification is reproduction: a throwaway spec or script that shows the failure happening. That earns a 100. Keep it out of the branch and delete it afterwards; the reviewer still never edits.
+- **An oversight is run.** A defect, a wrong result, a requirement with nothing behind it, a spec the branch is missing: the claim is proven by a throwaway example that ran in the worktree, never by reading. Reading suggests it, and until the example has run it is a 25, however plain the code looks. Write it under `tmp/review/`, through the public interface, on a state the product can reach, and run it against the branch as it stands. Reachable is shown, not assumed, before the example is written: the flags that gate the path and whether any company has them on, and a row in the anonymised data with that shape, or the write that would make one. A factory builds states the product never does. A state no flag exposes and no row has is not an oversight; it goes in the report as one dropped line, with the flags and the query, so nobody has to work it out again. It fails: the finding is the defect, at 100. It passes: the behaviour is right and untested, a finding only when the description or a commit body claims it, with the passing example offered as the spec. It cannot run — a migration, a seed, an external service you do not have — then it is not a finding; it goes in the report as a question for the author, with what would prove it.
+- **A risk is cited.** A promise the code leans on and has not got — no `ORDER BY`, no unique index, no lock — is a `file:line` and the schema or query where the promise is absent, not an inference from naming. "This looks like it might come back unordered" is a 25. "`visits.order(:starts_at)` at visits_controller.rb:31 has no tiebreak, and the pagination below assumes the order is stable across requests" is a 100.
+- **A refinement is read.** Open the caller. Check whether the pattern exists already. Confirm the method does what its name says. It is verified when you have read the code that makes it true, not when the diff suggests it.
 
-For guarantees findings in particular: **a behavioural claim needs a `file:line` citation, not an inference from naming.** "This looks like it might not be scoped" is a 25. "`Claim.where(status:)` at claims_controller.rb:31 has no account scope, where every other query in this controller goes through `current_account.claims`" is a 100.
+Leave the example where it is; the remark names it.
 
 ## Never a finding
 

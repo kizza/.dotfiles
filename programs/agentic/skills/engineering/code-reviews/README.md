@@ -14,6 +14,8 @@ The reviewer comes to approve. The author has made a set of decisions towards an
 
 The intent lens is what makes this native rather than a mood. The reading it produces opens every report, so a decision is recorded as a decision before any lens can mistake it for a defect, and a known consideration is recorded as known before any lens can raise it. A review that leads with risks and has no place to record a decision ends up promoting tidy-up into risk, because risk is the only slot it has.
 
+An oversight is claimed only once it has been made to happen: a throwaway example in the worktree, run against the branch, failing as the finding says. Reading finds the suspicion; the example is the finding, and it travels in the remark as the regression example the engineer adds. `references/confidence.md` holds the bar, for oversights, risks and refinements alike.
+
 ## Why lenses rather than one reviewer
 
 A single agent told to find everything finds the shallowest thing in each category and stops. Worse, the categories compete: a reviewer that has just found four naming problems has spent its attention, and the missing `ORDER BY` goes unmentioned. Splitting by lens buys depth, and buys the ability to _not run_ the lens that does not apply — a rename refactor wants expression and nothing else.
@@ -58,7 +60,7 @@ EOF
 
 This is not a reporting detail, it is the mechanism:
 
-- **The review is read-only** with no conditional to get wrong. There is no branch of behaviour where a reviewer edits a teammate's code, because no reviewer edits anything.
+- **The review is read-only** with no conditional to get wrong. There is no branch of behaviour where a reviewer edits a teammate's code, because no reviewer edits anything. An example under the ignored `tmp/` is not an edit of the branch.
 - **`remarks list` is the outstanding review**, whoever wrote it. An agent's finding and one you typed in the editor are the same kind of object and are worked through the same way.
 - **Applying is a separate turn** with you in it, through the `remarks` skill, which already knows that a remark resolved without being addressed is a lie that outlives the branch.
 - **Findings compound.** `.remarks/` feeds `remarks-retro`, so what review keeps catching turns into standards instead of evaporating with the session.

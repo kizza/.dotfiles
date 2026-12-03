@@ -60,7 +60,7 @@ Effort is `high` for anything with behaviour in it, `medium` for a rename or a c
 - **Counterexample** — any change with behaviour in it. It builds the record and call sequence that break the new code, following callers and callees out of the diff.
 - **Alignment** — whenever the intent reading lists a concept introduced or an assumption made, which is nearly every change that is not a pure fix. It is the lens that finds the neighbour the diff cannot show.
 - **Guarantees** — new or changed models, migrations, queries, collections, times, money, background jobs, serialisation, anything concurrent. Skip it for a pure rename or a copy change.
-- **Adversarial** — anything that declares into an existing class, such as a `delegate`, a `def`, an association, a concern, a callback or a changed return, or that changes what an existing caller gets. It is the lens that runs code: prove what you suspect in the test environment. Skip it for a change that only adds new, self-contained files.
+- **Adversarial** — anything that declares into an existing class, such as a `delegate`, a `def`, an association, a concern, a callback or a changed return, or that changes what an existing caller gets. Skip it for a change that only adds new, self-contained files.
 - **Spec** — whenever the intent is written down: a Basecamp card, an issue, a commit body, a wireframe. Skip it and say so when there is nothing to check against.
 - **History** — a branch of more than one commit that will be read commit by commit. Skip it for a single commit or a branch that will be squashed.
 - **Security** — run `/security-review` when the change touches authentication, authorisation, user input, file handling, or anything reaching a log or an external service.
@@ -75,10 +75,10 @@ Spawn lens agents only when the change will not fit one context — many files, 
 
 **8. Deflate before anything is written.** A first read finds more than is worth the author's time. Fork an **adversarial** subagent (`Agent`, fresh context) whose job is to disprove each finding: state it as a failure, the input and the wrong result, then read the code that would stop that failure. A pass with no findings above the bar skips this.
 
-Hand it the diff, the worktree and the findings: each one's `file:line` and claim, never the reasoning behind it, so it does not inherit the case for it. Give its brief the verbatim line from step 6 as well; findings are made of the words a review skill triggers on. A finding is kept only when all of these are true:
+Hand it the diff, the worktree and the findings: each one's `file:line`, claim and the example that ran under `tmp/review/`, never the reasoning behind it, so it does not inherit the case for it. Give its brief the verbatim line from step 6 as well; findings are made of the words a review skill triggers on. A finding is kept only when all of these are true:
 
-- **Concrete.** It can be written as an input and the wrong result it produces, or as an insight that changes how this or later work is built. A finding that cannot be stated that way drops here.
-- **Disproved by reading, not argued.** It looked in the worktree for the guard, the scope or the spec that would stop the failure, and did not find one.
+- **Concrete.** An oversight has run: the example under `tmp/review/` and the wrong result it produced (`references/confidence.md`). A risk or a refinement is the promise the code lacks, or an insight that changes how this or later work is built. A finding that is none of these drops here.
+- **Disproved by reading, not argued.** It looked in the worktree for the guard, the scope or the spec that would stop the failure, and did not find one. An example that ran leaves one question: whether the state it builds is one the product reaches, through the public interface. An example that writes around the guard has proved nothing.
 - **This change's.** Introduced here, and not already answered by the diff, the author's own description or a neighbouring change in the series.
 - **Worth the round trip.** Not style, naming or a "could also" that `references/confidence.md` already excludes, or that the author's own standard lets pass.
 - **Untested is not wrong.** A spec that stays green when a line is mutated is not a finding by itself; specs are written to the threshold the change needs. It is kept only when the description or a commit body claims the behaviour that line provides, and the comment quotes that claim.
@@ -88,12 +88,12 @@ Two reasons are never enough to drop a defect in a method or path this change ad
 - **Nothing reaches it yet.** The next slice is its caller. A new public method that raises on a nil it accepts, or a validation that writes, is this change's defect today.
 - **Something repairs it later.** A sweep, a nightly job or a later statement that eventually corrects the state does not excuse the step this change meant to take and skips. Keep it, and name the repair in the remark.
 
-What does drop: a race between two processes the code gives no reason to expect, an input no caller can send, a deploy window, and a shape a consumer outside the diff might want. Those are the findings the author declines. In doubt between those and a defect in the change's own lines, it keeps. It returns each finding as _keep_, _for later_ or _drop_, with one line of why. _For later_ is for insight about code the change does not own, never a defect in its own lines. Only _keep_ goes on to the next step; _for later_ and _drop_ go in the report, one line each, so a reader can pull one back.
+What does drop: a race between two processes the code gives no reason to expect, an input no caller can send, a state no flag exposes and no row in the anonymised data has, a deploy window, and a shape a consumer outside the diff might want. Those are the findings the author declines. In doubt between those and a defect in the change's own lines, it keeps. It returns each finding as _keep_, _for later_ or _drop_, with one line of why. _For later_ is for insight about code the change does not own, never a defect in its own lines. Only _keep_ goes on to the next step; _for later_ and _drop_ go in the report, one line each, so a reader can pull one back.
 
 **9. Rebut before anything is written.** The deflation attacks a finding from the code; the rebuttal attacks the reviewer's conviction, from the author's chair. A finding can survive the deflation and still be one its reviewer would not defend when asked what it meant, and today the author finds that out after a round trip. So, for each finding the deflation kept:
 
-1. **Write it as the reply to a sceptical author**, here, where the reasoning lives: the input, the wrong result, the line that lets it through, and what it costs. A finding that cannot be written that way is withdrawn now, by the reviewer that found it. A refinement or a `Nit:` is written as what to change and why.
-2. **Fork an author.** One fresh subagent (`Agent`), handed the diff, the worktree and every remark as written in 1 — never the lenses or the reasoning — with the verbatim line from step 6. It answers each remark as the author would, with the code open: _fair_, or _I don't see it_ with the reason: the guard it found, the call that never happens, the claim it cannot follow from the remark alone. It is not the deflation again. It is not asked to disprove anything, only to say whether a reasonable author would act on this remark without a second conversation. A `Nit:` passes on sight.
+1. **Write it as the reply to a sceptical author**, here, where the reasoning lives: the example that ran, the wrong result, the line that lets it through, and what it costs. A finding that cannot be written that way is withdrawn now, by the reviewer that found it. A refinement or a `Nit:` is written as what to change and why.
+2. **Fork an author.** One fresh subagent (`Agent`), handed the diff, the worktree and every remark as written in 1 — never the lenses or the reasoning — with the verbatim line from step 6. It answers each remark as the author would, with the code open and the example the remark names run: _fair_, or _I don't see it_ with the reason: the guard it found, the call that never happens, the claim it cannot follow from the remark alone. It is not the deflation again. It is not asked to disprove anything, only to say whether a reasonable author would act on this remark without a second conversation. A `Nit:` passes on sight.
 3. **Stand by it or withdraw it.** Each _I don't see it_ comes back here once: the remark is restated with the evidence the author missed, or it is withdrawn. Never a third turn — a remark that needs one is a question for the author, and goes in the report as that.
 
 The text that survives is the remark. Withdrawn findings go in the report beside the dropped ones, one line each with the author's reason, so a reader can pull one back, and the tally says how many the rebuttal took. A pass with nothing kept skips this.
@@ -106,7 +106,7 @@ One or two sentences: what is wrong, and what it costs. Concrete, not a category
 EOF
 ```
 
-Open a refinement with `Consider:` so the author knows it is offered, and a remark closed with a reason is a fine outcome for it. A matter of style or taste opens with `Nit:`. On a branch of more than one commit, end the remark with the commit that introduced the line — `Fold into <sha>.` — so the fix lands in that commit rather than on the end.
+An oversight ends with its example: the path under `tmp/review/` and the result it printed, so the engineer runs it and lifts it in as the regression example. Open a refinement with `Consider:` so the author knows it is offered, and a remark closed with a reason is a fine outcome for it. A matter of style or taste opens with `Nit:`. On a branch of more than one commit, end the remark with the commit that introduced the line — `Fold into <sha>.` — so the fix lands in that commit rather than on the end.
 
 **11. Report**, in this order:
 
@@ -120,7 +120,7 @@ A clean pass is reported as a clean pass: the reading, the verdict, and what was
 
 ## Never
 
-- **Never edit, commit, push or post.** Not on your own branch, not on anyone's. Findings go to remarks; applying them is a separate turn through the `remarks` skill. The one exception is a pending review the human asks for, which publishes nothing (`references/pending-review.md`).
+- **Never edit, commit, push or post.** Not on your own branch, not on anyone's. An example under `tmp/review/` is not an edit: `tmp/` is ignored and the branch is untouched. Findings go to remarks; applying them is a separate turn through the `remarks` skill. The one exception is a pending review the human asks for, which publishes nothing (`references/pending-review.md`).
 - **Never loop.** One pass per lens. Re-reviewing after fixes is a new review, asked for by a human.
 - **Never fan out by default.** The correctness fork, the deflation and the rebuttal are the three standing exceptions. Beyond them, the expense of a review is agents re-reading the same diff: one context reading carefully beats four contexts reading the same thing shallowly, and it is the common case.
 - **Never let a brief spawn a reviewer.** Review skills trigger on the words a review brief is made of, so a lens that re-invokes one cascades. That is what the verbatim line in step 6 is for.

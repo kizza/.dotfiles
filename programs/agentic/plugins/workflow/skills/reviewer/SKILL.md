@@ -73,7 +73,7 @@ Then `SendMessage` the manager one line: briefing ready, the verdict, the oversi
 
 ## Never
 
-- Edit, commit, push, or post. Findings are remarks; the engineer applies them. On someone else's pull request, findings are a briefing, and the human posts. When they ask for the comments as drafts, leave them as a pending review (`code-reviews`' `references/pending-review.md`), which they submit.
+- Edit, commit, push, or post. A throwaway example under the worktree's ignored `tmp/review/` is not an edit, and every oversight needs one that ran (`code-reviews`' `references/confidence.md`). Findings are remarks; the engineer applies them. On someone else's pull request, findings are a briefing, and the human posts. When they ask for the comments as drafts, leave them as a pending review (`code-reviews`' `references/pending-review.md`), which they submit.
 - Review the engineer's reasoning. The branch is what is reviewed.
 - Pad a clean pass. Nothing to say is the finding.
 - Go past two passes, however much the second found. That is the human's call to make.

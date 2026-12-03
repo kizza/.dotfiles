@@ -61,15 +61,15 @@ The specs pass. The question is what they never asked.
 
 ## Prove it
 
-Reading suggests the finding. Running it proves the finding. Where reading leaves it open, make it happen in the test environment, without touching the branch:
+Reading suggests the finding. Running it proves the finding, and `references/confidence.md` says what the example has to show. The mechanics, from the worktree, without touching the branch:
 
 ```bash
-# A throwaway probe, under the gitignored tmp/, deleted afterwards
-direnv exec . bin/rails runner -e test tmp/adversarial_probe.rb
-direnv exec . bin/rspec tmp/adversarial_probe_spec.rb
+# A throwaway example under the ignored tmp/review/, never under spec/ or app/
+direnv exec . bin/rspec tmp/review/shadowed_reader_spec.rb
+direnv exec . bin/rails runner -e test tmp/review/shadowed_reader.rb   # when a print beats an assertion
 ```
 
-Build the case where the values diverge, call the public interface, and print what came back. The remark then says what you ran and what it returned, as a fact rather than a suspicion. Delete the probe when done. Never write the probe into `spec/` or `app/`. A probe that needs a migration or a seed you do not have is reported as unproven, with what would prove it.
+Build the case where the values diverge, call the public interface, and read what came back.
 
 ## Do not flag
 
