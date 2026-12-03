@@ -1,8 +1,16 @@
-# zen-folder <label> <url>...
-# Asks Zen for a folder of these URLs, in order, and waits to hear it was built.
+# zen-folder [--sync] <label> [<url>...]
+# Asks Zen for a folder of these URLs, in order, and waits to hear it was built. Without --sync a folder of that
+# name is closed and rebuilt; with it the folder stays where it is and only its tabs change, so it can stand in the
+# browser and be kept current. A sync may name no URLs, emptying it.
 
-if [[ $# -lt 2 ]]; then
-  echo "usage: zen-folder <label> <url>..." >&2
+sync=false
+if [[ ${1:-} == --sync ]]; then
+  sync=true
+  shift
+fi
+
+if [[ $# -lt 1 || ($sync == false && $# -lt 2) ]]; then
+  echo "usage: zen-folder [--sync] <label> [<url>...]" >&2
   exit 64
 fi
 
@@ -20,7 +28,8 @@ chmod 700 "$inbox"
 
 # Written under a dot-name and renamed, so the watcher never reads half a request.
 draft=$(mktemp "$inbox/.request.XXXXXX")
-jq -n --arg label "$label" '{label: $label, urls: $ARGS.positional}' --args "$@" > "$draft"
+jq -n --arg label "$label" --argjson sync "$sync" '{label: $label, urls: $ARGS.positional, sync: $sync}' \
+  --args "$@" > "$draft"
 request="${draft%/*}/${draft##*.}.json"
 mv "$draft" "$request"
 
@@ -32,7 +41,7 @@ for _ in $(seq 75); do
     exit 1
   fi
   if [[ ! -f "$request" ]]; then
-    echo "Opened $# tabs in $label"
+    if [[ $sync == true ]]; then echo "Synced $label to $# tabs"; else echo "Opened $# tabs in $label"; fi
     exit 0
   fi
 done

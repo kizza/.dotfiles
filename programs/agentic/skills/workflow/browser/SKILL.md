@@ -57,9 +57,24 @@ the browser and tmux read in the same order:
 When the stack changes — a member merged, one added — rebuild it only when the human asks; say in the roll-up that
 the folder is behind.
 
+## Standing folders
+
+Some folders stand in the browser for good, and the human moves them where they like: the review folders the
+manager keeps (`workflow-folders`, in the `workflow:manager` skill). These are synced, never rebuilt:
+
+```bash
+zen-folder --sync "<label>" <url>...
+```
+
+The folder stays where it is; tabs it should no longer hold close, missing ones open, and the rest are reordered
+without reloading, matched by pull request even if the human has moved to its Files tab. A sync naming no URLs
+empties it, and Zen may drop an empty folder; the next sync with members builds it again, at the end of the space.
+A sync is made on the manager's own events, not on the human's ask: the folders are the workflow's, by their
+standing agreement.
+
 ## Never
 
-- Open, close or move anything unasked. Offering is fine; doing waits for their yes.
+- Open, close or move anything unasked, beyond syncing the standing folders. Offering is fine; doing waits for their yes.
 - Use a label the human's own folders already use, such as their `Pull Requests` live folder. Rebuilding
   replaces whatever is called that.
 - Reach the browser any other way: no Marionette, no remote debugging port, no automation that listens.
