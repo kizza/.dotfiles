@@ -51,4 +51,4 @@ For a change that fixes a bug, find the regression example and check it would fa
 
 ## Scoring
 
-A scenario traced to `file:line` on data the product allows scores at least 70, even when it needs an edge case to bite. The deflation drops it only when it finds the line that stops the scenario, not because the scenario is uncommon. Races between two processes, deploy windows and inputs no caller sends stay below 70 unless the code itself makes them likely.
+A scenario is a finding once it has run: the example under `tmp/review/` failing as the scenario says, on data the product allows (`references/confidence.md`). It then scores at least 70, even when it needs an edge case to bite, and the deflation drops it only when the example builds a state no path writes, not because the scenario is uncommon. Traced by reading and not run, it stays at 25. Races between two processes, deploy windows and inputs no caller sends stay below 70 unless the code itself makes them likely.
