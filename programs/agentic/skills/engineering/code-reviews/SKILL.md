@@ -38,11 +38,12 @@ What the author has named as known, deferred or temporary is a decision, not a f
 | `lenses/history.md` | Reading a multi-commit branch as a series, commit by commit |
 | `references/pull-request.md` | The target is a pull request, or a branch that is not yours |
 | `references/pending-review.md` | Anything is written on a pull request: findings asked for as drafts, or a reply to a comment |
+| `references/mechanical-diff.md` | More than about 20 files, or a diff that reads as one change repeated: collapse it to counts first |
 | `references/confidence.md` | Deciding whether a finding is worth a remark |
 
 ## Reviewing
 
-**1. Establish the target.** Default to the branch's commits ahead of its upstream plus the working tree. A pull request, a ref range, a path or a directory if one is named. Do not guess — if it is ambiguous, ask. If it is a pull request or someone else's branch, read `references/pull-request.md` now.
+**1. Establish the target.** Default to the branch's commits ahead of its upstream plus the working tree. A pull request, a ref range, a path or a directory if one is named. Do not guess — if it is ambiguous, ask. If it is a pull request or someone else's branch, read `references/pull-request.md` now. More than about 20 files, or a first screen that reads as the same change again: `references/mechanical-diff.md` collapses it to counts before anything is read.
 
 **2. Read `REVIEW.md`** at the repository root if it exists, and the `CLAUDE.md` files covering the changed paths. `REVIEW.md` outranks everything here on severity, skips and repo-specific checks.
 
@@ -120,7 +121,7 @@ A clean pass is reported as a clean pass: the reading, the verdict, and what was
 
 ## Never
 
-- **Never edit, commit, push or post.** Not on your own branch, not on anyone's. An example under `tmp/review/` is not an edit: `tmp/` is ignored and the branch is untouched. Findings go to remarks; applying them is a separate turn through the `remarks` skill. The one exception is a pending review the human asks for, which publishes nothing (`references/pending-review.md`).
+- **Never edit, commit, push or post.** Not on your own branch, not on anyone's. An example under `tmp/review/` is not an edit: `tmp/` is ignored and the branch is untouched. Findings go to remarks; applying them is a separate turn through the `remarks` skill. The exceptions are a pending review the human asks for, and a mechanical count left as one unasked (`references/mechanical-diff.md`); neither publishes anything (`references/pending-review.md`).
 - **Never loop.** One pass per lens. Re-reviewing after fixes is a new review, asked for by a human.
 - **Never fan out by default.** The correctness fork, the deflation and the rebuttal are the three standing exceptions. Beyond them, the expense of a review is agents re-reading the same diff: one context reading carefully beats four contexts reading the same thing shallowly, and it is the common case.
 - **Never let a brief spawn a reviewer.** Review skills trigger on the words a review brief is made of, so a lens that re-invokes one cascades. That is what the verbatim line in step 6 is for.
