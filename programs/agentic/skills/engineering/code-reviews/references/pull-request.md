@@ -16,6 +16,8 @@ gh pr view <number> --json files     # the file list, for scoping the lenses
 
 Read the description and the thread first. The requirement frequently moves in the comments rather than the body, and the spec lens depends on knowing where it landed.
 
+More than about 20 files, or a diff that reads as one change repeated: `mechanical-diff.md` collapses it to counts before it is read, and leaves each count on the pull request.
+
 ## Get it into a worktree
 
 A diff is enough for expression and for most of correctness. It is not enough for guarantees or spec, and it is never enough to be confident. Put the branch somewhere it can be run:
