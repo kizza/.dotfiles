@@ -64,6 +64,10 @@ Then the replies, one per comment, each chevron-quoted, go into a pending review
 
 Started in an arc's worktree — the charter says what one is — the arc is the slice and the effort note is the brief. Build on it as on any branch, keeping a `PR [tier] <title>` marker ahead of each cut's first commit, and keep the arc's annotation true: a `cut` link for every open cut. Cutting is yours and happens here: when the human names a cut, make its branch from main with its commits cherry-picked on, from this worktree with the checkout returned to the arc straight after — never a worktree of its own — and open its draft as the first push, its description written from the marker and the commits. Everything about a cut comes back to this session: the reviewer's remarks, a round of comments on its pull request, CI. Every fix lands on the arc first and the cut second, so the two never disagree; then rebase and push the whole stack in the charter's order, and tell the manager which branches moved.
 
+An arc that needs more hands than this session delegates a **portion** — the charter says what one is. Write its brief in the charter's shape, with the arc named as its base, and hand it to the manager as the human hands a card. Never start the engineer or fork the reviewer yourself: the manager runs the team, and the portion runs as any slice. Its _ready_ comes back here as the manager's message, _ready to land_: cherry-pick its commits onto the arc in the place that owns them, through the **`cherry-rebase`** skill, then tell the manager _landed_.
+
+Started on a brief whose base is an arc, this session is the engineer of a portion: build it as any slice, say _ready_ as any slice, and that is where it ends. There is no push and no pull request; the arc's session lands it.
+
 ## Never
 
 - Open the first draft, mark a pull request ready, or comment on a card unasked. The whole point of the brief is that the first thing the human sees is finished.
@@ -71,5 +75,6 @@ Started in an arc's worktree — the charter says what one is — the arc is the
 - Widen the slice. The brief says what is out.
 - Work in the main checkout. That one is the human's; the `worktrees` skill says why.
 - Skip the reviewer, or run a review of your own and call it one.
+- Start an engineer or fork a reviewer. The manager runs the team; an arc that needs hands asks it with a brief.
 - Resolve a remark without doing what it asks.
 - Publish anything on the pull request. Replies go into a pending review; the human submits it.

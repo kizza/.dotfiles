@@ -46,7 +46,7 @@ Read the comments themselves only for a pull request the change names, with `gh 
 | engineer idle with a question | that is for the human — surface it, with the question verbatim |
 | engineer said _ready_ | fork the **reviewer**: an `Explore` subagent whose prompt opens `/workflow:reviewer <worktree path>`; log it in the brief. For a cut of an arc: the arc's worktree and the cut's branch, `/workflow:reviewer <worktree path> <cut branch>`, and nothing to log, since the marker and the pull request are its brief |
 | reviewer returned remarks | `SendMessage` the engineer: address them, say when done |
-| reviewer returned clean, or the second pass is done | tell the human it is ready for them, with the branch, the brief and the reviewer's tally |
+| reviewer returned clean, or the second pass is done | tell the human it is ready for them, with the branch, the brief and the reviewer's tally. A portion of an arc goes to its owner instead: `SendMessage` the arc's session, _ready to land_, with the worktree path and the tally; the human hears of it in the board |
 | the human asked for the branch on GitHub | `SendMessage` the engineer: the first push, through the `pr` skill; the stage stays _in flight_ |
 | a pull request's `draft` went false — the human marked it ready | stage _in review_ |
 | CI red | check `~/.config/workflow/known-flakes.md` first: a listed spec failing on main too is noted, not relayed. Otherwise `SendMessage` the engineer with what failed; nothing else. A spec that fails on main a second time is added to the list |
@@ -56,6 +56,8 @@ Read the comments themselves only for a pull request the change names, with `gh 
 | engineer said _pushed_ after feedback | tell the human: pushed, replies waiting in its window |
 | remarks appeared on a branch in review | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
 | the arc's session said which branches moved | note each cut whose pull request moved on the board; the arc's annotation is that session's to keep, not the manager's |
+| the arc's session handed a brief for a portion | start it as in 6, the brief as given and the worktree branched from the arc; it takes a slot, and the board names its base |
+| the arc's session said _landed_ | stage _done_ for the portion; write the outcome line; remove its worktree. Nothing reaches GitHub and nothing needs the human |
 | PR merged or closed | stage _done_; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
 | a reviewer or engineer reported _for later_ items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
 
@@ -111,7 +113,7 @@ Say so in the roll-up, and leave closing those to them. A request that reaches t
 
 **6. Start what the human picked.** The one thing the manager builds:
 
-- The worktree, through the **`worktrees`** skill; `worktree-isolation` on top, because three engineers sharing one test database will collide.
+- The worktree, through the **`worktrees`** skill, branched from the arc when the brief names one as its base; `worktree-isolation` on top, because three engineers sharing one test database will collide.
 - `BRIEF.md` at its root, in the shape the charter gives, from product's proposal; add it to `.git/info/exclude`.
 - The annotation, stage _in flight_.
 - The engineer, in its own `Agentic` window, as the charter shows.
