@@ -49,9 +49,37 @@ human_size() {
   }'
 }
 
+# An administrator clears every user's past generations, so the store is freed of what anyone's old generations kept;
+# anyone else clears only their own.
 collect_nix_garbage() {
-  nix-collect-garbage -d       # your generations, home-manager's included
-  sudo nix-collect-garbage -d  # root's generations, and paths a user GC can't remove (an `.app` under App Management)
+  if ! is_administrator; then
+    print -- "    Only your generations: other users' and root's need an administrator"
+    nix-collect-garbage -d
+    return
+  fi
+
+  delete_every_users_old_generations
+  sudo nix-collect-garbage -d  # root's generations, then one GC that can remove an `.app` under App Management
+}
+
+is_administrator() {
+  [[ " $(id -Gn) " == *" "(sudo|wheel|admin)" "* ]]
+}
+
+# Each user's profiles (home-manager's among them) sit in their own home, out of reach of root's GC, and only their
+# owner can drop their generations.
+delete_every_users_old_generations() {
+  local nix_env=${commands[nix-env]:A:h}/nix-env  # in the store, so other users can run it
+  local home user profile
+  for home in /home/*(N/) /Users/*(N/); do
+    user=${home:t}
+    id -u $user >/dev/null 2>&1 || continue
+
+    for profile in ${(f)"$(sudo find $home/.local/state/nix/profiles -maxdepth 1 -type l ! -name '*-link' 2>/dev/null)"}; do
+      print -- "    $user: ${profile:t}"
+      sudo -u $user $nix_env --profile $profile --delete-generations old
+    done
+  done
 }
 
 remove_directory() {
