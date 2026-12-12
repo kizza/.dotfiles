@@ -59,7 +59,7 @@ fonts.nix          nerd fonts
 programs/          one module per tool
 bin/               ~35 hand-rolled scripts, put on PATH
 theme/             a base16 palette generator (TypeScript), for making new themes
-switch / update / clean   the three commands worth remembering
+switch / update     the two commands worth remembering, beside maintain-nix on PATH
 ```
 
 A module is either `programs/<name>.nix` when it's self-contained, or `programs/<name>/default.nix`
@@ -120,17 +120,26 @@ clipboard.
 
 ## Maintenance
 
+Every host gets `maintain-nix` on PATH from [`programs/maintenance`](programs/maintenance), and the Linux hosts
+`maintain-linux` too.
+
 ```sh
-./clean
+maintain-nix              # reclaim space: nix store and download caches
+maintain-linux            # Debian/Ubuntu: apt upgrade, then report what needs a human
+maintain-linux --full     # the same, letting apt remove packages as dependencies change
 ```
 
-Each step carries on if the one before it fails, and the report at the end says what each one freed.
+`maintain-nix`: each step carries on if the one before it fails, and the report at the end says what each one freed.
 
-- Nix: drops past generations (yours and, through sudo, root's), collects garbage and deduplicates the store.
+- Nix: drops past generations (every user's and root's when run by an administrator, otherwise just yours), collects
+  garbage and deduplicates the store.
 - Download caches: the nix tarball cache, uv, bun, npm and Yarn. Each costs one re-download, never a rebuild.
 - Bundles kept per nix environment under `~/.cache/<project>/bundle/<hash>-environment`: removes those untouched for
   two weeks, keeping each project's newest.
 - Docker: offered rather than done, since the prune takes volumes with it.
+
+`maintain-linux` stops if the refresh, upgrade or autoremove fails, then reports packages still upgradable or held,
+failed services, disk and journal usage, and whether a reboot is wanted.
 
 ## Further reading
 

@@ -1,0 +1,115 @@
+#!/usr/bin/env zsh
+
+# Upgrades a Debian or Ubuntu machine's packages, then reports what still needs a human: held packages, failed
+# services, disk, and whether to reboot. `--dry-run` refreshes the package lists, then only simulates the changes.
+
+set -o pipefail
+
+script_name=${0:t}
+
+usage() {
+  print -- "Usage: $script_name [--full] [--dry-run] | --help"
+  print
+  print -- "  (no arguments)  Upgrade, never removing a package to do so"
+  print -- "  --full          Upgrade, letting apt add or remove packages as dependencies change"
+  print -- "  --dry-run       Refresh the package lists, then show what would change without changing it"
+  print -- "  --help, -h      Show this message"
+}
+
+main() {
+  local upgrade_command=upgrade argument
+  local -a simulate
+  for argument in "$@"; do
+    case $argument in
+      --full)    upgrade_command=dist-upgrade ;;
+      --dry-run) simulate=(--simulate) ;;
+      -h|--help) usage; return 0 ;;
+      *)         usage >&2; return 1 ;;
+    esac
+  done
+
+  require_apt || return 1
+  sudo -v || return 1
+
+  local free_before=$(free_kilobytes)
+  describe_system "$upgrade_command${simulate:+ (dry run)}"
+
+  # The upgrade stops the run on failure; the checks after it only report.
+  step "Refreshing package lists" sudo apt-get update --error-on=any || abort
+  step "Checking package consistency" sudo apt-get check || abort
+  step "Upgrading packages ($upgrade_command)" sudo apt-get $simulate $upgrade_command || abort
+  step "Removing unused dependencies" sudo apt-get $simulate autoremove --purge || abort
+  step "Removing obsolete downloaded packages" sudo apt-get $simulate autoclean
+  step "Checking package consistency again" sudo apt-get check
+
+  step "Packages still upgradable" list_upgradable_packages
+  step "Held packages" list_held_packages
+  step "Failed services" systemctl --failed --no-pager --no-legend
+  step "Disk space" df -h -x tmpfs -x devtmpfs -x squashfs -x overlay
+  step "Journal size" journalctl --disk-usage
+  step "Reboot" report_reboot_requirement
+
+  print -- "\n==> Done. Free space on /: $(human_size $free_before) → $(human_size $(free_kilobytes))"
+}
+
+require_apt() {
+  command -v apt-get >/dev/null && return 0
+
+  print -u2 -- "$script_name: apt-get not found; this is for Debian and Ubuntu. Nix itself is maintained with maintain-nix."
+  return 1
+}
+
+describe_system() {
+  print -- "==> $(hostname): $(. /etc/os-release && print -- $PRETTY_NAME), kernel $(uname -r), apt-get $1"
+}
+
+step() {
+  local label=$1; shift
+  print -- "\n==> $label"
+  "$@"
+}
+
+abort() {
+  print -u2 -- "\n==> Stopped: that step failed, so nothing after it ran."
+  exit 1
+}
+
+free_kilobytes() {
+  df -k / | awk 'NR == 2 { print $4 }'
+}
+
+human_size() {
+  awk -v kilobytes=$1 'BEGIN {
+    if (kilobytes < 1048576) printf "%.0f MB", kilobytes / 1024
+    else printf "%.1f GB", kilobytes / 1048576
+  }'
+}
+
+# Held back by apt's own caution, a phased rollout, or `apt-mark hold`; `--full` takes the first.
+list_upgradable_packages() {
+  local packages=(${(f)"$(apt list --upgradable 2>/dev/null | tail -n +2)"})
+  (( $#packages )) || { print -- "None."; return }
+
+  printf "%s\n" $packages
+}
+
+list_held_packages() {
+  local packages=(${(f)"$(apt-mark showhold)"})
+  (( $#packages )) || { print -- "None."; return }
+
+  printf "%s\n" $packages
+}
+
+report_reboot_requirement() {
+  if [[ -f /var/run/reboot-required ]]; then
+    print -- "Reboot required."
+    [[ -f /var/run/reboot-required.pkgs ]] && print -- "Because of:" && sed 's/^/  /' /var/run/reboot-required.pkgs
+    return
+  fi
+
+  command -v needrestart >/dev/null && { sudo needrestart -b -r l; return }
+
+  print -- "No reboot flag set; without needrestart installed, that isn't conclusive."
+}
+
+main "$@"

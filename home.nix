@@ -21,6 +21,7 @@
     programs/bat
     programs/direnv.nix
     programs/git
+    programs/maintenance
     programs/nvim
     programs/ripgrep
     programs/tinted-shell
