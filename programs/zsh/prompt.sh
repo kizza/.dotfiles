@@ -66,7 +66,7 @@ function zle-line-init zle-keymap-select {
 
 zle -N zle-line-init
 zle -N zle-keymap-select
-export KEYTIMEOUT=1
+export KEYTIMEOUT=10 # 100ms: enough for a paste marker's escape to arrive with its tail
 
 #
 # Most of this is set via home-manager (except this one)

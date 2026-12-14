@@ -11,3 +11,10 @@ bindkey -M vicmd 'j' history-substring-search-down
 
 # Shift tab (zsh tab completion)
 bindkey '^[[Z' reverse-menu-complete
+
+# A paste's end marker that arrives after the paste widget has finished would otherwise fall back to
+# a bare escape and run `201~` in command mode, which swaps the case of the last pasted character
+paste-end-ignore () { }
+zle -N paste-end-ignore
+bindkey -M viins '^[[201~' paste-end-ignore
+bindkey -M vicmd '^[[201~' paste-end-ignore
