@@ -4,7 +4,7 @@ A message is read by someone reconstructing a decision months later, with the di
 
 ## Subject
 
-- **A label, at 50 columns.** Imperative, sentence case, no full stop. A few columns over is fine when the artefact's name needs them; don't mangle the name to fit.
+- **A label, at 50 columns, worked at hard.** Imperative, sentence case, no full stop. Cut the qualifier or take a shorter verb before going over; go over only when cutting would cost an excellent title, and never mangle the artefact's name to fit.
 - **Name the operation, not the reasoning behind it** — `Extract`, `Introduce`, `Rename`, `Move`, `Use`, or `Allow` for a capability one model gains from another (`Allow ServiceDelivery to ask its source for contract pricing`). The why belongs in the body, if anywhere.
 - **Name the thing as the framework does.** `Extract engagement type validation into Rateable`, not "move the engagement type check": a validation, a concern, a callback, never a home-grown synonym.
 - **Name the artefact, spelled as the code spells it.** `Extract classification from FundingSourceAdapter`, never "extract funding source adapter classification". The artefact goes bare in the subject — no backticks there.

@@ -15,6 +15,9 @@
 # `workflow-folders`: the reviewed pull requests as standing folders in Zen — the project's, by author, the rest
 # of engineering's, and code health — each synced in merge order wherever Keiran has moved it. A review is marked
 # reviewed on its paddck annotation. See the manager skill's scripts/folders.py.
+#
+# `workflow-close-review`: clears a finished review — window, worktree, branch, annotation and Zen tab — and
+# refuses one with local changes or outstanding remarks. See the manager skill's scripts/close-review.sh.
 
 let
   logFile = "${config.home.homeDirectory}/Library/Logs/workflow-state.log";
@@ -46,9 +49,19 @@ let
       exec python3 ${../agentic/plugins/workflow/skills/manager/scripts/folders.py} "$@"
     '';
   };
+
+  workflow-close-review = pkgs.writeShellApplication {
+    name = "workflow-close-review";
+    runtimeInputs = [ pkgs.git pkgs.tmux ];
+    text = ''
+      # remarks from the dotfiles, workflow-folders from the profile
+      export PATH="$HOME/.nix-profile/bin:$HOME/.dotfiles/bin:$PATH"
+      exec bash ${../agentic/plugins/workflow/skills/manager/scripts/close-review.sh} "$@"
+    '';
+  };
 in
 {
-  home.packages = [ workflow-state workflow-review workflow-folders ];
+  home.packages = [ workflow-state workflow-review workflow-folders workflow-close-review ];
 
   launchd.agents.workflow-state = {
     enable = true;

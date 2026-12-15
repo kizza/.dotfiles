@@ -70,11 +70,17 @@ Started on a pull request URL — by the manager in a `Review` window, or by the
 - **for later**: about lines or flows outside this pull request; never a comment. A real point on its own `+` lines is kept or dropped, never deferred for being small
 - **dropped**, then **withdrawn**: one line each, with the deflation's or the author's reason, so the human can pull one back
 
-Then `SendMessage` the manager one line: briefing ready, the verdict, the oversights and risks kept, and kept against found, such as `2 of 5 kept, 1 withdrawn, 1 for later`. A refinement is never counted as a risk.
+Then leave the kept comments as a pending review, through `code-reviews`' `references/pending-review.md`, unasked:
+
+1. Judge each one hard again; withdraw any that does not clearly earn its place.
+2. Praise only at 75% sure or more, one or two at most.
+3. Add to their pending review if one exists. Never submit it.
+
+Then `SendMessage` the manager one line: briefing ready, the verdict, the oversights and risks kept, and the tally, such as `2 of 5 kept, 2 pending (1 praise), 1 withdrawn, 1 for later`. A refinement is never counted as a risk.
 
 ## Never
 
-- Edit, commit, push, or post. A throwaway example under the worktree's ignored `tmp/review/` is not an edit, and every oversight needs one that ran (`code-reviews`' `references/confidence.md`). Findings are remarks; the engineer applies them. On someone else's pull request, findings are a briefing, and the human posts. When they ask for the comments as drafts, leave them as a pending review (`code-reviews`' `references/pending-review.md`), which they submit.
+- Edit, commit, push, or post. A throwaway example under the worktree's ignored `tmp/review/` is not an edit, and every oversight needs one that ran (`code-reviews`' `references/confidence.md`). Findings are remarks; the engineer applies them. On someone else's pull request, findings are a briefing and a pending review, which the human edits and submits.
 - Review the engineer's reasoning. The branch is what is reviewed.
 - Pad a clean pass. Nothing to say is the finding.
 - Go past two passes, however much the second found. That is the human's call to make.

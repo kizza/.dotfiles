@@ -20,6 +20,7 @@ Push the branch (--force-with-lease only!) and create a pull request for the fin
 
 ## Description
 
+- **It describes this change alone.** No "part 2 of 4", no links to sibling pull requests, the arc or the plan, unless a reviewer can't judge the change without one. A pull request in a stack reads as if it were the only one.
 - **A before and after goes in a `diff` block**, whether it's rendered text or code. It scans far faster than Before and After bullets:
 
   ```diff
@@ -40,7 +41,9 @@ Push the branch (--force-with-lease only!) and create a pull request for the fin
   A line is found by the [reference the client sent](…).     <!-- not: A line is [found by the reference the client sent](…). -->
   ```
 
-  Use the full SHA of the pushed branch head (`git rev-parse HEAD`, after the push), never a branch name, so the link survives later commits. Where the reader should see the lines without clicking, put the bare While the draft sits in a stack that is still being rebased, name new code by file and method and link only code on `main`; pin head-SHA links once, when it is marked ready. Every force-push otherwise means rewriting the description. permalink on a line of its own beneath the sentence as well — GitHub renders that as an inline snippet, and does not for a link under text.
+  Use the full SHA of the pushed branch head (`git rev-parse HEAD`, after the push), never a branch name, so the link survives later commits. Where the reader should see the lines without clicking, put the bare permalink on a line of its own beneath the sentence as well — GitHub renders that as an inline snippet, and does not for a link under text.
+
+  While the draft sits in a stack that is still being rebased, name new code by file and method and link only code on `main`; pin head-SHA links once, when it is marked ready. Every force-push otherwise means rewriting the description.
 
 ## Output
 

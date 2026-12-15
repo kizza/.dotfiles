@@ -5,10 +5,15 @@ description: >
   lives without disturbing the main checkout. Use whenever Keiran talks about "worktrees" — spinning
   one up for a branch, a Basecamp card or a PR, moving a branch out of the main checkout, or resuming
   work already underway in one. Creation is plain `git worktree add`; the repo's own post-checkout
-  hook does the provisioning.
+  hook does the provisioning. Not for a solo repository — he is its only committer and nothing lands
+  by pull request — where work happens on main, rebased, with no branches or merge commits.
 ---
 
 # Worktrees
+
+**Solo repositories skip all of this.** Tell one from git, never from its name: every author in `git log` is him,
+and no merge commit or `(#123)` subject shows anything landed by pull request. There, commit on main, rebase rather
+than merge, and make no branch or worktree.
 
 One worktree per unit of work, all of them under one root:
 

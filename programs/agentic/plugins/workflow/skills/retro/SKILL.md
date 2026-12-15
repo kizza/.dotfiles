@@ -42,6 +42,15 @@ Open the home and run `remarks-retro`'s steps 3 to 5 on this one correction: its
 
 Append one row to `~/.local/share/remarks/retro.md`, as `remarks-retro`'s step 6 describes. That is what lets the monthly sweep mark it as worked or escalate it, instead of discovering the same objection fresh.
 
+## The monthly sweep
+
+`remarks-retro` sweeps the archive; two things make its counts the human's rather than the reviewer's.
+
+- **Count their remarks, not the reviewer's.** The archive has no author field. The reviewer's open `Nit:`, `Consider:` or a `[tag]`, or end "Fold into…"; dictation relayed by an agent opens `Agent:`, and is theirs. A reviewer remark counts only when they let it stand: one they contested, or that contradicts a decision of theirs, is a reviewer miss, not an objection.
+- **Read the corrections too.** Most of what they correct is said in a session, never left as a remark. `scripts/corrections.py <since>` lists their own words across every transcript; read it for corrections beside the archive.
+
+Candidates found between retros go in `retro.md`'s "Noted for the next retro" list, one dated line each with its source, by whichever role met them. The retro opens with that list.
+
 ## Never
 
 - Edit the effort note. It is where their head is; the finding is reported to them instead.

@@ -33,7 +33,7 @@ Once up, run one standup, then wait. There is no loop: the **`workflow-state`** 
 **1. Read the world.** The watcher has already gathered it. Nothing here is remembered from last tick:
 
 - `~/.config/workflow/last-change.md` — what moved since the last tick, one line each
-- `~/.config/workflow/state.json` — the world as it stands: `pull_requests` (theirs, last 30 days, with review and comment counts and CI), `review_requests` (by name or through a team), `reviews` (every `pr-<number>` review worktree, with the pull request's state and their own latest review, until it is cleared), `cards` (assigned to them, not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations` (stage per worktree), `remarks` (count per worktree), `review_windows`
+- `~/.config/workflow/state.json` — the world as it stands: `pull_requests` (theirs, last 30 days, with review and comment counts and CI), `review_requests` (by name, not through a team), `reviews` (every `pr-<number>` review worktree, with the pull request's state and their own latest review, until it is cleared), `cards` (assigned to them, not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations` (stage per worktree), `remarks` (count per worktree), `review_windows`
 
 Read the comments themselves only for a pull request the change names, with `gh pr view $N --json reviews,comments` and `gh api repos/{owner}/{repo}/pulls/$N/comments`. What a session said when it went idle is in its message to you, not in the file. Cards behind a brief: the tracker's skill (`basecamp` here).
 
@@ -85,29 +85,22 @@ That sets the stage on its annotation, so paddck groups it too, and, with the pr
 
 The folders are the human's to move; a sync never moves a folder, only its tabs.
 
-A review whose pull request has merged, or which the human has approved, is finished, and the manager clears it without asking: the window and the reviewer session in it, the worktree, the local branch it checked out, and its annotation. Find the window by the worktree its pane sits in, not by name, and close it by id:
+A review whose pull request has merged, or which anyone has approved, is finished, and the manager clears it without asking: the window and the reviewer session in it, the worktree, the local branch it checked out, its annotation and its Zen tab. One command does all of it, and refuses a review with local changes or outstanding remarks:
 
 ```bash
-WORKTREE=~/Code/worktrees/<repo>/pr-<number>
-BRANCH=$(git -C "$WORKTREE" branch --show-current)
-tmux list-windows -a -F '#{window_id} #{pane_current_path}' \
-  | awk -v w="$WORKTREE" '$2 == w { print $1 }' | xargs -n1 tmux kill-window -t
-git -C ~/Code/<repo> worktree remove --force "$WORKTREE"
-git -C ~/Code/<repo> branch -D "$BRANCH"
-rm -f ~/.config/paddck/annotations/pr-<number>.json
-workflow-folders sync   # it leaves its folder
+workflow-close-review <number>...   # scripts/close-review.sh
 ```
 
 When that leaves a group's session with no window, tmux closes it; remove its `session-<slug>.json` note too.
 
-Say what was cleared in the roll-up. A review worktree contains nothing of the human's, which is why it needs no yes, unlike a slice's. If `git status --short` shows anything besides `.remarks/`, such as a file they added, it is no longer only a review: ask before clearing.
+Say what was cleared in the roll-up. A review worktree contains nothing of the human's, which is why it needs no yes, unlike a slice's. A review the script refuses is no longer only a review: ask before clearing.
 
-The approval has to be theirs. `latestReviews` must list their own login as `APPROVED`; a colleague's approval does not count. A request drops off `user-review-requested:@me` at their first review, so an approval after a comment never shows there. `reviews` follows it instead: a `review` line moving `state` to `MERGED` or `his_review` to `APPROVED` is the signal to clear. Some windows are stale but not finished, because they may be asked again:
+Any approval finishes it — theirs or a colleague's — unless the human has said to keep that window open. A request drops off `user-review-requested:@me` at their first review, so an approval after a comment never shows there. `reviews` follows it instead: a `review` line moving `state` to `MERGED` or `his_review` to `APPROVED`, or a `review request` line moving `review_decision` to `APPROVED`, is the signal to clear. A pending draft of theirs stays on GitHub when the window goes. Some windows are stale but not finished, because they may be asked again:
 
 - the pull request was closed unmerged
 - their review was a comment or a request for changes
 
-Say so in the roll-up, and leave closing those to them. A request that reaches the human through a team is opened like a named one: it is how a pull request from the wider engineering team reaches them, and it must not be missed.
+Say so in the roll-up, and leave closing those to them. A request that reaches the human only through a team is not opened: a crew's pull requests would take every reviewer they have. Only a request naming them gets a window.
 
 **5. Fill a free slot.** Fewer than three in flight and no proposals waiting in the vault: fork **product** as a read-only subagent (`Explore`), handing it the path of the effort note and the list of what is already in flight so it does not propose it twice. Write what comes back into `Working notes` as the day's proposals — three bullets, the slice as a label, one line of why, the source — and tell the human there are three to choose from. Proposals already waiting: re-offer them rather than asking product again. Nothing waiting and the card piles quiet: product reads a ratchet, if `Links` names one. A ratchet's turn is started as any slice, and its draft opens without a further word from the human; the charter says why.
 

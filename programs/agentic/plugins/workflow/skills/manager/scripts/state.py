@@ -143,8 +143,8 @@ def authored_pull_requests() -> list[dict]:
 
 
 def review_requested_pull_requests() -> list[dict]:
-    # Through a team too, so a request from the wider engineering team is never missed
-    return open_pull_requests("review-requested:@me")
+    # By name only: a request through a team, such as a crew's code health pull requests, isn't theirs to read
+    return open_pull_requests("user-review-requested:@me")
 
 
 def open_pull_requests(search: str) -> list[dict]:

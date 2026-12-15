@@ -89,13 +89,13 @@ A review that only names what falls short teaches half of what it could. When so
 - a test whose story reads from one screen
 - a hard problem made to look simple
 
-The bar is high: at least 75% sure the author would be glad it was singled out, and that another reviewer would nod. Work that is merely correct does not clear it. Name what is good and why, in a sentence, as plainly as a finding:
+The bar is high: at least 75% sure the author would be glad it was singled out, and that another reviewer would nod. Work that is merely correct does not clear it. Open with a positive emoji, so it reads as praise and never as a finding, then name what is good and why, in a sentence:
 
 ```markdown
-> Extracting `scheme_for` lets `#call` read as the rule it applies.
+> 🎉 Extracting `scheme_for` lets `#call` read as the rule it applies.
 ```
 
-No exclamation marks or superlatives; the specifics are the praise. One or two per pull request at most, and none when nothing clears the bar.
+No exclamation marks or superlatives; the emoji and the specifics are the praise. One or two per pull request at most, and none when nothing clears the bar.
 
 Link every file, class or method a comment names elsewhere in the repository, so it can be clicked through: a GitHub URL on `main`, at the line or range, such as ``[`Foo#bar`](https://github.com/<owner>/<repo>/blob/main/app/models/foo.rb#L21-L25)``. Take the line numbers from `origin/main`, not the branch. Never link to the pull request's own branch, which goes stale once it is rebased or merged. Code that exists only on the branch is named without a link, since the comment already sits on the diff. Link a card or an issue the same way when the comment mentions one.
 

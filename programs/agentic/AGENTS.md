@@ -57,11 +57,18 @@ The rest — `workflow:manager`, `workflow:product`, `workflow:retro` — come i
 - **A ternary returns a value, not a decision.** Keep it for a short choice between two plain values that fits on one readable line. The moment either arm is a call that does something, or the line has to be parsed to see which branch runs, it is a branch and wants the guard.
 - **Flatten nesting.** Exit cases first, then the body at the method's own indentation. Avoid inverted conditions that read backwards.
 - **A method of one guard clause and one line is two lines.** No blank line between them; the blank line after a guard is for a longer body.
+  ```ruby
+  def method
+    return if guard?
+    single_return # No line break above (as only two lines)
+  end
+  ```
 
 ## Comments
 
-A comment says what the code cannot: the outcome, the reason, the case it guards. Read the line without it first; if nothing is lost, there is nothing to write.
+A comment says what the code cannot: the outcome, the reason, the case it guards. 
 
+- **Don’t restate the code**. Read the context without it first; if nothing is lost, _there is nothing to write_. 
 - **Meaning immediately.** The first few words make the point. No preamble, no restating the signature, no narrating what the next line plainly does.
 
   ```ruby
@@ -82,21 +89,33 @@ A comment says what the code cannot: the outcome, the reason, the case it guards
   # nil when no line item has a price
   ```
 
-- **Two shapes, mostly.** A couple of words inline with what qualify, or one sentence above a small block. Rarely reach for anything longer.
+- **Two shapes, mostly.** A couple of words inline with what qualify (best), or one sentence above a small block (fine). Rarely reach for anything longer.
 - **As close to the thing as it can sit.** Inline on the line it qualifies, or at worst directly above it; never drifting up to the method or `it` that declares the block when the line it is about sits three lines in.
 - **Not on every line.** A note against each of four lines is noise — the reader stops telling signal from habit. Annotate the one or two that need it.
+- **Short, but it parses.** Three words inline is fine, even encouraged; a comment needn't be a sentence. It must make sense on its own: `# its one rate, until it has none` doesn't, `# nil without a rate` does.
 - **Full width, not narrow.** Wrap around 120 columns; fewer dense lines read better than many fragments. Keep method comments succinct — the how and why in as few lines as it takes.
 - **A stale comment is worse than none.** If it no longer describes what happens, the code is the truth: rewrite the comment to match reality, or remove it.
-- **Never "carries" or "holds".** Neither names a relation, so the reader learns nothing: a rate provides a tax, a record has a column, an invoice line applies a tax. Say which one. The same goes for commit bodies and PR descriptions.
+
+## Words
+
+Everything written for people — code, comments, commits, pull requests, review comments, Basecamp, notes, chat — draws on one vocabulary.
+
+- **Use the words the code and the domain already use.** Never coin a term, a metaphor or a clever name. A new term is proposed in chat first, and used once it is agreed.
+- **Deterred words:**
+  - "carries" and "holds": neither names a relation. A rate provides a tax, a record has a column, an invoice line applies a tax. Say which one.
+  - "errs": say "errors".
+  - "sidecar" and "presenter" for a frame's own controller: it is the frame's Stimulus controller.
+
+A repository's own deterred words live in its `CONTEXT.md` glossaries, not here.
 
 ## Commit messages
 
 - **Subject is a label, at 50 columns hard.** Imperative, sentence case, no full stop. Name the operation — `Extract`, `Introduce`, `Rename`, `Move`, `Use` — not the reasoning behind it.
 - **Name the artefact, spelled as the code spells it.** Bare in the subject, backticked in the body, along with every other code mention.
 - **Body wraps at 72 columns**, and only when it earns one. The 120-column rule under Comments is for code, and does not reach here.
-- **Bullets beat paragraphs.** One line per decision or trade-off — the why, not the what.
+- **Bullets beat paragraphs.** One line per decision or trade-off — the why, not the what. A single item is a sentence, never a one-bullet list, in any prose.
 
-Documented in full as the `commit` skill under `programs/agentic/skills/` — read its `references/commit-messages.md` before writing any message. The skill itself states the grouping rules: which changes belong in which commit.
+Documented in full as the `commit` skill — read its `references/commit-messages.md` before writing any message. The skill itself states the grouping rules: which changes belong in which commit.
 
 ## Pull request comments
 
@@ -132,3 +151,13 @@ A test's job is to be read. A reviewer must be able to judge the scenario from o
 - **Fewer tests, not more.**
 
 Documented in full as the `test-clarity` skill under `programs/agentic/skills/` — read it before writing or editing any test file. It states the tier rule: at the end-to-end tier the helper guidance inverts, because there the named helper is what buys the one-screen read.
+
+## Specs and CI
+
+- **CI runs the whole suite faster than a local pass.** Run the spec files that reach the change locally; leave the rest to CI unless something blocks it.
+- **Date-boundary flakes cluster around midnight AEST.** A spec comparing against a local date can fail there and nowhere else. Check main, or rerun away from midnight, before chasing one.
+
+## Skills and dotfiles
+
+- **Skills are public and harness-neutral.** The dotfiles repository is public, and this file is written out as `CLAUDE.md` for every harness. No absolute or cross-repository paths, no employer, client or repository names: keep the mechanism, generalise the specifics.
+- **Deterministic steps are scripts.** A sequence that runs the same way every time ships as a script in the skill's `scripts/`, which the skill names; the prose says when to run it, not how.
