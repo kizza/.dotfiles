@@ -15,7 +15,7 @@ This is the lens a diff cannot run. The neighbour is never in the hunk. Search f
 - A new concept that an existing one already covers under another name. "We have a helper for that" is the highest-value review comment there is, and it is invisible from the diff by construction. Point at the existing one by `file:line`.
 - One name with two meanings on the same path: an `invoiced?` that counts drafts beside an `invoiced?` that counts published lines, and a caller that reads one meaning while the other applies.
 - One name for several different sets across the branch — the concern, the argument, the instance variable and the reader all called the same thing, each referring to a different kind of object. A reader who meets the name cannot tell which set they have.
-- A term a mount's `CONTEXT.md` or glossary says to avoid, or a term used for something the glossary already names differently.
+- A term a mount's `CONTEXT.md` or glossary says to avoid, or a term used for something the glossary already calls something else.
 
 ## Type and shape parity
 
@@ -42,7 +42,7 @@ For each item in the intent reading's _Concepts introduced_ and _Assumptions_:
 
 1. Find the nearest neighbour. Grep for the predicate, the column role, the method shape, the sibling model.
 2. Put the two side by side and say whether they agree: in name, in type, in nullability, in what they assume.
-3. If they disagree, say which one is the convention. The finding names the neighbour by `file:line`, says what differs, and says which way to align; whether to align is the author's call.
+3. If they disagree, say which one is the convention. The finding cites the neighbour by `file:line`, says what differs, and says which way to align; whether to align is the author's call.
 
 ## Do not flag
 

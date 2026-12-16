@@ -18,7 +18,7 @@ So the bar is deliberately high. **Better to miss a minor finding than to write 
 | **25** | Might be real. Read but not run, or could not verify it from the code in front of you. | Discard |
 | **50** | Verified, but a nitpick, or unlikely to matter against the rest of the change. | Discard |
 | **70** | Verified and real. Has a workaround, needs an edge case to bite, or sits in a method this change adds that no caller reaches yet. | Remark |
-| **75** | Double-checked. Likely to be hit. Directly affects behaviour, or a rule in `CLAUDE.md`/`REVIEW.md` names it. | Remark |
+| **75** | Double-checked. Likely to be hit. Directly affects behaviour, or a rule in `CLAUDE.md`/`REVIEW.md` covers it. | Remark |
 | **100** | Certain, with the evidence to prove it: the example that ran, or the line cited. | Remark |
 
 **Discard below 70.** If a run produces nothing above the bar, say so — "no findings above the bar" is a result, and a real one.
@@ -31,7 +31,7 @@ What verifies a finding follows from which of the posture's three kinds it is:
 - **A risk is cited.** A promise the code leans on and has not got — no `ORDER BY`, no unique index, no lock — is a `file:line` and the schema or query where the promise is absent, not an inference from naming. "This looks like it might come back unordered" is a 25. "`visits.order(:starts_at)` at visits_controller.rb:31 has no tiebreak, and the pagination below assumes the order is stable across requests" is a 100.
 - **A refinement is read.** Open the caller. Check whether the pattern exists already. Confirm the method does what its name says. It is verified when you have read the code that makes it true, not when the diff suggests it.
 
-Leave the example where it is; the remark names it.
+Leave the example where it is; the remark cites it.
 
 ## Never a finding
 
@@ -39,7 +39,7 @@ Score these 0 whatever they look like:
 
 - **Untouched lines.** If it is not in a `+` hunk, it is out of scope — unless the change is what made it load-bearing, and then write the finding about the change.
 - **What CI catches.** Missing imports, type errors, formatting, unused variables, indentation. Flagging them costs a round trip and tells the author nothing they will not learn in ninety seconds.
-- **Pedantry.** Subjective naming taste, blank lines, import ordering. Unless `CLAUDE.md` or `REVIEW.md` names it, it is not a finding.
+- **Pedantry.** Subjective naming taste, blank lines, import ordering. Unless `CLAUDE.md` or `REVIEW.md` states it, it is not a finding.
 - **Deliberate suppressions.** A `rubocop:disable`, a `# noqa`, an `eslint-disable`. Someone decided that.
 - **Intentional behaviour change.** A new parameter, a changed default, a different return value is usually the point of the change, not a regression in it.
 - **What the author has named.** A known consideration, a deferred step, a temporary measure with its replacement written down. The intent reading records it; raising it again tells the author nothing.

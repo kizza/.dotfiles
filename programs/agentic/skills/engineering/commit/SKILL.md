@@ -13,7 +13,7 @@ Review the uncommitted changes, determine how they naturally group into a set of
 - Build towards a change, introducing elements or foundations, before their use
 - A new method lands in the commit with its first caller. A commit that adds a method nothing calls yet asks the reader to trust its use; folded together, the caller shows what it is for.
 - Rename or remove as a clean commit _before_ a refactor for clarity
-- A commit whose subject names a refactor, an extraction, a rename or a removal changes no behaviour. Diff it against its parent and ask what a caller gets differently; a behaviour change found inside it moves to a commit of its own, before or after, named for what it changes. Only then the fewest commits.
+- A commit whose subject is a refactor, an extraction, a rename or a removal changes no behaviour. Diff it against its parent and ask what a caller gets differently; a behaviour change found inside it moves to a commit of its own, before or after, named for what it changes. Only then the fewest commits.
 
   ```
   # Don't

@@ -139,7 +139,7 @@ He pulls a branch into the slot with `grab` (`git checkout --ignore-other-worktr
 
 - Do not "fix" it, switch it back, remove the worktree, or run `git worktree prune`.
 - A branch is a single ref, so only one tree may commit on it. The worktree is that tree; the slot reads and runs. A commit in the slot moves the ref under whoever is working in the worktree, whose `git status` then shows the new commit inverted — every addition as a deletion.
-- `git worktree list` says what sits where; `git branch --list <branch> --format='%(worktreepath)'` names the holder of one branch.
+- `git worktree list` says what sits where; `git branch --list <branch> --format='%(worktreepath)'` gives the worktree of one branch.
 
 Asked for a worktree on a branch already grabbed into the slot, `git worktree add` refuses (`fatal: '<branch>' is already used by worktree at …`). `--force` is the supported way to put the branch back in a worktree while the slot keeps reading it:
 

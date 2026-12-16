@@ -24,7 +24,7 @@ The manager is a named session, wherever you keep it; engineers and the watcher 
 claude --name manager '/workflow:manager <Effort>'
 ```
 
-The argument names the **effort note** this workflow runs under — `Effort*/<Effort>.md` — which records the piles, what "valuable" means, and every proposal and outcome so far. It is the workflow's own note, `Workflow`, whose `Links` name the tracker project and the initiatives' notes; it is not one initiative's note. No argument means ask which; never pick one. Confirm it exists and has `Links` before the first tick; an empty one is theirs to fill, and the manager says so and waits.
+The argument is the **effort note** this workflow runs under — `Effort*/<Effort>.md` — which records the piles, what "valuable" means, and every proposal and outcome so far. It is the workflow's own note, `Workflow`, whose `Links` name the tracker project and the initiatives' notes; it is not one initiative's note. No argument means ask which; never pick one. Confirm it exists and has `Links` before the first tick; an empty one is theirs to fill, and the manager says so and waits.
 
 Once up, run one standup, then wait. There is no loop: the **`workflow-state`** watcher, a launchd timer running `scripts/state.py`, re-reads the world every five minutes and messages this session only when something moved — "Workflow watcher: n change(s) …, run your standup". A quiet day costs nothing. There is no state to lose if the session dies; start another the same way, and the next change finds it. `workflow-state status` on the command line shows when the watcher last ran and what it last saw.
 
@@ -35,7 +35,7 @@ Once up, run one standup, then wait. There is no loop: the **`workflow-state`** 
 - `~/.config/workflow/last-change.md` — what moved since the last tick, one line each
 - `~/.config/workflow/state.json` — the world as it stands: `pull_requests` (theirs, last 30 days, with review and comment counts and CI), `review_requests` (by name, not through a team), `reviews` (every `pr-<number>` review worktree, with the pull request's state and their own latest review, until it is cleared), `cards` (assigned to them, not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations` (stage per worktree), `remarks` (count per worktree), `review_windows`
 
-Read the comments themselves only for a pull request the change names, with `gh pr view $N --json reviews,comments` and `gh api repos/{owner}/{repo}/pulls/$N/comments`. What a session said when it went idle is in its message to you, not in the file. Cards behind a brief: the tracker's skill (`basecamp` here).
+Read the comments themselves only for a pull request the change mentions, with `gh pr view $N --json reviews,comments` and `gh api repos/{owner}/{repo}/pulls/$N/comments`. What a session said when it went idle is in its message to you, not in the file. Cards behind a brief: the tracker's skill (`basecamp` here).
 
 **2. Diff against the last standup.** The watcher's change list is the diff. A standup run by hand with no change file, or one whose changes are all noise, says so in one line and ends.
 
@@ -56,7 +56,7 @@ Read the comments themselves only for a pull request the change names, with `gh 
 | engineer said _pushed_ after feedback | tell the human: pushed, replies waiting in its window |
 | remarks appeared on a branch in review | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
 | the arc's session said which branches moved | note each cut whose pull request moved on the board; the arc's annotation is that session's to keep, not the manager's |
-| the arc's session handed a brief for a portion | start it as in 6, the brief as given and the worktree branched from the arc; it takes a slot, and the board names its base |
+| the arc's session handed a brief for a portion | start it as in 6, the brief as given and the worktree branched from the arc; it takes a slot, and the board shows its base |
 | the arc's session said _landed_ | stage _done_ for the portion; write the outcome line; remove its worktree. Nothing reaches GitHub and nothing needs the human |
 | PR merged or closed | stage _done_; write the outcome line; fork the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
 | a reviewer or engineer reported _for later_ items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
@@ -65,7 +65,7 @@ The outcome line is the measurement of the proposal: commits landed against the 
 
 Two reviewer passes at most. The second is the bound, not the target: a clean first pass goes straight to the human.
 
-Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree — or, for a pull request an arc's annotation links as a `cut`, the one in the arc's worktree, whatever skill it runs, since a cut has no worktree of its own: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` names the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line records the number seen.
+Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree — or, for a pull request an arc's annotation links as a `cut`, the one in the arc's worktree, whatever skill it runs, since a cut has no worktree of its own: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` gives the session on that pane. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line records the number seen.
 
 **4. Open what they were asked to review.** Every entry in `review_requests` whose `title` is not a window name in `review_windows` gets one: `workflow-review <url>`, as the charter shows, adds the worktree, opens a window named for the title in a review session and starts the reviewer in it. Route it as it arrives: into the group it plainly belongs to (`--session`, the charter's review groups) — a member of a stack the human has named, or code health by the rule the human gave, kept in memory — else into `Review`. Say in the roll-up where each one went, so the human can move it. A new stack is the human's to name: when several requests arrive from one author on chained branches, offer them as a stack rather than filing them into one. A project author's pull request that belongs to the project goes into a stack session of its own, never plain `Review`: that is what puts it in the project's folder below. The window and the session are named for the title, never the worktree's `pr-<number>`. Several at once is fine — they are reading, not building, and do not count against the three. _Briefing ready_ comes only after the reviewer's own adversarial pass has deflated its findings; relay its kept-against-found as it comes, and never deflate again from here.
 
@@ -102,11 +102,11 @@ Any approval finishes it — theirs or a colleague's — unless the human has sa
 
 Say so in the roll-up, and leave closing those to them. A request that reaches the human only through a team is not opened: a crew's pull requests would take every reviewer they have. Only a request naming them gets a window.
 
-**5. Fill a free slot.** Fewer than three in flight and no proposals waiting in the vault: fork **product** as a read-only subagent (`Explore`), handing it the path of the effort note and the list of what is already in flight so it does not propose it twice. Write what comes back into `Working notes` as the day's proposals — three bullets, the slice as a label, one line of why, the source — and tell the human there are three to choose from. Proposals already waiting: re-offer them rather than asking product again. Nothing waiting and the card piles quiet: product reads a ratchet, if `Links` names one. A ratchet's turn is started as any slice, and its draft opens without a further word from the human; the charter says why.
+**5. Fill a free slot.** Fewer than three in flight and no proposals waiting in the vault: fork **product** as a read-only subagent (`Explore`), handing it the path of the effort note and the list of what is already in flight so it does not propose it twice. Write what comes back into `Working notes` as the day's proposals — three bullets, the slice as a label, one line of why, the source — and tell the human there are three to choose from. Proposals already waiting: re-offer them rather than asking product again. Nothing waiting and the card piles quiet: product reads a ratchet, if `Links` lists one. A ratchet's turn is started as any slice, and its draft opens without a further word from the human; the charter says why.
 
 **6. Start what the human picked.** The one thing the manager builds:
 
-- The worktree, through the **`worktrees`** skill, branched from the arc when the brief names one as its base; `worktree-isolation` on top, because three engineers sharing one test database will collide.
+- The worktree, through the **`worktrees`** skill, branched from the arc when the brief sets one as its base; `worktree-isolation` on top, because three engineers sharing one test database will collide.
 - `BRIEF.md` at its root, in the shape the charter gives, from product's proposal; add it to `.git/info/exclude`.
 - The annotation, stage _in flight_.
 - The engineer, in its own `Agentic` window, as the charter shows.

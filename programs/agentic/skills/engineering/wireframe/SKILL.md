@@ -128,7 +128,7 @@ This is the line between a wireframe and scaffolded nonsense, and it is not nego
 
 **The investigation is undiminished.** Trace the data flow, read the real call sites, check the blast radius across models, services, controllers, jobs, policies and background queues — everything a real implementation would do first.
 
-Then: every existing class, method, association, column, factory, policy or locale scope the wireframe names has been **verified to exist**. Anything that does not exist is **deliberately new**, and appears as a created artefact. Never invent a method on an existing class because the name sounds right.
+Then: every existing class, method, association, column, factory, policy or locale scope the wireframe uses has been **verified to exist**. Anything that does not exist is **deliberately new**, and appears as a created artefact. Never invent a method on an existing class because the name sounds right.
 
 ## What it leaves behind
 

@@ -21,7 +21,7 @@ Each is usable alone. `/workflow:engineer` on a card is today's "spin up a workt
 ## The flow
 
 ```
-                 pile(s)                 the effort note names them
+                 pile(s)                 the effort note links them
                    │
             product proposes 3           → vault, Working notes
                    │
@@ -55,7 +55,7 @@ claude --name manager '/workflow:manager <Effort>'
 
 That is all: the `workflow-state` watcher (the manager skill's `scripts/state.py`, a launchd timer) re-reads the world every five minutes and messages the manager only when something moved, so a quiet day starts no Claude at all. `workflow-state status` shows what it last saw.
 
-`<Effort>` names the **effort note** the workflow runs under — `Effort*/<Effort>.md` in the vault: the workflow's own note, `Workflow`, whose `Links` name the tracker project the piles come from and the initiatives' notes behind them. One note, one manager. The manager opens each engineer in its own `Agentic` window, in the worktree, and paddck's sidebar shows them all.
+`<Effort>` is the **effort note** the workflow runs under — `Effort*/<Effort>.md` in the vault: the workflow's own note, `Workflow`, whose `Links` name the tracker project the piles come from and the initiatives' notes behind them. One note, one manager. The manager opens each engineer in its own `Agentic` window, in the worktree, and paddck's sidebar shows them all.
 
 It also watches for pull requests you have been asked to review by name — a request to a team you belong to is left alone. Each one with no window yet gets a window named for its title in a `Review` session, in a worktree of that branch, with a reviewer reading it (`workflow-review`, the manager skill's `scripts/review.sh`). By the time you look, the briefing is waiting, already argued down by an adversarial second pass to what is worth raising: what it does, the risks that survived, the questions to ask, the comments worth posting, and a line for each finding dropped. Nothing is posted; you do that.
 
@@ -85,7 +85,7 @@ The manager remembers nothing between ticks on purpose. Kill it and start it aga
 
 ## What it leans on
 
-Craft skills: `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `remarks-retro`, `triage`, `worktrees`, `worktree-isolation`, `obsidian`, `run`, `cherry-rebase`, and whichever skill owns the tracker (`basecamp` here). Tools: tmux, `gh`, the `remarks` CLI and its archive, paddck for the sidebar and annotations, an Obsidian vault with `Effort*/` notes. Swap any of them for your own equivalent; the charter names what each is for, not how it is built.
+Craft skills: `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `remarks-retro`, `triage`, `worktrees`, `worktree-isolation`, `obsidian`, `run`, `cherry-rebase`, and whichever skill owns the tracker (`basecamp` here). Tools: tmux, `gh`, the `remarks` CLI and its archive, paddck for the sidebar and annotations, an Obsidian vault with `Effort*/` notes. Swap any of them for your own equivalent; the charter says what each is for, not how it is built.
 
 ## Measuring product
 

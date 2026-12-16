@@ -102,7 +102,8 @@ Everything written for people — code, comments, commits, pull requests, review
 
 - **Use the words the code and the domain already use.** Never coin a term, a metaphor or a clever name. A new term is proposed in chat first, and used once it is agreed.
 - **Deterred words:**
-  - "carries" and "holds": neither names a relation. A rate provides a tax, a record has a column, an invoice line applies a tax. Say which one.
+  - "carries" and "holds": neither says which relation. A rate provides a tax, a record has a column, an invoice line applies a tax. Say which one.
+  - "names" with a thing as its subject: a brief that "names" a worktree, a note that "names" the cards, a remark that "names" an example. Say what it does: lists, links, cites, sets, calls, uses, invokes, attaches to.
   - "errs": say "errors".
   - "sidecar" and "presenter" for a frame's own controller: it is the frame's Stimulus controller.
 
@@ -122,7 +123,7 @@ Documented in full as the `commit` skill — read its `references/commit-message
 - **Always pending, never published.** Every comment or reply written on a pull request goes into a pending review, even a reply to Copilot or to another agent. The human edits around it and submits.
 - **Always quote with a chevron.** Every line written starts with `> `, so it reads as agent content, not the human's. Whatever the human adds around it stays unquoted.
 - **Always a draft, appended.** Add to the pull request's pending review if one exists, or create one if not. Each comment is a helpful, succinct suggestion; when the human uses one, they add their own words below it.
-- **The quote is the whole comment.** It has no label, severity, icon or attribution, and never names an agent or reviewer. For example, `> \`Claim#total\` sums lines across every company.` and nothing more.
+- **The quote is the whole comment.** It has no label, severity, icon or attribution, and never mentions an agent or reviewer. For example, `> \`Claim#total\` sums lines across every company.` and nothing more.
 
 Documented in full in the `code-reviews` skill's `references/pending-review.md` — read it before writing anything on a pull request.
 
@@ -143,7 +144,7 @@ Documented in full as the `voice-intent` skill under `programs/agentic/skills/`;
 
 A test's job is to be read. A reviewer must be able to judge the scenario from one screen — without resolving setup declared above the example, or opening a helper defined elsewhere. Where rules conflict, ask what the reviewer needs to see, not what the runtime needs to pass.
 
-- **State preconditions directly** — don't produce them by running the system under test, and check whether the fixture layer already names the state before writing it by hand.
+- **State preconditions directly** — don't produce them by running the system under test, and check whether the fixture layer already defines the state before writing it by hand.
 - **Arrange, act, assert — a blank line between each.** A slab of setup under one small assertion is the failure mode: no story, not reviewable, not scalable.
 - **Share setup only when every example needs it**, and don't extract helpers for a single call site. Duplication beats a reference the reader has to chase.
 - **Anchor time to a literal**, then derive periods by name; never make the reader simulate a clock.
@@ -160,4 +161,4 @@ Documented in full as the `test-clarity` skill under `programs/agentic/skills/` 
 ## Skills and dotfiles
 
 - **Skills are public and harness-neutral.** The dotfiles repository is public, and this file is written out as `CLAUDE.md` for every harness. No absolute or cross-repository paths, no employer, client or repository names: keep the mechanism, generalise the specifics.
-- **Deterministic steps are scripts.** A sequence that runs the same way every time ships as a script in the skill's `scripts/`, which the skill names; the prose says when to run it, not how.
+- **Deterministic steps are scripts.** A sequence that runs the same way every time ships as a script in the skill's `scripts/`, which the skill points at; the prose says when to run it, not how.

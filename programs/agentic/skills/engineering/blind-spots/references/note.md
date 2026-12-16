@@ -12,14 +12,14 @@ Back to [[<Effort>]]. What already works that the arc has not accounted for — 
 
 ## Context
 - Arc: `<branch>` in `<worktree>` · target `<sha>` · baseline `<ref>` at `<sha>`, because <why this baseline>
-- Brief: [[<plan note>]] · <cards or docs the plan names>
+- Brief: [[<plan note>]] · <cards or docs the plan links>
 - Experiment worktree: `<path>`, isolated · reproductions under `<directory>`
 - Reference data: <how it is reached, no secrets> · schema at <migration or sha>
 - Mode: single | loop · last iteration <date>
 
 ## Understanding
 - <a changed interface or relationship, and what the arc now assumes of it>
-- <a preserved contract the plan names, or an intentional change>
+- <a preserved contract the plan states, or an intentional change>
 - <an expectation inferred from a consumer — labelled inferred until a run confirms it>
 
 ## Explored
@@ -57,6 +57,6 @@ Rules that keep it useful:
 
 - **`Understanding` separates what is confirmed from what is inferred**, and an inspected area from a scenario a run has validated.
 - **`Explored` is the index of what need not be done again.** An area is revisited only when new evidence or a commit that reaches it says the earlier conclusion no longer stands.
-- **`Experiments` is append-only.** Stable sequential IDs; a changed target gets a new row that names the old one, never a rewritten outcome. An interrupted experiment is recorded as incomplete and resumed or abandoned explicitly next time. A run that did not happen is never recorded as passed.
+- **`Experiments` is append-only.** Stable sequential IDs; a changed target gets a new row that cites the old one, never a rewritten outcome. An interrupted experiment is recorded as incomplete and resumed or abandoned explicitly next time. A run that did not happen is never recorded as passed.
 - **A finding is updated, not duplicated.** Revalidation after the arc moves records the new sha against the same ID; `resolved` is written only after a run shows it, and the original evidence stays. Impact is stated plainly; there are no severity labels to inflate.
 - **The effort note is told once per finding**: a dated line under its `Working notes`, `#agent`, linking `[[Blind spots]]`. Nothing above `Working notes` is edited; the human restructures the hub.

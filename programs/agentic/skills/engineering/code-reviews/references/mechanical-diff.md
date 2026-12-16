@@ -9,7 +9,7 @@ read_when:
 
 A pull request that renames one thing across sixty files is one change, not sixty. Read file by file it costs an
 hour and proves nothing; collapsed, it is a line: _`ndis_funder` → `ndis`, 99 times across 61 files_. The script
-makes that line, and the review reads the one instance it names plus whatever did not collapse.
+makes that line, and the review reads the one instance it points at plus whatever did not collapse.
 
 ```bash
 python3 ~/.claude/skills/code-reviews/scripts/mechanical_diff.py <number>          # the pull request, via gh
@@ -28,7 +28,7 @@ On a pull request of more than about 20 files, or whenever the first screen of t
 again, run it before step 3 and put the result in the reading: how many distinct changes the diff collapses to,
 each with its count, and the size of the remainder. The lenses then read:
 
-- **one instance of each change** — the first occurrence the script names — as they would any line;
+- **one instance of each change** — the first occurrence the script reports — as they would any line;
 - **the remainder**, as a diff, since that is where a mechanical pull request hides its one real change;
 - **nothing else**. A line the collapse has counted is the same change already read.
 

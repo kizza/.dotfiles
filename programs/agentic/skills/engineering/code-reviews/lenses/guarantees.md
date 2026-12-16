@@ -63,7 +63,7 @@ For each finding, name **the promise relied on**, **the promise actually made**,
 
 - A query shape with no index to serve it, or one whose leading column the predicate does not use.
 - A query added inside a loop or a serialiser — N+1 — or an eager load dropped so an existing one returns.
-- A preload that covers the association it names but not the one the callee reads next: a batched price whose `product` a predicate then reads, a scheme whose `tax` runs a `find_by`. Follow each per-element call two levels down, unchanged methods included, and name every query it makes.
+- A preload that covers the association it lists but not the one the callee reads next: a batched price whose `product` a predicate then reads, a scheme whose `tax` runs a `find_by`. Follow each per-element call two levels down, unchanged methods included, and name every query it makes.
 - An unscoped load where the collection grows without bound. `find_each` against `each`, `pluck` against loading records.
 - Tenant, account or organisation scoping missing from a new query path.
 - A migration that takes a lock incompatible with the table's traffic, or that is not backward compatible with the code currently deployed.

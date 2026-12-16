@@ -3,7 +3,7 @@ name: obsidian
 description: >
   Capture into and read from the Obsidian vault — the dated period notes (daily, weekly, monthly)
   and the effort notes that record an initiative's durable understanding. Use whenever the user says
-  "add this to today / this week / this month", "jot this down", "put this in obsidian", names a
+  "add this to today / this week / this month", "jot this down", "put this in obsidian", mentions a
   daily, weekly, monthly or effort note, asks what they were working on or where an investigation
   got to, or wants findings kept somewhere that survives the session.
 ---
@@ -75,7 +75,7 @@ The promotion discipline is what keeps the hub readable: a finding starts in the
 
 Unqualified capture defaults to the daily note — it's the cheapest thing to get wrong. If an effort is obviously in play, wikilink it from the daily entry rather than writing to the effort directly.
 
-When asked **what they're working on** or **where something got to**, read in this order and stop as soon as it's answered: the current monthly note, then the efforts it names, then the last couple of weeks of dailies. That ordering isn't only about relevance — see below, reading a note can cost a network round trip, so targeted reads beat sweeping the vault. If a whole-vault search is genuinely needed, say so first rather than appearing to hang, and don't conclude something isn't there on the strength of a search that was still materialising files.
+When asked **what they're working on** or **where something got to**, read in this order and stop as soon as it's answered: the current monthly note, then the efforts it links, then the last couple of weeks of dailies. That ordering isn't only about relevance — see below, reading a note can cost a network round trip, so targeted reads beat sweeping the vault. If a whole-vault search is genuinely needed, say so first rather than appearing to hang, and don't conclude something isn't there on the strength of a search that was still materialising files.
 
 ## Marking what the agent wrote
 

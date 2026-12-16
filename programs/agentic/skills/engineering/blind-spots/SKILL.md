@@ -34,8 +34,8 @@ One iteration is one hypothesis: resumed from the note, explored, tested if it e
 
 Everything needed is already written down somewhere, so nothing that is gets asked for. Resolve these once, record them in the note's `Context`, and reuse them every iteration until the arc or the human changes one:
 
-- **The brief** is the effort note, through the `obsidian` skill: `Mental model` says the destination, `Links` names the plan and the cards. A plan that gives each cut a tier and a no-op intent is the oracle for what must not change.
-- **The arc** is the worktree its annotation names, or the branch the human names. The target is its tip as a sha, never a branch name, so every experiment says what it tested.
+- **The brief** is the effort note, through the `obsidian` skill: `Mental model` says the destination, `Links` lists the plan and the cards. A plan that gives each cut a tier and a no-op intent is the oracle for what must not change.
+- **The arc** is the worktree its annotation points at, or the branch the human gives. The target is its tip as a sha, never a branch name, so every experiment says what it tested.
 - **The baseline** is what the arc rebases over — main, unless the effort note says otherwise. Baseline behaviour is evidence of the implicit contract, not proof the contract was right.
 - **The note** is `Blind spots.md` in the effort's own folder, beside its other topic notes, created if absent with `tags: [agent]`. `references/note.md` gives its shape.
 - **The experiment worktree** is this skill's own, detached at the target sha and isolated through the repo's worktree tooling. `references/experiments.md` says how.

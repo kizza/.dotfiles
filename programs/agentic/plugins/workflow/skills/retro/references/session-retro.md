@@ -34,4 +34,4 @@ A correction says what went wrong once. A session says how many rounds it took t
 
 ## Copilot as a regression check
 
-A Copilot finding on the human's own pull request that the reviewer did not raise is a miss, not input. The session retro names the lens that should have caught it, and adds it as a fixture to the review eval in `~/.local/share/workflow-retro/eval/` (`fixtures.json`: the pull request, the commit Copilot reviewed, the finding as expected), so the next edit to the review skills is measured against it.
+A Copilot finding on the human's own pull request that the reviewer did not raise is a miss, not input. The session retro says which lens should have caught it, and adds it as a fixture to the review eval in `~/.local/share/workflow-retro/eval/` (`fixtures.json`: the pull request, the commit Copilot reviewed, the finding as expected), so the next edit to the review skills is measured against it.

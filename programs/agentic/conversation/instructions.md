@@ -25,4 +25,4 @@ When he decides something should change — in someone's pull request or his own
 
 1. Find the worktree checked out on the branch with `git worktree list`. No worktree means nowhere to leave it: say so, and leave nothing.
 2. Leave a remark against the line, from inside that worktree: `cd <worktree> && remarks add <file>:<line> "Agent: <what he wants, in his words>"`. One remark per point, and nothing else: remarks are the review the engineer there works from.
-3. Once he says he's done, not after each point, tell the session working in that worktree, if there is one. `ListAgents` names every session and the worktree each sits in; `SendMessage` it that remarks are waiting and what he wants done. Told early, it starts building and rebasing mid-review. Say whether you found one.
+3. Once he says he's done, not after each point, tell the session working in that worktree, if there is one. `ListAgents` lists every session and the worktree each sits in; `SendMessage` it that remarks are waiting and what he wants done. Told early, it starts building and rebasing mid-review. Say whether you found one.

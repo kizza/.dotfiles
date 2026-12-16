@@ -31,7 +31,7 @@ Where the change aggregates over a collection whose elements can each take a dif
 
 ## Callees in a loop
 
-For each value read per element of a collection (a view row, a batch, `map`), follow the call one or two levels into the methods it reaches, **including unchanged ones**, and name every query they make. The preload the change adds covers the association it names, not the association the callee reads next (`price.product`, `scheme.tax`, a `find_by` in a reader). Untouched callees count when the change is what puts them in a loop.
+For each value read per element of a collection (a view row, a batch, `map`), follow the call one or two levels into the methods it reaches, **including unchanged ones**, and name every query they make. The preload the change adds covers the association it lists, not the association the callee reads next (`price.product`, `scheme.tax`, a `find_by` in a reader). Untouched callees count when the change is what puts them in a loop.
 
 ## Failure part way
 

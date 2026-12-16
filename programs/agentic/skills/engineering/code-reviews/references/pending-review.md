@@ -40,7 +40,7 @@ Every line of every comment starts with a chevron, `> `, so it reads as agent co
        thread{id}}}' -f id=<review node id> -f path=<path> -F line=<line> -f body=<comment>
    ```
 
-   The line must be in the pull request's diff. A finding about a file the pull request does not touch goes on the changed line that caused it, and names the other file in its body.
+   The line must be in the pull request's diff. A finding about a file the pull request does not touch goes on the changed line that caused it, and cites the other file in its body.
 
    A reply to an existing thread, such as one of Copilot's, joins the same pending review rather than publishing on its own:
 
@@ -81,7 +81,7 @@ Keep it short, one or two sentences: the mechanism in a clause, then the suggest
 
 ### Say what is done well
 
-A review that only names what falls short teaches half of what it could. When something in the diff is a small marvel, it gets a comment too, on its line, in the same pending review:
+A review that only says what falls short teaches half of what it could. When something in the diff is a small marvel, it gets a comment too, on its line, in the same pending review:
 
 - a method extracted so its caller reads as a sentence
 - a name that makes a comment unnecessary
@@ -97,6 +97,6 @@ The bar is high: at least 75% sure the author would be glad it was singled out, 
 
 No exclamation marks or superlatives; the emoji and the specifics are the praise. One or two per pull request at most, and none when nothing clears the bar.
 
-Link every file, class or method a comment names elsewhere in the repository, so it can be clicked through: a GitHub URL on `main`, at the line or range, such as ``[`Foo#bar`](https://github.com/<owner>/<repo>/blob/main/app/models/foo.rb#L21-L25)``. Take the line numbers from `origin/main`, not the branch. Never link to the pull request's own branch, which goes stale once it is rebased or merged. Code that exists only on the branch is named without a link, since the comment already sits on the diff. Link a card or an issue the same way when the comment mentions one.
+Link every file, class or method a comment mentions elsewhere in the repository, so it can be clicked through: a GitHub URL on `main`, at the line or range, such as ``[`Foo#bar`](https://github.com/<owner>/<repo>/blob/main/app/models/foo.rb#L21-L25)``. Take the line numbers from `origin/main`, not the branch. Never link to the pull request's own branch, which goes stale once it is rebased or merged. Code that exists only on the branch is named without a link, since the comment already sits on the diff. Link a card or an issue the same way when the comment mentions one.
 
 Report the pull request URL and the number of draft comments. Submitting is theirs.

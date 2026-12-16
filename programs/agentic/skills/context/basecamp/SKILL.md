@@ -863,7 +863,7 @@ $ basecamp comments create 123 --json
 {"ok": false, "error": "<content> required", "code": "usage", ...}
 ```
 
-The `error` field names the missing `<arg>` — use it to prompt the user for the specific value.
+The `error` field gives the missing `<arg>` — use it to prompt the user for the specific value.
 
 **URL malformed (curl exit 3):** Special characters in content. Use plain text or properly escaped HTML.
 

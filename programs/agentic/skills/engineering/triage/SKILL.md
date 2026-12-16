@@ -13,7 +13,7 @@ description: >-
 
 A report says something is wrong. This skill spends one cheap pass establishing what is actually known, what could explain it, and the one check that would tell those explanations apart — then stops and hands over.
 
-It is the fast half of a workup. Same discipline about evidence, none of the ceremony: one context, no subagents, no case folder, no differential maintained across rounds. Where a full workup orders tests until a diagnosis closes, triage names the test and gives it back.
+It is the fast half of a workup. Same discipline about evidence, none of the ceremony: one context, no subagents, no case folder, no differential maintained across rounds. Where a full workup orders tests until a diagnosis closes, triage picks the test and gives it back.
 
 **Investigate without changing code.** Read, grep, and reason. Nothing is edited, nothing is posted, nothing goes near production.
 

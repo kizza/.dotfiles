@@ -47,7 +47,7 @@ If arrange is outgrowing assert, the scenario is too big. Split it, or find the 
 
 - **State the precondition; don't produce it.** Setup that runs a service, job, or workflow to arrive at a starting state is a smell. Ask what state it produces, then assert that state into existence directly. Keep the call only when the thing under test _is_ that service.
 
-- **Before writing state by hand, check whether the fixture layer already names it.** A named state usually exists and usually means more than the attributes it sets — the domain vocabulary is already there. Several hand-written lines commonly collapse into one name.
+- **Before writing state by hand, check whether the fixture layer already defines it.** A named state usually exists and usually means more than the attributes it sets — the domain vocabulary is already there. Several hand-written lines commonly collapse into one name.
 
 - **Pass only what the behaviour depends on.** Let defaults supply the rest. Specific values only where the value itself is the point. Drop associations and attributes the fixture or the parent record already implies.
 

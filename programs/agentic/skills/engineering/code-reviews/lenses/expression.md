@@ -44,7 +44,7 @@ If the change touches a test file, read the `test-clarity` skill and judge again
 
 - An example that cannot be read alone — setup hoisted above it, or a helper it makes the reader chase.
 - Setup that reaches a state by running the system under test, where it could assert the state into being.
-- State written by hand that the fixture layer already names.
+- State written by hand that the fixture layer already defines.
 - Time computed from `now`, where a literal anchor and a named period would read as a calendar.
 - A comment on every setup line, or setup that turns out not to be load-bearing.
 - A safety assertion in an example of its own, away from the operation it guards.

@@ -20,7 +20,7 @@ What the data cannot say: how a configuration arose, whether a workflow was ever
 
 ## The oracle
 
-Say what should happen before running anything, and where that comes from: the plan's no-op intent for the cut, an existing spec, a consumer's own assertion, or the baseline's behaviour for the same scenario. A baseline result is evidence, not authority — an intentional change the plan names is not a regression however different the baseline is.
+Say what should happen before running anything, and where that comes from: the plan's no-op intent for the cut, an existing spec, a consumer's own assertion, or the baseline's behaviour for the same scenario. A baseline result is evidence, not authority — an intentional change the plan states is not a regression however different the baseline is.
 
 Run the same logical scenario on both sides where that is practical, adapting setup for schema and interface differences while keeping the scenario and the assertion. Compare what a person or a consumer would see, not incidental internals.
 

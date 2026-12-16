@@ -14,7 +14,7 @@ A message is read by someone reconstructing a decision months later, with the di
 - **A body only when it earns one.** What changed is the subject's job; the body says why, and what a reviewer would otherwise have to reconstruct.
 - **Wraps at 72 columns.** The 120-column rule for code comments does not reach here. `textwidth=72` enforces it in the editor, but a message written with `-m` or a heredoc bypasses that — wrap it yourself.
 - **Bullets beat paragraphs.** One line per decision or trade-off. Reach for prose only when the why needs a sentence to hang together.
-- **A claim about what the change leaves alone is checked before it is written.** "Untouched", "unchanged", "a no-op until", "nothing writes it yet": find the spec that would fail if the claim were false, or grep for the reader or writer that would make it false, and the bullet names which. Neither found, the claim comes out. A reviewer reasons from the body, and a false line costs more than none.
+- **A claim about what the change leaves alone is checked before it is written.** "Untouched", "unchanged", "a no-op until", "nothing writes it yet": find the spec that would fail if the claim were false, or grep for the reader or writer that would make it false, and the bullet says which. Neither found, the claim comes out. A reviewer reasons from the body, and a false line costs more than none.
 
   ```diff
   - CSV exports are untouched
@@ -23,7 +23,7 @@ A message is read by someone reconstructing a decision months later, with the di
   ```
 
 - **Every code mention is backticked.** A domain word used as prose stays lowercase (`sah`); inside an identifier it keeps its casing (`Finance::SAH::ClaimCSVTotalsRow`).
-- **Never "carries" or "holds".** Neither names a relation: a rate provides a tax, a record has a column, a line applies a tax. Say which one.
+- **Never "carries", "holds" or "names".** None says which relation: a rate provides a tax, a record has a column, a line applies a tax, a brief sets a base. Say which one.
 
 ## Voice
 

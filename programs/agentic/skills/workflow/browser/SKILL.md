@@ -51,7 +51,7 @@ the browser and tmux read in the same order:
   ```
 
   Turn each number into its URL with `gh pr view <number> --json url --jq .url`.
-- **A stack with no session yet** — the human names pull requests directly: order them as `workflow-review`
+- **A stack with no session yet** — the human lists pull requests directly: order them as `workflow-review`
   would, base first along the chain of `baseRefName` and `headRefName`, and say the order used.
 
 When the stack changes — a member merged, one added — rebuild it only when the human asks; say in the roll-up that
