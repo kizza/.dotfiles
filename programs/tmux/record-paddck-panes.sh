@@ -12,7 +12,8 @@ awk -F'\t' -v OFS='\t' -v format="$format" '
     lookup | getline answer
     close(lookup)
     split(answer, paddck, "|")
-    if (paddck[1] != "" && $11 ~ /^:claude( |$)/) $11 = ":claude --resume " paddck[1]
+    # Match on the current command: the full command is the wrapper by its nix path, or whatever child claude has running
+    if (paddck[1] != "" && ($10 ~ /claude/ || $11 ~ /(^:|\/)claude( |$)/)) $11 = ":claude --resume " paddck[1]
     if (paddck[2] == "slot") slot = "paddck_slot" OFS $2 OFS $3 OFS $6 # a line type resurrect does not read
   }
   { print }
