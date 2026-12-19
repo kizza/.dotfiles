@@ -57,7 +57,7 @@ cycle() {
   done < <(starred)
 
   if [ "${#windows[@]}" -eq 0 ]; then
-    tmux display-message -c "$client" "no starred windows"
+    "$(dirname "$0")/tmux-notice" "$client" "No starred windows"
     return
   fi
 

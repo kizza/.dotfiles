@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#
+# Puts a message in a popup over a tmux client, where it stays until a key is pressed.
+#
+#   tmux-notice <client> <message>
+#
+# `display-message` writes to the status line and is gone in a moment, which is easy to miss from
+# across a screen. The popup is sized to the message and closes on any key. The message travels in
+# the popup's environment rather than its command line, so it is never parsed as shell.
+set -euo pipefail
+
+client="${1:-}"
+message="${2:-}"
+
+tmux display-popup -c "$client" -E -e "NOTICE=$message" -w "$(( ${#message} + 8 ))" -h 5 \
+  "bash -c 'printf \"\\n    %s\" \"\$NOTICE\"; read -rsn1 _'"
