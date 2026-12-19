@@ -125,6 +125,7 @@
             ./programs/jankyborders.nix
             ./programs/morning-task.nix
             ./programs/sketchybar
+            ./programs/spaceman.nix
             # ./programs/java.nix
             ./programs/irb.nix
             ./programs/gh.nix

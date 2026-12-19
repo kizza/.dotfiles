@@ -52,6 +52,39 @@ workspace_icons=(
   "󰍹"
 )
 
+# Spaceman has no workspace change event, so its workspaces get their colours from a polling item
+if pgrep -x spaceman-agent >/dev/null 2>&1; then
+  for sid in 1 2 3 4 5; do
+    sketchybar --add item space.$sid left \
+      --set space.$sid \
+      background.corner_radius=8 \
+      background.padding_left=0 \
+      background.padding_right=0 \
+      background.drawing=on \
+      background.height=34 \
+      width=40 \
+      label.width=36 \
+      label.font="Maple Mono NF:Bold:18.0" \
+      label="${workspace_icons[$sid - 1]}" \
+      label.y_offset=0 \
+      label.padding_left=5 \
+      label.padding_right=0 \
+      click_script="spaceman ctl switch $sid"
+  done
+
+  # One hidden item recolours all five, where a script per item would ask the agent the same question
+  # five times a second
+  sketchybar --add item spaceman left \
+    --set spaceman \
+    drawing=off \
+    updates=on \
+    update_freq=1 \
+    script="$CONFIG_DIR/plugins/spaceman.sh"
+
+  sketchybar --update
+  exit 0
+fi
+
 # Populate aerospace workspaces
 for sid in $(aerospace list-workspaces --all); do
   apps=$(aerospace list-windows --workspace "$sid" | cut -d'|' -f2)

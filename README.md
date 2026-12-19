@@ -70,7 +70,7 @@ when it has config files, scripts or assets sitting alongside it.
 | 🐚 Shell | `programs/zsh` | zsh with vi keybindings; config split into small `*.sh` fragments, composed in `default.nix` |
 | ✏️ Editor | `programs/nvim` | Neovim, Lua config, [lazy.nvim](https://github.com/folke/lazy.nvim) for plugins |
 | 🖥️ Terminal | `programs/ghostty.nix`, `programs/tmux` | Ghostty is the daily driver; tmux carries the session layer |
-| 🪟 Window management | `programs/aerospace.nix`, `programs/jankyborders.nix`, `programs/sketchybar` | Tiling, focus borders that track layout state, and a status bar |
+| 🪟 Window management | `programs/aerospace.nix`, `programs/jankyborders.nix`, `programs/sketchybar`, `programs/spaceman.nix` | Tiling, focus borders that track layout state, and a status bar; Spaceman installed beside AeroSpace to try by hand |
 | ⌨️ Keyboard | `programs/karabiner` | Karabiner-Elements remaps |
 | 🌿 Git | `programs/git` | Config, aliases, [delta](https://github.com/dandavison/delta), and a global pre-commit hook wired via `core.hooksPath` |
 | 🤖 Agents | `programs/agentic`, `programs/claude.nix`, `programs/herdr` | Claude Code settings, global instructions and skills — version-controlled rather than hand-edited |

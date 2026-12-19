@@ -1,13 +1,13 @@
-{ pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 
 let
   # The bar's config and plugins colour themselves from $BASE16_COLOR_*_HEX, which tinted-shell only
   # exports into interactive shells — so a bar started by AeroSpace's launchd agent came up unthemed.
   # Sourcing the active theme into the daemon here fixes both: the config and every plugin the daemon
   # later spawns inherit the palette. PATH is set for the same reason — launchd gives us neither the
-  # nix profile nor ~/.local/bin, so `aerospace` and `sketchybar` must be put there deliberately.
+  # nix profile nor ~/.local/bin, so `aerospace`, `spaceman` and `sketchybar` must be put there deliberately.
   startSketchybar = pkgs.writeShellScriptBin "start-sketchybar" ''
-    export PATH="${pkgs.aerospace}/bin:${pkgs.sketchybar}/bin:$PATH"
+    export PATH="${pkgs.aerospace}/bin:${config.spaceman.package}/bin:${pkgs.sketchybar}/bin:$PATH"
 
     set -a
     BASE16_SHELL_ENABLE_VARS=true
@@ -54,6 +54,10 @@ in
         };
         ".config/sketchybar/plugins/app_icons.sh" = {
           source = ./plugins/app_icons.sh;
+          executable = true;
+        };
+        ".config/sketchybar/plugins/spaceman.sh" = {
+          source = ./plugins/spaceman.sh;
           executable = true;
         };
       };
