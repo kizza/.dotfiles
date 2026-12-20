@@ -47,6 +47,7 @@ let
     "com.apple.QuickTimePlayerX"
     "com.apple.TextEdit"
     "com.apple.finder"
+    "com.garmin.connectiq.simulator"
     "com.getcleanshot.app-setapp"
     "com.google.chrome.for.testing"
     "com.macpaw.CleanMyMac-setapp"
