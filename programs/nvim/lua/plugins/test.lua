@@ -1,10 +1,5 @@
--- Inside herdr the runner pane is herdr's own; vimux only knows how to talk to tmux.
 local function run_in_runner(command)
-  if vim.env.HERDR_ENV then
-    require("scripts.herdr").run(command)
-  else
-    vim.fn.VimuxRunCommand(command)
-  end
+  vim.fn.VimuxRunCommand(command)
 end
 
 local function rspec_at_cursor(prefix)
@@ -53,24 +48,9 @@ return {
         end,
         desc = "Record test",
       },
-      {
-        "<leader>tz",
-        function()
-          require("scripts.herdr").zoom()
-        end,
-        desc = "Zoom test runner",
-      },
-      {
-        "<leader>tq",
-        function()
-          require("scripts.herdr").close()
-        end,
-        desc = "Close test runner",
-      },
     },
     config = function()
-      vim.g["test#custom_strategies"] = { herdr = require("scripts.herdr").run }
-      vim.g["test#strategy"] = vim.env.HERDR_ENV and "herdr" or "vimux"
+      vim.g["test#strategy"] = "vimux"
       vim.g["test#javascript#mocha#options"] = "--require ts-node/register --exit"
     end,
   },

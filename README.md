@@ -73,7 +73,7 @@ when it has config files, scripts or assets sitting alongside it.
 | 🪟 Window management | `programs/aerospace.nix`, `programs/jankyborders.nix`, `programs/sketchybar`, `programs/spaceman.nix` | Tiling, focus borders that track layout state, and a status bar; Spaceman installed beside AeroSpace to try by hand |
 | ⌨️ Keyboard | `programs/karabiner` | Karabiner-Elements remaps |
 | 🌿 Git | `programs/git` | Config, aliases, [delta](https://github.com/dandavison/delta), and a global pre-commit hook wired via `core.hooksPath` |
-| 🤖 Agents | `programs/agentic`, `programs/claude.nix`, `programs/herdr` | Claude Code settings, global instructions and skills — version-controlled rather than hand-edited |
+| 🤖 Agents | `programs/agentic`, `programs/claude.nix` | Claude Code settings, global instructions and skills — version-controlled rather than hand-edited |
 | 🎨 Theme | `theme/`, `programs/tinted-shell`, `programs/bat` | One base16 palette, rendered out to every tool that wants colours |
 
 `programs/vim`, `programs/macvim` and `programs/alacritty` aren't imported anywhere — they're kept
@@ -94,7 +94,7 @@ Two things to know before editing:
   store — `~/.claude/settings.json`, `~/.gitconfig` and friends. Edit the source here and `switch`;
   editing the live file won't work.
 - **Some packages track edge.** `nixpkgs-edge` is a second nixpkgs input for things worth having
-  fresh (Claude Code, herdr). Those modules take `edgePkgs` instead of `pkgs`.
+  fresh (Claude Code, opencode). Those modules take `edgePkgs` instead of `pkgs`.
 
 ```sh
 ./update          # bump every input

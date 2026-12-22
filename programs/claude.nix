@@ -128,13 +128,7 @@ in
         SessionStart = [
           {
             matcher = "*";
-            hooks = [
-              {
-                type = "command";
-                command = "bash '/Users/keiran/.claude/hooks/herdr-agent-state.sh' session";
-                timeout = 10;
-              }
-            ] ++ paddckHooks;
+            hooks = paddckHooks;
           }
         ];
 
