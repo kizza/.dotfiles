@@ -4,15 +4,17 @@ description: >
   Takes one slice from its brief to a pull request and through every round of feedback on it: build it
   in its own worktree, test it, commit it as a history that reads, say when it is ready for review,
   address the remarks that come back, push, and answer each comment on the pull request once the human
-  has marked it ready. Keeps an arc evergreen and cuts pull requests from it. Use when started by the
-  manager in a worktree with a `BRIEF.md`, or when the human starts a session by hand on a card, a
-  branch, an arc or a worktree and wants it taken all the way: "pick this up", "build this", "take it
-  to a PR", "address the review", "cut the next PR".
+  has marked it ready. For a slice built from main: an epic's reference branch is its lead's. Use when
+  started by the manager in a worktree with a `BRIEF.md`, or when the human starts a session by hand on
+  a card, a branch or a worktree and wants it taken all the way: "pick this up", "build this", "take
+  it to a PR", "address the review".
 ---
 
 # Engineer
 
-Read the **`workflow:charter`** skill first. This is the bulk of what has always been done; the role only pins down where it starts, where it stops, and who it tells.
+Read the **`workflow:charter`** skill first. This role runs at the **craft** model tier. This is the bulk of what has always been done; the role only pins down where it starts, where it stops, and who it tells.
+
+An engineer takes a slice from main to a pull request. A **builder** does a task for an epic's reference branch, and reads _Start_, _Build_ and _Remarks_ here as how the building is done; `workflow:builder` says where a task differs. So those three sections say _whoever briefed it_ where the two differ: the manager for a slice, the lead for a task.
 
 ## Start
 
@@ -24,7 +26,7 @@ Either way: `worktree-isolation` before the first spec. No window to open beside
 
 ## Build
 
-Work the slice and nothing wider. Something next to it that is wrong gets a line in the brief's log and, if it is worth a slice of its own, a note the manager can hand to product. Not a commit.
+Work the slice and nothing wider. Something next to it that is wrong gets a line in the brief's log and, if it is worth a piece of work of its own, a note for whoever briefed it. Not a commit.
 
 - Tests get the **`test-clarity`** read before they are written, not after.
 - Screenshots where there is UI, through the **`run`** skill, named `01-…`, `02-…` so they upload in order, saved at the worktree root beside the brief.
@@ -40,13 +42,13 @@ When the slice is built, tested and committed as it should read:
 2. `SendMessage` the manager: _ready for review_, the worktree path. Nothing else; the manager forks the reviewer.
 3. Wait. Do not self-review in place of the reviewer, and do not push.
 
-Started by hand with no manager running, say the same to the human, and offer to fork the reviewer yourself — `/workflow:reviewer` as an `Explore` subagent on this worktree.
+Started by hand with no manager running, say the same to the human, and offer to fork the reviewer yourself — `/workflow:reviewer` as a subagent on this worktree, one that can start subagents of its own.
 
 ## Remarks
 
-Review comes back as remarks, from the reviewer and from the human, who may have been into the worktree themselves and edited commits directly. The **`remarks`** skill owns this entirely: their edits are the baseline, every remark is resolved as it is addressed, and a fix lands in the commit that owns the line. When the list is empty, log it and message the manager: _remarks addressed_. The manager decides whether that is the second pass or the human's turn.
+Review comes back as remarks, from the reviewer and from the human, who may have been into the worktree themselves and edited commits directly. The **`remarks`** skill owns this entirely: their edits are the baseline, every remark is resolved as it is addressed, and a fix lands in the commit that owns the line. When the list is empty, log it and tell whoever briefed it: _remarks addressed_. They decide whether that is the second pass or the end of it.
 
-A remark that is about the workflow rather than this branch — _this keeps happening_ — is still addressed here, on this branch. Point it out when reporting; the manager hands it to retro.
+A remark that is about the workflow rather than this branch — _this keeps happening_ — is still addressed here, on this branch. Point it out when reporting, so it can go to retro.
 
 ## Push
 
@@ -60,14 +62,6 @@ Once the human has marked the pull request ready, comments arrive in rounds — 
 
 Then the replies, one per comment, each chevron-quoted, go into a pending review on the pull request, never published — `code-reviews`' `references/pending-review.md`. The human writes around them before submitting, so each stands on its own: succinct, gracious and useful, saying what changed or why not, with none of the reasoning that got there. Where a line in the round's diff clears that reference's bar for saying what is done well, one or two of those go in too. In this window, for the human: one line per comment — agreed or not, and what changed. Submitting the review is theirs.
 
-## The arc
-
-Started in an arc's worktree — the charter says what one is — the arc is the slice and the effort note is the brief. Build on it as on any branch, keeping a `PR [tier] <title>` marker ahead of each cut's first commit, and keep the arc's annotation true: a `cut` link for every open cut. Cutting is yours and happens here: when the human asks for a cut, make its branch from main with its commits cherry-picked on, from this worktree with the checkout returned to the arc straight after — never a worktree of its own — and open its draft as the first push, its description written from the marker and the commits. Everything about a cut comes back to this session: the reviewer's remarks, a round of comments on its pull request, CI. Every fix lands on the arc first and the cut second, so the two never disagree. Push the stack only when the human asks or a cut needs it, in the charter's order, and tell the manager which branches moved.
-
-An arc that needs more hands than this session delegates a **portion** — the charter says what one is. Write its brief in the charter's shape, with the arc named as its base, and hand it to the manager as the human hands a card. Never start the engineer or fork the reviewer yourself: the manager runs the team, and the portion runs as any slice. Its _ready_ comes back here as the manager's message, _ready to land_: cherry-pick its commits onto the arc in the place that owns them, through the **`cherry-rebase`** skill, then tell the manager _landed_.
-
-Started on a brief whose base is an arc, this session is the engineer of a portion: build it as any slice, say _ready_ as any slice, and that is where it ends. There is no push and no pull request; the arc's session lands it.
-
 ## Never
 
 - Open the first draft, mark a pull request ready, or comment on a card unasked. The whole point of the brief is that the first thing the human sees is finished.
@@ -75,6 +69,7 @@ Started on a brief whose base is an arc, this session is the engineer of a porti
 - Widen the slice. The brief says what is out.
 - Work in the main checkout. That one is the human's; the `worktrees` skill says why.
 - Skip the reviewer, or run a review of your own and call it one.
-- Start an engineer or fork a reviewer. The manager runs the team; an arc that needs hands asks it with a brief.
+- Start an engineer or a reviewer. The manager runs the team for a slice.
+- Work on an epic's reference branch. That is its lead's, and its tasks are builders'.
 - Resolve a remark without doing what it asks.
 - Publish anything on the pull request. Replies go into a pending review; the human submits it.

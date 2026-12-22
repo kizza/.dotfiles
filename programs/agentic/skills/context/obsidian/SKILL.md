@@ -39,17 +39,20 @@ This is forward-looking. Older notes predate the rule and contain things it woul
 
 ## The two shapes
 
-**Effort notes** are the hub. One per initiative, at `Effort*/<Name>.md`, with everything durable about it. An effort outlives any month, so this is what gets read first and what a session returns to. Five headings, in this order:
+**Effort notes** are the hub. One per initiative, at `Effort*/<Name>.md`, with everything durable about it. An effort outlives any month, so this is what gets read first and what a session returns to. Six headings, in this order:
 
 ```markdown
 ## Links
+## Direction
 ## Mental model
 ## Open questions
 ## Decisions
 ## Working notes
 ```
 
-`Links` points at the tracker, boards, docs and dashboards. `Mental model` is how the thing actually works, written so it reads in two minutes. `Open questions` are live and get struck out when answered. `Decisions` are dated one-liners, newest last. `Working notes` is the dated staging area where findings land before they earn a place above.
+`Links` points at the tracker, boards, docs and dashboards. `Direction` is where the effort is going and what is out of bounds for it, in the human's words: suggest an edit, never make one. `Mental model` is how the thing actually works, written so it reads in two minutes. `Open questions` are live and get struck out when answered. `Decisions` are dated one-liners, newest last. `Working notes` is the dated staging area where findings land before they earn a place above.
+
+When an effort's decisions outgrow the hub, they move to two topic notes in the effort's own folder and the `Decisions` heading links to them: `Decisions.md` says what is decided as things stand now, rewritten in place, and `Decisions log.md` is the dated ledger, only ever added to. Every effort with them has notes of those names, so link with the folder: `[[<Effort>/Decisions]]`.
 
 **Period notes** are the journal: terse, dated, and they _link into_ efforts rather than restating them. Three cadences, each designated purely by its ISO prefix:
 
@@ -117,7 +120,7 @@ The vault lives in a file-sync folder, which fails in ways a local directory doe
   If that returns zero the vault is pinned local and sweeps are free. If it's most of the vault, prefer targeted reads and warn before anything broad.
 - **Never touch `.obsidian/`.** `workspace.json` and each plugin's `data.json` are rewritten on almost every interaction, and they are the documented source of conflicted copies. Nothing the agent wants is in there.
 - **One write per note.** A burst of small appends gives the sync daemon more chances to fork the file mid-sequence. Compose the whole change, then write once.
-- **One writer at a time.** If another agent session might be writing the same note, don't — the sync daemon arbitrates badly and the loser's work is silently moved into a conflicted copy.
+- **One writer at a time.** If another agent session might be writing the same note, don't — the sync daemon arbitrates badly and the loser's work is silently moved into a conflicted copy. Where several agents work under one effort, each note has one agent that writes it, and the others read.
 - **Sweep after writing**, and report rather than delete:
   ```bash
   find "$VAULT" -name '*conflicted copy*'

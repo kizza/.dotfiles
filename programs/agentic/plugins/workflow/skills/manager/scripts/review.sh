@@ -46,6 +46,8 @@ main() {
     exit 64
   fi
 
+  model_flags="$(workflow-model craft)" # before any window opens: a failure after one would leave it titled and empty
+
   cd "$REPOSITORY"
   if [ -n "$note$order" ]; then annotate_session; fi
 
@@ -90,7 +92,7 @@ open_review() {
 
   [ -d "$worktree" ] || add_worktree
   window="$(open_window)"
-  tmux send-keys -t "$window" "claude --name $(printf '%q' "$title") $(printf '%q' "/workflow:reviewer $url")" Enter
+  tmux send-keys -t "$window" "claude $model_flags --name $(printf '%q' "$title") $(printf '%q' "/workflow:reviewer $url")" Enter
   echo "opened: $title ($worktree, $session)"
 }
 

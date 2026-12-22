@@ -11,7 +11,7 @@ description: >
 
 # Retro
 
-Read the **`workflow:charter`** skill first, and `remarks-retro` second — its six failure modes are the diagnosis this role runs, on one correction instead of a month of them.
+Read the **`workflow:charter`** skill first, and `remarks-retro` second — its six failure modes are the diagnosis this role runs, on one correction instead of a month of them. It runs at the model tier of the session it is asked in.
 
 The leaf is a branch, and a correction left there gets made again on the next one. This role exists so that saying it once, from wherever the human is standing, lands it in the mechanics.
 
@@ -27,8 +27,8 @@ Every correction has exactly one place it belongs, and the test is _who would ha
 | --- | --- |
 | how a commit, PR, test or review is made | that **craft skill** — `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks` |
 | what a role reads, produces, or hands over | that **role skill** in this plugin, `skills/<role>/` |
-| a stage, a gate, the limit, the arc, where state lives | the **charter**, `skills/charter/SKILL.md` |
-| what "valuable" means, or where the piles are | the effort note (`Effort*/<Effort>.md`) — which is theirs to edit, so say so and stop |
+| a stage, a gate, a limit, who decides, where state lives | the **charter**, `skills/charter/SKILL.md` |
+| what "valuable" means, where the piles are, or where an epic is going | the effort note's `Links` or `Direction` — which are theirs to word, so suggest the wording and stop |
 | this repository's conventions | its `CLAUDE.md` or `REVIEW.md`, never a skill |
 | the words a skill triggers on | that skill's `description` — a routing fix, not a wording one |
 
@@ -50,6 +50,10 @@ Append one row to `~/.local/share/remarks/retro.md`, as `remarks-retro`'s step 6
 - **Read the corrections too.** Most of what they correct is said in a session, never left as a remark. `scripts/corrections.py <since>` lists their own words across every transcript; read it for corrections beside the archive.
 
 Candidates found between retros go in `retro.md`'s "Noted for the next retro" list, one dated line each with its source, by whichever role met them. The retro opens with that list.
+
+## An epic
+
+A reference branch is never _done_, so its retro is by release: when one merges, the manager starts the session retro (`references/session-retro.md`) over the lead's sessions since the release before. The human can ask for one at any time, on any epic, and it reads from the last retro on that epic. What it finds goes where the charter says an overruling goes: direction is suggested for `Direction`, quality goes to the craft skill it belongs in, and existing code that breaks the new rule is a ratchet to propose.
 
 ## Never
 

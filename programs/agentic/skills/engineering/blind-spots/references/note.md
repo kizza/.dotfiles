@@ -8,17 +8,17 @@ The top half is the handover and is kept short enough to read every iteration; t
 ---
 tags: [agent]
 ---
-Back to [[<Effort>]]. What already works that the arc has not accounted for — explored one hypothesis at a time, with the experiments and findings below.
+Back to [[<Effort>]]. What already works that the reference branch has not accounted for — explored one hypothesis at a time, with the experiments and findings below.
 
 ## Context
-- Arc: `<branch>` in `<worktree>` · target `<sha>` · baseline `<ref>` at `<sha>`, because <why this baseline>
+- Reference branch: `<branch>` in `<worktree>` · target `<sha>` · baseline `<ref>` at `<sha>`, because <why this baseline>
 - Brief: [[<plan note>]] · <cards or docs the plan links>
 - Experiment worktree: `<path>`, isolated · reproductions under `<directory>`
 - Reference data: <how it is reached, no secrets> · schema at <migration or sha>
 - Mode: single | loop · last iteration <date>
 
 ## Understanding
-- <a changed interface or relationship, and what the arc now assumes of it>
+- <a changed interface or relationship, and what the reference branch now assumes of it>
 - <a preserved contract the plan states, or an intentional change>
 - <an expectation inferred from a consumer — labelled inferred until a run confirms it>
 
@@ -46,7 +46,7 @@ active | dormant since <date>, resume when <trigger> | blocked: <what, and what 
 - Status: regression | suspected regression | contract question | pre-existing | resolved at `<sha>`
 - Evidence: E001; target `<sha>`; baseline `<sha>` or not tested
 - Usage: <the legitimate existing workflow, and how it is known to be used>
-- Blind spot: <what the arc overlooked, and the line or commit where>
+- Blind spot: <what the reference branch overlooked, and the line or commit where>
 - Expected: <outcome, and on whose authority>
 - Observed: <outcome>
 - Impact: <the business consequence, and prevalence if the data says>
@@ -58,5 +58,5 @@ Rules that keep it useful:
 - **`Understanding` separates what is confirmed from what is inferred**, and an inspected area from a scenario a run has validated.
 - **`Explored` is the index of what need not be done again.** An area is revisited only when new evidence or a commit that reaches it says the earlier conclusion no longer stands.
 - **`Experiments` is append-only.** Stable sequential IDs; a changed target gets a new row that cites the old one, never a rewritten outcome. An interrupted experiment is recorded as incomplete and resumed or abandoned explicitly next time. A run that did not happen is never recorded as passed.
-- **A finding is updated, not duplicated.** Revalidation after the arc moves records the new sha against the same ID; `resolved` is written only after a run shows it, and the original evidence stays. Impact is stated plainly; there are no severity labels to inflate.
-- **The effort note is told once per finding**: a dated line under its `Working notes`, `#agent`, linking `[[Blind spots]]`. Nothing above `Working notes` is edited; the human restructures the hub.
+- **A finding is updated, not duplicated.** Revalidation after the reference branch moves records the new sha against the same ID; `resolved` is written only after a run shows it, and the original evidence stays. Impact is stated plainly; there are no severity labels to inflate.
+- **The effort note is not written.** The epic's lead is its one agent writer, and reads this note for findings; nothing is copied into the hub.

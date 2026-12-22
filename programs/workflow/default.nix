@@ -16,6 +16,10 @@
 # of engineering's, and code health — each synced in merge order wherever Keiran has moved it. A review is marked
 # reviewed on its paddck annotation. See the manager skill's scripts/folders.py.
 #
+# `workflow-model`: turns a model tier (judgement, craft, coordination, errand) into the model a harness runs it
+# on. The script is built into the store; the mapping it reads, the plugin's `models.json`, is read from the live
+# checkout, so moving a tier to another model needs no switch. See the charter skill's scripts/model.py.
+#
 # `workflow-close-review`: clears a finished review — window, worktree, branch, annotation and Zen tab — and
 # refuses one with local changes or outstanding remarks. See the manager skill's scripts/close-review.sh.
 
@@ -26,7 +30,7 @@ let
     name = "workflow-state";
     runtimeInputs = [ pkgs.python312 pkgs.gh pkgs.git pkgs.tmux ];
     text = ''
-      # launchd's PATH has none of these: basecamp and claude from the profile, remarks from the dotfiles
+      # launchd's PATH has none of these: basecamp, claude and workflow-model from the profile, remarks from the dotfiles
       export PATH="$HOME/.nix-profile/bin:$HOME/.dotfiles/bin:$HOME/.local/bin:$PATH"
       exec python3 ${../agentic/plugins/workflow/skills/manager/scripts/state.py} "$@"
     '';
@@ -36,7 +40,7 @@ let
     name = "workflow-review";
     runtimeInputs = [ pkgs.gh pkgs.git pkgs.jq pkgs.tmux ];
     text = ''
-      export PATH="$HOME/.nix-profile/bin:$PATH"  # claude, for the reviewer session
+      export PATH="$HOME/.nix-profile/bin:$PATH"  # claude and workflow-model, for the reviewer session
       exec bash ${../agentic/plugins/workflow/skills/manager/scripts/review.sh} "$@"
     '';
   };
@@ -47,6 +51,14 @@ let
     text = ''
       export PATH="$HOME/.nix-profile/bin:$PATH"  # zen-folder
       exec python3 ${../agentic/plugins/workflow/skills/manager/scripts/folders.py} "$@"
+    '';
+  };
+
+  workflow-model = pkgs.writeShellApplication {
+    name = "workflow-model";
+    runtimeInputs = [ pkgs.python312 ];
+    text = ''
+      exec python3 ${../agentic/plugins/workflow/skills/charter/scripts/model.py} "$@"
     '';
   };
 
@@ -61,7 +73,7 @@ let
   };
 in
 {
-  home.packages = [ workflow-state workflow-review workflow-folders workflow-close-review ];
+  home.packages = [ workflow-state workflow-review workflow-folders workflow-model workflow-close-review ];
 
   launchd.agents.workflow-state = {
     enable = true;

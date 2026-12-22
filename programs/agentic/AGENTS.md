@@ -7,9 +7,11 @@ These apply in every project, in addition to any project-level `CLAUDE.md`.
 Work is organised as the `workflow` roles. Each is a posture that composes the craft skills, so reach for the role rather than a single skill it is built from:
 
 - **Reviewing** — a branch, a pull request, "review this", "look over these changes" — is `workflow:reviewer`. It runs `code-reviews` and leaves its findings through `remarks`.
-- **Building** — implementing a card, a fix or a slice, through to commits and a pull request — is `workflow:engineer`. It runs `worktrees`, `test-clarity`, `commit` and `pr`.
+- **Building** — implementing a card, a fix or a slice from main, through to commits and a pull request — is `workflow:engineer`. It runs `worktrees`, `test-clarity`, `commit` and `pr`.
 
-The rest — `workflow:manager`, `workflow:product`, `workflow:retro` — come into play through those two or when named.
+- **Leading an epic** — a reference branch months long, in a session started in its worktree — is `workflow:lead`. It decides, briefs each task for a `workflow:builder`, and never builds.
+
+The rest — `workflow:manager`, `workflow:product`, `workflow:architect`, `workflow:release`, `workflow:retro` — come into play through those or when named.
 
 ## Naming and assignment
 

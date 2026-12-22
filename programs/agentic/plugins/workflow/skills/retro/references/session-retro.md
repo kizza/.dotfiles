@@ -1,13 +1,16 @@
 ---
-summary: The session retro — a read-only agent the manager forks when a slice or a review reaches done, reading the whole session against its outcome to find the loops a skill edit would remove.
+summary: The session retro — a read-only agent the manager starts when a slice or a review reaches done, or a release merges, reading the whole session against its outcome to find the loops a skill edit would remove.
 read_when:
   - A slice or a review window reaches done
+  - A release from an epic's reference branch merges
   - The human asks for a retro of a session, a slice or a pull request
 ---
 
 # Session retro
 
-A correction says what went wrong once. A session says how many rounds it took to get there, and which of them a rule already written down should have saved. The manager forks this, read-only, when a slice or a review reaches _done_; its proposals go to the human as diffs, one at a time, like any other retro edit.
+A correction says what went wrong once. A session says how many rounds it took to get there, and which of them a rule already written down should have saved. The manager starts this, read-only and at the craft model tier, when a slice or a review reaches _done_ or a release merges; its proposals go to the human as diffs, one at a time, like any other retro edit.
+
+An epic's lead is restarted often, so its retro reads every transcript under the reference worktree's project directory written since the release before merged, or since the last retro on that epic, not one session. It leaves the builders' work alone: the remarks left on tasks are already in the remarks archive, which `remarks-retro` reads monthly.
 
 ## Inputs, in order of value
 

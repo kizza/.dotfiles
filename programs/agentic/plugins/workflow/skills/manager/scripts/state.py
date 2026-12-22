@@ -3,7 +3,7 @@
 
 `workflow-state tick` runs from launchd every five minutes. It gathers the world the manager's standup reads —
 Keiran's open pull requests, the ones he is named to review, cards assigned to him, worktrees, the sessions
-working in them, annotations and remarks — into one JSON graph under ~/.config/workflow, and compares it with
+working in them, annotations, remarks, and each epic with the releases it has pushed — into one JSON graph under ~/.config/workflow, and compares it with
 the graph the last tick kept. Nothing changed means nothing happens and no Claude is started. A change is
 written to `last-change.md`, shown as a notification, and passed to the manager session by a one-shot Claude
 whose only job is to send that message, since nothing outside Claude can message a session.
@@ -41,6 +41,13 @@ MANAGER = os.environ.get("WORKFLOW_MANAGER", "manager")  # The session's `--name
 
 CLAUDE_SESSIONS = Path.home() / ".claude/sessions"
 ANNOTATIONS = Path.home() / ".config/paddck/annotations"
+
+# The older labels are read until every annotation has been rewritten: `arc` was a reference branch's own draft
+EPIC_LABELS = ("epic", "arc")
+RELEASE_LABELS = ("release", "cut")
+
+WITHOUT_CI = ("none", "unknown")
+MISSING_AFTER = timedelta(minutes=30)  # CI starts within a minute of a push; this long with no result is not a queue
 
 
 class SourceFailed(Exception):
@@ -104,7 +111,7 @@ def wake_verb() -> int:
 def status() -> int:
     state = load_state()
     print(f"last tick     {state.get('gathered_at', 'never')}")
-    for collection in ("pull_requests", "review_requests", "reviews", "cards", "worktrees", "sessions", "annotations", "review_windows"):
+    for collection in ("pull_requests", "review_requests", "reviews", "cards", "worktrees", "sessions", "annotations", "review_windows", "epics", "pushed_releases"):
         print(f"  {collection:16} {len(state.get(collection, []))}")
     print(f"  {'remarks':16} {sum(state.get('remarks', {}).values())}")
     if LAST_CHANGE_FILE.exists():
@@ -120,6 +127,8 @@ def status() -> int:
 def gather(previous: dict) -> dict:
     known = {pr["number"]: pr for pr in previous.get("pull_requests", []) + previous.get("review_requests", [])}
     worktree_list = worktrees()
+    session_list = sessions()
+    epic_list = epics(session_list, worktree_list, previous.get("epics", []))
     return {
         "gathered_at": now(),
         "pull_requests": [pull_request(listing, known) for listing in authored_pull_requests()],
@@ -127,10 +136,12 @@ def gather(previous: dict) -> dict:
         "reviews": reviews(),
         "cards": cards_assigned_to_keiran(),
         "worktrees": worktree_list,
-        "sessions": sessions(),
+        "sessions": session_list,
         "annotations": annotations(),
         "remarks": remarks(worktree_list),
         "review_windows": review_windows(),
+        "epics": epic_list,
+        "pushed_releases": pushed_releases(epic_list, previous.get("pushed_releases", [])),
     }
 
 
@@ -298,6 +309,80 @@ def review_windows() -> list[dict]:
     )
 
 
+def epics(session_list: list[dict], worktree_list: list[dict], previous: list[dict]) -> list[dict]:
+    """Each reference branch, found by the `epic` link its lead keeps on the worktree's annotation. Nothing else lists
+    the epics, so one whose worktree or annotation has gone is simply not here."""
+    running = {session["name"] for session in session_list}
+    branches = {worktree["path"]: worktree["branch"] for worktree in worktree_list}
+    before = {epic["slug"]: epic for epic in previous}
+    found = []
+    for file in ANNOTATIONS.glob("*.json"):
+        annotation = json.loads(file.read_text())
+        links = annotation.get("links", [])
+        if not any(link["label"] in EPIC_LABELS + RELEASE_LABELS for link in links):
+            continue
+        worktree = annotation["subject"]["value"]
+        slug = Path(worktree).name
+        found.append({
+            "slug": slug,
+            "worktree": worktree,
+            "headline": annotation.get("headline"),
+            "note": next((link["url"] for link in links if link["label"] == "epic"), None),
+            "lead": f"lead-{slug}" in running,  # idle or busy is the session's own entry
+            "ci": reference_ci(branches.get(worktree), before.get(slug)),
+            "releases": sorted(link["url"] for link in links if link["label"] in RELEASE_LABELS),
+        })
+    return sorted(found, key=lambda epic: epic["slug"])
+
+
+def reference_ci(branch: str | None, before: dict | None) -> str | None:
+    """CI on the reference branch's last pushed commit. None until its first push, which is not a fault."""
+    if branch is None:  # detached mid-rebase: what was last seen stands, so it does not read as a change
+        return (before or {}).get("ci")
+    try:
+        pushed = run("git", "rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branch}", cwd=REPOSITORY).strip()
+    except SourceFailed:
+        return None
+    return branch_ci(pushed)
+
+
+def branch_ci(ref: str) -> str:
+    commit = f"repos/{{owner}}/{{repo}}/commits/{ref}"
+    try:
+        # Paginated: thirty to a page, and a failure on a later one must not read as passing
+        check_runs = run("gh", "api", "--paginate", f"{commit}/check-runs", "--jq", ".check_runs[] | .conclusion // .status", cwd=REPOSITORY)
+        statuses = run("gh", "api", "--paginate", f"{commit}/status", "--jq", ".statuses[].state", cwd=REPOSITORY)
+    except SourceFailed:
+        return "unknown"  # a branch that has gone must not stop the tick
+    return ci_summary([{"conclusion": state.upper()} for state in (check_runs + statuses).split()])
+
+
+def pushed_releases(epic_list: list[dict], previous: list[dict]) -> list[dict]:
+    """The releases linked by branch: pushed so CI runs, with no pull request yet for `pull_requests` to follow."""
+    before = {release["branch"]: release for release in previous}
+    found = []
+    for epic in epic_list:
+        for url in epic["releases"]:
+            if "/tree/" not in url:
+                continue
+            branch = url.split("/tree/", 1)[1]
+            ci, without_ci_since = release_ci(branch, before.get(branch))
+            found.append({"epic": epic["slug"], "branch": branch, "ci": ci, "without_ci_since": without_ci_since})
+    return sorted(found, key=lambda release: release["branch"])
+
+
+def release_ci(branch: str, before: dict | None) -> tuple[str, str | None]:
+    """`missing` once a pushed release has gone thirty minutes with no result. No result staying no result is not a
+    change, so it would wake nobody; becoming `missing` is one."""
+    ci = branch_ci(branch)
+    if ci not in WITHOUT_CI:
+        return ci, None
+    since = (before or {}).get("without_ci_since") or now()
+    if datetime.now(timezone.utc) - datetime.fromisoformat(since) >= MISSING_AFTER:
+        return "missing", since
+    return ci, since
+
+
 def run(*command: str, cwd: Path | str | None = None, timeout: int = 60) -> str:
     try:
         completed = subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
@@ -325,6 +410,11 @@ def changes(before: dict, after: dict) -> list[str]:
     lines += collection_changes("annotation", before["annotations"], after["annotations"], "worktree", lambda annotation: annotation["headline"])
     lines += collection_changes("remarks in", items_of(before["remarks"]), items_of(after["remarks"]), "path", lambda item: Path(item["path"]).name)
     lines += collection_changes("review window", before["review_windows"], after["review_windows"], "path", lambda window: Path(window["path"]).name)
+    lines += collection_changes("epic", before.get("epics", []), after["epics"], "slug", lambda epic: epic["headline"] or epic["slug"])
+    lines += collection_changes(
+        "pushed release", before.get("pushed_releases", []), after["pushed_releases"], "branch", lambda release: release["branch"],
+        ignore=("without_ci_since",),  # only the clock behind `missing`
+    )
     return lines
 
 
@@ -380,7 +470,7 @@ def wake(lines: list[str]) -> None:
     prompt = f"Use SendMessage to send the session named {MANAGER!r} exactly this message, then stop:\n\n{message}"
     try:
         run(
-            "claude", "-p", prompt, "--model", "haiku", "--effort", "low",
+            "claude", "-p", prompt, *model_flags("errand"),
             "--setting-sources", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers": {}}',
             "--tools", "SendMessage,ListAgents", "--allowedTools", "SendMessage", "ListAgents",
             cwd=STATE_DIRECTORY, timeout=180,
@@ -397,6 +487,10 @@ def manager_running() -> bool:
         if session.get("name") == MANAGER and session.get("kind") == "interactive" and alive(session["pid"]):
             return True
     return False
+
+
+def model_flags(tier: str) -> list[str]:
+    return run("workflow-model", tier).split()
 
 
 # State

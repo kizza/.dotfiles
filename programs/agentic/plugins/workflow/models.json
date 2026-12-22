@@ -1,0 +1,11 @@
+{
+  "claude": {
+    "launch": "--model {model} --effort {effort}",
+    "tiers": {
+      "judgement": { "model": "fable", "effort": "high" },
+      "craft": { "model": "opus", "effort": "medium" },
+      "coordination": { "model": "sonnet", "effort": "medium" },
+      "errand": { "model": "haiku", "effort": "low" }
+    }
+  }
+}
