@@ -1,0 +1,48 @@
+#!/usr/bin/env python3 -I
+"""The project's memories, grouped by type, largest and oldest first, with the index's cost.
+
+    scripts/memory-report [project directory]
+
+The project defaults to the current directory. Each memory is a file beside the index with frontmatter
+giving its name, description and type; the index is the one file every session loads, so its size is
+what a retro prunes. Reads only; writes nothing.
+"""
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+project = Path(sys.argv[1] if len(sys.argv) > 1 else os.getcwd()).resolve()
+memory = Path.home() / ".claude" / "projects" / str(project).replace("/", "-") / "memory"
+index = memory / "MEMORY.md"
+if not index.exists():
+    sys.exit(f"no memory index at {index}")
+
+index_bytes = index.stat().st_size
+entries = sum(1 for line in index.read_text().splitlines() if line.startswith("- "))
+print(f"{index}")
+print(f"index: {entries} entries, ~{index_bytes // 3 / 1000:.1f}k tokens on every turn\n")
+
+memories = []
+for path in memory.glob("*.md"):
+    if path == index:
+        continue
+    text = path.read_text()
+    frontmatter = text.split("---", 2)[1] if text.startswith("---") else ""
+    kind = re.search(r"^\s*type:\s*(\w+)", frontmatter, re.M)
+    description = re.search(r"^description:\s*>?\s*(.*)", frontmatter, re.M)
+    memories.append({
+        "type": kind.group(1) if kind else "?",
+        "name": path.stem,
+        "description": (description.group(1).strip().strip('"') if description else "")[:80],
+        "bytes": path.stat().st_size,
+        "age_days": int((time.time() - path.stat().st_mtime) / 86400),
+    })
+
+for kind in sorted({m["type"] for m in memories}):
+    group = sorted((m for m in memories if m["type"] == kind), key=lambda m: (-m["age_days"], -m["bytes"]))
+    print(f"{kind} ({len(group)})")
+    for m in group:
+        print(f"  {m['age_days']:>4}d {m['bytes']:>6}  {m['name']:<58} {m['description']}")
+    print()

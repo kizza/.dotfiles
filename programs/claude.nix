@@ -117,6 +117,13 @@ in
     executable = true;
   };
 
+  # The status line: the context bar with the compaction window drawn into it, and the quotas with their
+  # reset times. A file for the same reason `turn-done.sh` is.
+  home.file.".claude/statusline.sh" = {
+    source = ./agentic/statusline.sh;
+    executable = true;
+  };
+
   programs.claude-code = {
     enable = true;
     package = edgePkgs.claude-code; # Use edge packages for latest

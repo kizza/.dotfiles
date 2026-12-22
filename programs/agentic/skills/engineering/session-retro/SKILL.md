@@ -11,6 +11,8 @@ Run this as a single pass at the end of work. Output is a short table and, if th
 
 ## 0. Inventory what already exists — before proposing anything
 
+Start with `scripts/memory-report`: the project's memories by type, oldest and largest first, and what the index costs every turn. A long index is the first thing to prune.
+
 The first question is not "what should I make" but "what is already here". List the skills currently loaded and skim any whose name overlaps with what the session did. Grep the memory directory. Concretely:
 
 - Skills: the skill list in the system prompt, plus `ls ~/.claude/skills` and `.claude/skills/` in the repo. Read the `description` of anything plausibly related.
