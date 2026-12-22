@@ -67,7 +67,7 @@ claude $(workflow-model judgement) --name lead-<slug> '/workflow:lead <effort no
 | PRs you're asked to review | a window each in the `Review` tmux session |
 | corrections to the mechanics | the skill they belong in, logged in `~/.local/share/remarks/retro.md` |
 
-The manager remembers nothing between ticks: the vault, paddck and `state.json` are the state. Kill it and restart freely.
+The manager remembers nothing between ticks: the vault, paddck and `state.json` are the state. Kill it and restart freely; `workflow-restart manager` does both in its pane.
 
 ## ✋ Intervening
 

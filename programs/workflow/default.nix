@@ -20,6 +20,9 @@
 # on. The script is built into the store; the mapping it reads, the plugin's `models.json`, is read from the live
 # checkout, so moving a tier to another model needs no switch. See the charter skill's scripts/model.py.
 #
+# `workflow-restart`: kills a session and starts it again in its pane, with its name and arguments, so it reads its
+# skills as they are now. See the charter skill's scripts/restart.py.
+#
 # `workflow-close-review`: clears a finished review — window, worktree, branch, annotation and Zen tab — and
 # refuses one with local changes or outstanding remarks. See the manager skill's scripts/close-review.sh.
 
@@ -62,6 +65,14 @@ let
     '';
   };
 
+  workflow-restart = pkgs.writeShellApplication {
+    name = "workflow-restart";
+    runtimeInputs = [ pkgs.python312 pkgs.fzf pkgs.tmux ];
+    text = ''
+      exec python3 ${../agentic/plugins/workflow/skills/charter/scripts/restart.py} "$@"
+    '';
+  };
+
   workflow-close-review = pkgs.writeShellApplication {
     name = "workflow-close-review";
     runtimeInputs = [ pkgs.git pkgs.tmux ];
@@ -73,7 +84,7 @@ let
   };
 in
 {
-  home.packages = [ workflow-state workflow-review workflow-folders workflow-model workflow-close-review ];
+  home.packages = [ workflow-state workflow-review workflow-folders workflow-model workflow-restart workflow-close-review ];
 
   launchd.agents.workflow-state = {
     enable = true;

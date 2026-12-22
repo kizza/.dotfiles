@@ -110,7 +110,7 @@ A pile is usually cards. A **ratchet** is a pile that is a rule and the codebase
 
 ## Where state lives
 
-Every session re-derives from these, so losing one loses nothing, and a fresh start is preferred to repeated compaction:
+Every session re-derives from these, so losing one loses nothing, and a fresh start is preferred to repeated compaction. `workflow-restart` does one in its pane, under its name:
 
 | What | Where | Written by |
 | --- | --- | --- |
