@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Uploads images to GitHub's attachment store for a repository and prints an <img> tag for each, ready for a
+# pull request body.
+#
+#   scripts/upload <owner/repo> before.png after.png
+#
+# The store takes the gh token as a bearer and answers with the URL a pasted image would get. The endpoint is
+# undocumented; if it ever refuses, commit the images to the branch and link them with ?raw=true instead.
+set -euo pipefail
+
+repository="${1:?owner/repo}"
+shift
+[ "$#" -gt 0 ] || { echo "no images to upload" >&2; exit 1; }
+
+repository_id=$(gh api "repos/$repository" --jq .id)
+token=$(gh auth token)
+
+for image in "$@"; do
+  name=$(basename "$image")
+  case "$name" in
+    *.png) content_type="image/png" ;;
+    *.gif) content_type="image/gif" ;;
+    *.jpg | *.jpeg) content_type="image/jpeg" ;;
+    *) echo "$image: not an image GitHub embeds" >&2; exit 1 ;;
+  esac
+
+  url=$(curl -sS -X POST \
+    "https://uploads.github.com/user-attachments/assets?name=$name&content_type=$content_type&repository_id=$repository_id" \
+    -H "Authorization: Bearer $token" -H "Content-Type: $content_type" --data-binary "@$image" |
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["url"])')
+
+  echo "<img alt=\"${name%.*}\" src=\"$url\" width=\"420\">"
+done

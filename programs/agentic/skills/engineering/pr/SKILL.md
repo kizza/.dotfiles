@@ -51,13 +51,13 @@ Open the new draft pull request via the default browser when complete
 
 ## Screenshots
 
-Upload them yourself; never leave them for Keiran to drag in. GitHub's attachment store takes a bearer token (`gh` 2.99+ has `gh pr edit --attach`; this one is older), and the URL it returns embeds in the body like any pasted image:
+Required whenever the change alters anything a person sees: a view, a component, a stylesheet, an icon, copy on a
+screen, a document or export. Before and after, every screen or state that changed, as the `screenshots` skill
+makes them: the same crop box both times, the changed element outlined with the rest dimmed, uploaded by the agent
+and laid out as a Before | After table under a `## Screenshots` heading. A pull request that changes a screen and
+shows no picture of it is not ready to show the author.
 
-```bash
-REPO_ID=$(gh api repos/<org>/<repo> --jq .id)
-curl -s -X POST "https://uploads.github.com/user-attachments/assets?name=before.png&content_type=image/png&repository_id=$REPO_ID" \
-  -H "Authorization: Bearer $(gh auth token)" -H "Content-Type: image/png" --data-binary @before.png
-# => {"url":"https://github.com/user-attachments/assets/<uuid>"}
-```
-
-Embed with `<img alt="…" src="<url>" width="240">` so a small element shot is not stretched, and say in the alt what the reader is looking at. The endpoint is undocumented, so if it ever refuses, commit the images to the PR branch and link them with `?raw=true` rather than falling back to Finder.
+Upload them yourself; never leave them for Keiran to drag in. The `screenshots` skill's `scripts/upload` posts
+them to GitHub's attachment store and prints the `<img>` tags; its alt names the screen and the state. If the
+store ever refuses, commit the images to the PR branch and link them with `?raw=true` rather than falling back
+to Finder.

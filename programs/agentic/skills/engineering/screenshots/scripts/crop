@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Crops screenshots to a highlighted element and its surroundings, the same box for every file given, so a
+# Before and an After line up.
+#
+#   scripts/crop after.rect.json before.png after.png
+#
+# The rectangle is the one the throwaway spec wrote: the element's position and size in CSS pixels, with the
+# device pixel ratio the image was captured at. The box grows the element by a margin on every side and to a
+# minimum size, so a small element still shows where on the screen it sits, then clamps to the image.
+# Each file is cropped in place. macOS only: it uses sips, which ships with the system.
+set -euo pipefail
+
+rect_file="${1:?rectangle json}"
+shift
+[ "$#" -gt 0 ] || { echo "no images to crop" >&2; exit 1; }
+
+margin=160 # CSS pixels of surroundings on each side
+minimum_width=640
+minimum_height=400
+
+read -r x y width height scale < <(python3 -c '
+import json, sys
+rect = json.load(open(sys.argv[1]))
+print(rect["x"], rect["y"], rect["width"], rect["height"], rect.get("scale", 1))
+' "$rect_file")
+
+for image in "$@"; do
+  image_width=$(sips -g pixelWidth "$image" | awk "/pixelWidth/ { print \$2 }")
+  image_height=$(sips -g pixelHeight "$image" | awk "/pixelHeight/ { print \$2 }")
+
+  read -r crop_x crop_y crop_width crop_height < <(python3 -c '
+import sys
+x, y, width, height, scale, margin, min_w, min_h, image_w, image_h = map(float, sys.argv[1:])
+left, top = x - margin, y - margin
+right, bottom = x + width + margin, y + height + margin
+# Widen a small box evenly to the minimum, so the element stays centred
+if right - left < min_w:
+    centre = (left + right) / 2
+    left, right = centre - min_w / 2, centre + min_w / 2
+if bottom - top < min_h:
+    centre = (top + bottom) / 2
+    top, bottom = centre - min_h / 2, centre + min_h / 2
+left, top = max(0, left * scale), max(0, top * scale)
+right, bottom = min(image_w, right * scale), min(image_h, bottom * scale)
+print(int(left), int(top), int(right - left), int(bottom - top))
+' "$x" "$y" "$width" "$height" "$scale" "$margin" "$minimum_width" "$minimum_height" "$image_width" "$image_height")
+
+  # sips takes the size first and the offset as top then left
+  sips --cropToHeightWidth "$crop_height" "$crop_width" --cropOffset "$crop_y" "$crop_x" "$image" >/dev/null
+  echo "$image: ${crop_width}x${crop_height} at ${crop_x},${crop_y}"
+done

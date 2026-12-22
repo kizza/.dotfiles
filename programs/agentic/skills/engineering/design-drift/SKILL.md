@@ -50,11 +50,7 @@ Everything else is decided by the guide, so continue without asking.
 5. **Change the seam** and every spec that pins its old output. Specs pin it in two ways, and each needs its own grep:
    - **The old output as a literal**, found by a pattern for the old shape
    - **The old format rebuilt by hand**, found by its format string Run every spec file both greps find before the first push. CI is where you learn you missed one, and it's slow.
-6. **Screenshot one real screen**, before and after. Use the repo's browser test harness in a throwaway spec outside the repo, run once with the change stashed and once with it applied, so neither needs seed data or a login:
-   - Pin every clock and time zone: the record's timestamp to a literal, and the viewer's zone, since pages often render in the viewer's zone and factories may pick one at random. Otherwise before and after show different values
-   - Before the capture, wrap the changed text in a highlight with an outline. Match it by pattern rather than exact string, so one script serves both runs
-   - Crop to the component that changed
-   - A fresh worktree may lack built assets. Check the repo's notes for how to provide them rather than building from scratch
+6. **Screenshot one real screen**, before and after, through the `screenshots` skill: a throwaway spec outside the repo, run once with the change stashed and once with it applied, clocks pinned, the changed text highlighted and the shot cropped to it. Match the text by pattern rather than exact string, so one spec serves both runs.
 7. **Commit** through the `commit` skill: one commit, the seam and its specs together.
 8. **Open a draft pull request** through the `pr` skill, in the shape below, with the screenshots uploaded.
 9. **Update the effort note**, then hand over: the pull request's title and link, the worktree's path, and anything that was asked or left open.
