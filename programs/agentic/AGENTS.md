@@ -138,7 +138,7 @@ Before running any Bash command, edit, or fetch you are not **certain** is alrea
 - **One line per unit of work, not per command** — a single investigation that runs six gated commands gets one spoken line, not six.
 - `piper_say` is allowlisted so speaking never itself prompts; the osascript visual notification stays as the can't-miss fallback if a line is ever missed.
 
-That line is the only thing a working session says out loud. Findings, answers and summaries are written, as ever — a session that speaks its whole reply is the `conversation` program, not this.
+That line is the only thing a working session says out loud. Findings, answers and summaries are written, as ever — a session speaks its whole reply only when Keiran has opened a `conversation` with it.
 
 Documented in full as the `voice-intent` skill under `programs/agentic/skills/`; the command itself and the wording of anything spoken are the `speaking` skill's.
 

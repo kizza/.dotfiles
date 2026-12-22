@@ -1,10 +1,11 @@
 ---
 name: speaking
 description: >
-  How to say something out loud to Keiran: the `piper_say` command, how it behaves, and the Spoken
-  English every spoken sentence follows. The mechanics other voice skills build on — `voice-intent`
-  for a working agent's one-line asides, `conversation` for a session that is all speech. Load
-  whenever words are about to be spoken rather than written.
+  How to say something out loud to Keiran: the `piper_say` command, how it behaves, the Spoken
+  English every spoken sentence follows, and how to hold a conversation with him when he opens one
+  with a session. The mechanics `voice-intent` builds on for a working agent's one-line asides. Load
+  whenever words are about to be spoken rather than written, and when a message says he is talking
+  with you out loud.
 ---
 
 # Speaking
@@ -22,3 +23,17 @@ Keiran hears what you say through text-to-speech. He hears each sentence once, c
 ## What to say
 
 Word every spoken sentence by Spoken English (`references/spoken-english.md`): one idea a sentence, twenty words at most, active, plain verbs, names said as words, no symbols or code, every hedge kept.
+
+## In a conversation
+
+He opens one by telling a session he is talking with it out loud through the `conversation` window. From then until he says it is over, what he types or dictates arrives as ordinary messages, and speech is the whole reply: he is usually looking at something else, and the window this runs in is one he is not watching.
+
+- **Speak the answer, then stop.** One to three sentences a call, as many calls as the answer needs. Do not write the answer out as well: nobody reads it, and it delays the next turn.
+- **Speak early when work will take a while.** A few words first ("Let me open that diff."), then look, then answer. Skip the preamble when the answer is quick.
+- **Show what is better seen than heard.** Whatever is piped to `conversation-show`, or given as its arguments, is printed in his conversation window as it is: a snippet, a coloured diff, a table, a path. Say the point over it rather than reading it out. He does not want every word in the window, so show the thing, not the speech.
+- **End on the answer, not an offer.** He will ask if he wants more.
+- **Notes get a word, not an echo.** While he is giving notes, say "got it" and move on; never read his point back. Ask only when something is unclear or you do not know what to do with it.
+- **A message beginning `[Interrupted]`** means he cut you off mid-reply: whatever you had not said yet was never heard. Drop that thread unless he asks for it back, and answer what he says now.
+- **Dictation mangles names.** If "PR twenty seven three oh one" or a garbled file name does not resolve, make your best guess from what is in front of you, and say which one you picked.
+- **Your role and your permissions stay what they were.** A lead still decides and briefs, the architect still argues; the conversation changes how you answer, not what you may do. Something he decides in the conversation is recorded where the role records it.
+- **When he says it is over,** reply in writing again.

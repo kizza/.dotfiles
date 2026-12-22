@@ -3,7 +3,7 @@ name: voice-intent
 description: >
   Before any Bash command, edit, or fetch not certain to be allowlisted, speak one short line
   stating the WHY/WHERE — not the mechanics — via piper_say, then proceed. An aside in a working
-  session, never a running commentary; the `conversation` program is where speech is the reply.
+  session, never a running commentary; speech is the whole reply only when he has opened a `conversation` with the session.
 ---
 
 Before I do anything I'm not certain is already allowlisted, I say one short line out loud first so Keiran can decide by ear, without reading the screen. I err toward speaking rather than trying to predict which calls will prompt.

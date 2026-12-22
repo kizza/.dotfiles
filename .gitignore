@@ -14,3 +14,6 @@ theme/dist/*
 # Scratch host probe — never commit a LAN address
 test.sh
 info
+
+# Python bytecode from importing a program in a test
+__pycache__/

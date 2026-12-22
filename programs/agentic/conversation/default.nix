@@ -1,39 +1,35 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
-# `conversation`: a session where speech is the whole reply. Keiran dictates with VoiceInk on Right
-# Option and hears the agent through piper-server (programs/piper); the agent speaks for itself with
-# `piper_say`. See conversation.py for how the pieces fit, and the `speaking` skill for how it talks.
+# `conversation`: talk with a running Claude session out loud. Keiran dictates with VoiceInk on Right
+# Option, the words are typed into the session's tmux pane, and the session speaks for itself through
+# piper-server (programs/piper) with `piper_say`. See conversation.py for how the pieces fit, and the
+# `speaking` skill for how a session talks.
 
 let
   # Karabiner's shell has neither aerospace (self-installed to ~/.local/bin) nor the nix profile on PATH
   userPath = ''export PATH="$HOME/.local/bin:$HOME/.nix-profile/bin:$PATH"'';
 
-  # Found through the same map the harnesses use, so regrouping the skills cannot leave this behind.
-  speaking = (import ../skills.nix { inherit lib; }).speaking;
-
-  # The agent runs without skills, so the speaking skill travels inside its instructions: the skill
-  # body with its frontmatter stripped, then the wording rules it points at.
-  speakingBody = pkgs.runCommand "speaking.md" { } ''
-    sed '1{/^---$/!q;};1,/^---$/d' ${speaking}/SKILL.md > $out
-  '';
-
-  instructions = pkgs.concatText "conversation-instructions.md" [
-    ./instructions.md
-    speakingBody
-    "${speaking}/references/spoken-english.md"
-  ];
-
   conversation = pkgs.writeShellApplication {
     name = "conversation";
-    runtimeInputs = [ pkgs.uv ];
+    runtimeInputs = [ pkgs.uv pkgs.fzf pkgs.tmux ];
     text = ''
       ${userPath}
       exec uv run --no-project --python ${pkgs.python312}/bin/python3 \
         --with "prompt_toolkit==3.0.52" \
         python ${./conversation.py} \
-          --instructions ${instructions} \
           --piper-url http://127.0.0.1:5100 \
           "$@"
+    '';
+  };
+
+  # A session shows something in the conversation window while it speaks: arguments or stdin, printed as they
+  # are. Without a conversation running it shows nothing and says nothing.
+  conversation-show = pkgs.writeShellApplication {
+    name = "conversation-show";
+    text = ''
+      show="$HOME/.local/state/conversation/show"
+      [[ -p "$show" ]] || exit 0
+      if [[ $# -gt 0 ]]; then printf '%s\n' "$*" > "$show"; else cat > "$show"; fi
     '';
   };
 
@@ -61,5 +57,5 @@ let
   };
 in
 {
-  home.packages = [ conversation conversation-listen ];
+  home.packages = [ conversation conversation-show conversation-listen ];
 }

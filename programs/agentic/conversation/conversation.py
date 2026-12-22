@@ -1,19 +1,25 @@
-"""Talk something through with a Claude agent, out loud.
+"""Talk with a running Claude session, out loud.
 
-Type, or hold Right Option and dictate: Karabiner runs `conversation-listen`, which brings this window
-forward and signals us, so the dictation VoiceInk pastes here sends itself and focus goes back to where
-it came from. The agent speaks for itself through `piper_say`; pressing Right Option or Ctrl-C mid-reply
-silences it and interrupts its turn. Ctrl-D ends the conversation.
+Pick a session, or name one, and this window becomes its voice: type, or hold Right Option and dictate.
+`--about` says what it is about, a pull request or a question, so the session has it before the first word.
+Karabiner runs `conversation-listen`, which brings this window forward and signals us, so the dictation
+VoiceInk pastes here sends itself and focus goes back to where it came from. Each line is typed into the
+session's tmux pane as if at its prompt, and the session answers for itself through `piper_say`, as the
+`speaking` skill's conversation section says. Right Option or Ctrl-C mid-reply silences it and interrupts
+its turn. Ctrl-D ends the conversation and tells the session to write again.
 
-The agent is read-only, so what he decides should change goes somewhere a working session will find it:
-a remark in the worktree that holds the branch, and a message to the session working there.
+The session can show as well as say: whatever it pipes to `conversation-show` is printed in this window,
+colours and all, while the words go over the top. It is a FIFO rather than the pane's tty only so the text
+lands above the prompt instead of through it. The window shows what it is shown, never a transcript.
+
+The keys go into the pane because they are Keiran's own words, typed from another window. Sessions still
+message each other; nothing here is for one session to drive another.
 """
 
 import argparse
 import asyncio
 import json
 import os
-import re
 import signal
 import subprocess
 import sys
@@ -22,92 +28,125 @@ import urllib.request
 from pathlib import Path
 
 from prompt_toolkit import PromptSession, print_formatted_text
-from prompt_toolkit.formatted_text import FormattedText
+from prompt_toolkit.formatted_text import ANSI, FormattedText
 from prompt_toolkit.key_binding import KeyBindings
 from prompt_toolkit.keys import Keys
 from prompt_toolkit.patch_stdout import patch_stdout
 
 STATE_DIRECTORY = Path.home() / ".local/state/conversation"
+SESSIONS = Path.home() / ".claude/sessions"
 
-READ_ONLY_TOOLS = [
-    "Bash(piper_say *)",
-    "Bash(remarks add *)",  # What he says should change, left against the line for the engineer
-    "Bash(remarks list *)",
-    "Bash(remarks list)",
-    "Bash(git worktree list *)",
-    "Bash(git worktree list)",
-    "ListAgents",  # Which session works in that worktree, and where it sits
-    "SendMessage",
-    "Bash(gh pr view *)",
-    "Bash(gh pr diff *)",
-    "Bash(gh pr checks *)",
-    "Bash(gh pr list *)",
-    "Bash(git log *)",
-    "Bash(git show *)",
-    "Bash(git diff *)",
-    "Bash(git blame *)",
-    "Read",
-    "Grep",
-    "Glob",
-]
-
-WORKING_DIRECTORIES = [Path.home() / "Code"]  # Where worktrees live, so a remark can be left in the one for the branch
+OPENING = (
+    "Keiran is talking with you out loud through the conversation window. Load the speaking skill and reply as "
+    "its conversation section says: speak the answer with piper_say, pipe anything better seen than heard to "
+    "conversation-show, then stop, until he says the conversation is over."
+)
+SHOW = STATE_DIRECTORY / "show"  # A FIFO: whatever a session writes to it is printed here
+CLOSING = "The conversation is over. Reply in writing again."
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--instructions", type=Path, required=True)
     parser.add_argument("--piper-url", required=True)
-    parser.add_argument("--model", default=os.environ.get("CONVERSATION_MODEL", "sonnet"))
-    parser.add_argument("topic", nargs="*", help="What you're looking at, said as the first message")
+    parser.add_argument("--about", help="What the conversation is about, said first: a pull request, a branch, a question")
+    parser.add_argument("session", nargs="*", help="The session's name, as ListAgents shows it; none lists them")
     arguments = parser.parse_args()
 
-    asyncio.run(Conversation(arguments).run())
+    session = choose(" ".join(arguments.session))
+    if session is None:
+        return
+    asyncio.run(Conversation(session, arguments.piper_url, arguments.about).run())
+
+
+def choose(name: str) -> dict | None:
+    """The live session matched by name, or picked from a list of those a key can reach."""
+    candidates = sessions()
+    if not candidates:
+        say("error", "No session is sitting in a tmux pane.")
+        return None
+
+    matched = [session for session in candidates if session["name"].casefold() == name.casefold()]
+    if name and len(matched) == 1:
+        return matched[0]
+    if name:
+        say("conversation", f"No one session is called {name!r}; pick one.")
+
+    rows = [f"{session['name']}\t{session['status']}\t{short(session['cwd'])}" for session in candidates]
+    picked = subprocess.run(
+        ["fzf", "--delimiter", "\t", "--with-nth", "1,2,3", "--tabstop", "4", "--prompt", "talk with › ", "--height", "40%", "--reverse"],
+        input="\n".join(rows), capture_output=True, text=True,
+    ).stdout.strip()
+    if not picked:
+        return None
+    return next(session for session in candidates if session["name"] == picked.split("\t")[0])
+
+
+def sessions() -> list[dict]:
+    """Live interactive sessions in a tmux pane, the team's roles first."""
+    found = []
+    for file in SESSIONS.glob("*.json"):
+        session = json.loads(file.read_text())
+        if session.get("kind") != "interactive" or not session.get("tmux") or not alive(session["pid"]):
+            continue
+        found.append({"file": file, "name": session["name"], "status": session.get("status", "?"), "cwd": session["cwd"], "pane": session["tmux"].rsplit(".", 1)[-1]})
+    return sorted(found, key=lambda session: (not is_role(session["name"]), session["name"].casefold()))
+
+
+def is_role(name: str) -> bool:
+    lowered = name.casefold()
+    return lowered in ("manager", "architect") or "lead" in lowered
+
+
+def alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
+def short(path: str) -> str:
+    return path.replace(str(Path.home()), "~")
 
 
 class Conversation:
-    def __init__(self, arguments: argparse.Namespace) -> None:
-        self.arguments = arguments
-        self.agent: asyncio.subprocess.Process
+    def __init__(self, session: dict, piper_url: str, about: str | None) -> None:
+        self.session = session
+        self.piper_url = piper_url
+        self.about = about
         self.listening = False  # Right Option was pressed, so the dictation pasted next sends itself
-        self.turn_in_flight = False
         self.interrupted = False
 
     async def run(self) -> None:
-        self.agent = await self.start_agent()
         self.claim_push_to_talk()
-        asyncio.get_running_loop().add_signal_handler(signal.SIGUSR1, self.listen)
-        asyncio.create_task(self.relay_agent())
+        loop = asyncio.get_running_loop()
+        loop.add_signal_handler(signal.SIGUSR1, self.listen)
+        self.open_show(loop)
 
-        say("conversation", "Type, or hold Right Option to talk. Ctrl-C interrupts, Ctrl-D ends.")
-        if self.arguments.topic:
-            self.send(" ".join(self.arguments.topic))
+        say("conversation", f"Talking with {self.session['name']} in {short(self.session['cwd'])}. Type, or hold Right Option to talk. Ctrl-C interrupts, Ctrl-D ends.")
+        self.type_into_pane(OPENING if not self.about else f"{OPENING} It is about: {self.about}")
 
         await self.converse()
 
-        self.release_push_to_talk()
         self.stop_speaking()
-        self.agent.terminate()
+        self.type_into_pane(CLOSING)
+        self.release_push_to_talk()
 
-    async def start_agent(self) -> asyncio.subprocess.Process:
-        STATE_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    def open_show(self, loop: asyncio.AbstractEventLoop) -> None:
+        SHOW.unlink(missing_ok=True)
+        os.mkfifo(SHOW)
+        # Read and write ends both ours, so the FIFO never sees end-of-file between one show and the next
+        self.show_reader = os.fdopen(os.open(SHOW, os.O_RDONLY | os.O_NONBLOCK), "rb")
+        self.show_writer = os.open(SHOW, os.O_WRONLY)
+        loop.add_reader(self.show_reader.fileno(), self.show)
 
-        return await asyncio.create_subprocess_exec(
-            "claude", "-p",
-            "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
-            "--model", self.arguments.model, "--effort", "low",
-            "--system-prompt", self.arguments.instructions.read_text(),
-            # Without the user's settings, MCP servers and memory a session starts in ~1.5s, not ~6s
-            "--setting-sources", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers": {}}',
-            "--tools", "Bash,Read,Grep,Glob,ListAgents,SendMessage", "--allowedTools", *READ_ONLY_TOOLS,
-            "--add-dir", *map(str, WORKING_DIRECTORIES),
-            stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=open(STATE_DIRECTORY / "agent.log", "w"),
-            limit=16 * 1024 * 1024,  # A tool result arrives as one line, and a diff can be large
-        )
+    def show(self) -> None:
+        text = self.show_reader.read()
+        if text:
+            print_formatted_text(ANSI("\n" + text.decode(errors="replace").rstrip()))
 
     def claim_push_to_talk(self) -> None:
+        STATE_DIRECTORY.mkdir(parents=True, exist_ok=True)
         (STATE_DIRECTORY / "pid").write_text(str(os.getpid()))
         (STATE_DIRECTORY / "window").write_text(aerospace("list-windows", "--focused", "--format", "%{window-id}"))
 
@@ -117,43 +156,35 @@ class Conversation:
 
     def interrupt(self) -> None:
         was_speaking = self.stop_speaking()
-        if self.turn_in_flight:
-            request_id = f"interrupt-{time.monotonic_ns()}"
-            self.write_to_agent({"type": "control_request", "request_id": request_id, "request": {"subtype": "interrupt"}})
-        self.interrupted = was_speaking or self.turn_in_flight
+        busy = self.busy()
+        if busy:
+            tmux("send-keys", "-t", self.session["pane"], "Escape")  # Interrupts the turn; sent only mid-turn, since idle it would clear the prompt
+        self.interrupted = was_speaking or busy
+
+    def busy(self) -> bool:
+        try:
+            return json.loads(self.session["file"].read_text()).get("status") == "busy"
+        except (OSError, ValueError):
+            return False
 
     def stop_speaking(self) -> bool:
         try:
-            request = urllib.request.Request(f"{self.arguments.piper_url}/stop", method="POST")
+            request = urllib.request.Request(f"{self.piper_url}/stop", method="POST")
             with urllib.request.urlopen(request, timeout=0.5) as response:
                 return response.read() == b"speaking"
         except OSError:
             return False
 
-    def write_to_agent(self, message: dict) -> None:
-        self.agent.stdin.write((json.dumps(message) + "\n").encode())
-
-    async def relay_agent(self) -> None:
-        async for line in self.agent.stdout:
-            event = json.loads(line)
-
-            if event["type"] == "assistant":
-                for block in event["message"]["content"]:
-                    show(block)
-            elif event["type"] == "result":
-                self.turn_in_flight = False
-                if event.get("is_error") and event.get("result"):
-                    say("error", event["result"])
-
-        say("conversation", f"The agent has stopped; see {STATE_DIRECTORY / 'agent.log'}.")
-
     def send(self, text: str) -> None:
         if self.interrupted:
             text = f"[Interrupted] {text}"
             self.interrupted = False
+        self.type_into_pane(text)
 
-        self.write_to_agent({"type": "user", "message": {"role": "user", "content": text}})
-        self.turn_in_flight = True
+    def type_into_pane(self, text: str) -> None:
+        # One line: a newline at the session's prompt would send half a thought
+        tmux("send-keys", "-t", self.session["pane"], "-l", " ".join(text.split()))
+        tmux("send-keys", "-t", self.session["pane"], "Enter")
 
     async def converse(self) -> None:
         session = PromptSession(key_bindings=self.key_bindings())
@@ -186,36 +217,11 @@ class Conversation:
         return bindings
 
     def release_push_to_talk(self) -> None:
-        for name in ("pid", "window", "return-to"):
+        for name in ("pid", "window", "return-to", "show"):
             (STATE_DIRECTORY / name).unlink(missing_ok=True)
 
 
-def show(block: dict) -> None:
-    if block["type"] == "text":
-        return say("aside", block["text"])
-    if block["type"] != "tool_use":
-        return
-
-    command = block["input"].get("command")
-    if not command:
-        return say("looking", f"{block['name']} {json.dumps(block['input'])}")
-
-    # It chains speech with lookups (`piper_say "..."; gh pr view ...`), so pick the spoken parts out
-    for _quote, spoken in SPOKEN.findall(command):
-        say("claude", spoken)
-
-    looking = SPOKEN.sub("", command).strip(" ;&\n")
-    if looking:
-        say("looking", looking)
-
-
-SPOKEN = re.compile(r"""piper_say\s+(["'])(.*?)\1""", re.DOTALL)
-
-
 STYLES = {
-    "claude": ("ansicyan", "claude › "),
-    "aside": ("ansibrightblack", "  "),
-    "looking": ("ansibrightblack", "  ⋯ "),
     "error": ("ansired", "error › "),
     "conversation": ("ansibrightblack", ""),
 }
@@ -237,6 +243,10 @@ def return_focus() -> None:
 
 def aerospace(*arguments: str) -> str:
     return subprocess.run(["aerospace", *arguments], capture_output=True, text=True).stdout.strip()
+
+
+def tmux(*arguments: str) -> None:
+    subprocess.run(["tmux", *arguments], check=False)
 
 
 if __name__ == "__main__":
