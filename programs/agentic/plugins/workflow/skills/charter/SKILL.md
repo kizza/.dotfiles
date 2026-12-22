@@ -124,11 +124,11 @@ Every session re-derives from these, so losing one loses nothing, and a fresh st
 | Review findings | remarks in the worktree | reviewer, and the human |
 | Corrections that outlive a branch | the remarks archive and `retro.md` | the remarks tooling, retro |
 
-**One agent writer per note**, which also suits the vault's sync. `Links` and `Direction` are the human's everywhere. Nothing lists the epics: a reference branch is found by its annotation, and its lead by the session named `lead-<slug>`, the slug being the worktree's directory name.
+**One agent writer per note**, which also suits the vault's sync. `Links` and `Direction` are the human's everywhere. Nothing lists the epics: a reference branch is found by its annotation, and its lead by place: the session sitting in that worktree, whatever it is called. `lead-<slug>` is the name it starts with, the slug being the worktree's directory name.
 
 ## How roles talk
 
-- **Sessions message sessions.** The manager, each engineer, each lead and the architect are named sessions. That is the only channel between them — never keys sent into a pane.
+- **Sessions message sessions.** The manager, each engineer, each lead and the architect are named sessions. That is the only channel between them — never keys sent into a pane. A session is found by place where it has one, the worktree it sits in, since names get changed; the manager and the architect have none, so they are found by name, matched without regard to case.
 - **Subagents return.** Product, the reviewer, the release reader and a builder hand back one result. A builder with a question its brief does not answer returns the question.
 - **Every subagent is started at the model tier its role states, passed explicitly when it is started**, never left to inherit from the session that starts it (judgement for a release reader, craft for a builder or a reviewer, errand for one mechanical step).
 - **A worktree is made through the `worktrees` skill**, whoever makes it, branched from the base its brief gives.

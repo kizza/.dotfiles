@@ -43,7 +43,7 @@ This session is the only agent that writes its epic's `Open questions`, `Working
 The charter's _Who decides_ table says whose a decision is. In practice:
 
 - **Easy to undo**: decide, record it, carry on.
-- **Hard to undo**: message the `architect` session with the decision, the options and your recommendation. One round of reply. Agreed, record it with `architect: agreed`. Not agreed, record the question with both positions, `needs: human`.
+- **Hard to undo**: message the `architect` session, found by that name in any case, with the decision, the options and your recommendation. One round of reply. Agreed, record it with `architect: agreed`. Not agreed, record the question with both positions, `needs: human`.
 - **Outside `Direction`, against it, or permanent once shipped**: record the question with your recommendation, `needs: human`.
 
 A question waiting on the human does not stop the epic. Build on the recommendation, and keep back only the releases that depend on it.

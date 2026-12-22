@@ -37,7 +37,7 @@ Written and kept true by the epic's lead. It is how an epic is found: nothing el
 ```
 
 - **The `epic` link is what makes a worktree a reference branch.** It points at the effort note, so every reader of the annotation knows where the epic's understanding is. A reference branch has no pull request of its own to be recognised by.
-- **The epic's slug is the worktree's directory name**, and its lead is the session named `lead-<slug>`.
+- **The epic's slug is the worktree's directory name**, and its lead is the session sitting in the worktree, started as `lead-<slug>`.
 - **One `release` link per release that is pushed or open.** A pushed release is linked by its branch on GitHub (`…/tree/<branch>`); when the human has a pull request opened, the link becomes the pull request's. The link goes when the release merges or is abandoned.
 - **No `progress`.** A reference branch has no stage.
 

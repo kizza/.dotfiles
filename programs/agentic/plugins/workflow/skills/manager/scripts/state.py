@@ -312,7 +312,8 @@ def review_windows() -> list[dict]:
 def epics(session_list: list[dict], worktree_list: list[dict], previous: list[dict]) -> list[dict]:
     """Each reference branch, found by the `epic` link its lead keeps on the worktree's annotation. Nothing else lists
     the epics, so one whose worktree or annotation has gone is simply not here."""
-    running = {session["name"] for session in session_list}
+    # A lead is whatever session sits in the reference worktree: its name is a label, and labels get renamed
+    leads = {session["cwd"]: session["name"] for session in session_list}
     branches = {worktree["path"]: worktree["branch"] for worktree in worktree_list}
     before = {epic["slug"]: epic for epic in previous}
     found = []
@@ -328,7 +329,7 @@ def epics(session_list: list[dict], worktree_list: list[dict], previous: list[di
             "worktree": worktree,
             "headline": annotation.get("headline"),
             "note": next((link["url"] for link in links if link["label"] == "epic"), None),
-            "lead": f"lead-{slug}" in running,  # idle or busy is the session's own entry
+            "lead": leads.get(worktree),  # its name as ListAgents shows it, or null; idle or busy is the session's own entry
             "ci": reference_ci(branches.get(worktree), before.get(slug)),
             "releases": sorted(link["url"] for link in links if link["label"] in RELEASE_LABELS),
         })
@@ -459,7 +460,8 @@ def notify(lines: list[str]) -> None:
 
 
 def wake(lines: list[str]) -> None:
-    if not manager_running():
+    name = manager_session()
+    if not name:
         log(f"no session named {MANAGER!r} to wake")
         return
 
@@ -467,7 +469,7 @@ def wake(lines: list[str]) -> None:
         f"Workflow watcher: {len(lines)} change(s) since your last standup. "
         f"Read {LAST_CHANGE_FILE} for what moved and {STATE_FILE} for the world as it stands, then run your standup."
     )
-    prompt = f"Use SendMessage to send the session named {MANAGER!r} exactly this message, then stop:\n\n{message}"
+    prompt = f"Use SendMessage to send the session named {name!r} exactly this message, then stop:\n\n{message}"
     try:
         run(
             "claude", "-p", prompt, *model_flags("errand"),
@@ -478,15 +480,17 @@ def wake(lines: list[str]) -> None:
     except SourceFailed as failure:
         log(f"wake failed: {failure}")
         return
-    log(f"woke {MANAGER!r}")
+    log(f"woke {name!r}")
 
 
-def manager_running() -> bool:
+def manager_session() -> str | None:
+    """The manager's name as the session spells it, matched whatever its case."""
     for file in CLAUDE_SESSIONS.glob("*.json"):
         session = json.loads(file.read_text())
-        if session.get("name") == MANAGER and session.get("kind") == "interactive" and alive(session["pid"]):
-            return True
-    return False
+        name = session.get("name") or ""
+        if name.casefold() == MANAGER.casefold() and session.get("kind") == "interactive" and alive(session["pid"]):
+            return name
+    return None
 
 
 def model_flags(tier: str) -> list[str]:

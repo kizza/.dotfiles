@@ -34,7 +34,7 @@ Once up, run one standup, then wait. There is no loop: the **`workflow-state`** 
 **1. Read the world.** The watcher has already gathered it. Nothing here is remembered from last tick:
 
 - `~/.config/workflow/last-change.md` — what moved since the last tick, one line each
-- `~/.config/workflow/state.json` — the world as it stands: `pull_requests` (theirs, last 30 days, with review and comment counts and CI), `review_requests` (by name, not through a team), `reviews` (every `pr-<number>` review worktree, with the pull request's state and their own latest review, until it is cleared), `cards` (assigned to them, not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations` (stage per worktree), `remarks` (count per worktree), `review_windows`, `epics` (each reference branch found by its annotation: slug, worktree, effort note, whether its lead's session is running, and the CI of the reference branch's last pushed commit; `sessions` says whether the lead is idle or busy), `pushed_releases` (each release an epic has pushed that has no pull request yet, with its CI, which reads `missing` after thirty minutes with no result)
+- `~/.config/workflow/state.json` — the world as it stands: `pull_requests` (theirs, last 30 days, with review and comment counts and CI), `review_requests` (by name, not through a team), `reviews` (every `pr-<number>` review worktree, with the pull request's state and their own latest review, until it is cleared), `cards` (assigned to them, not done), `worktrees`, `sessions` (the ones sitting in a worktree, with idle or busy), `annotations` (stage per worktree), `remarks` (count per worktree), `review_windows`, `epics` (each reference branch found by its annotation: slug, worktree, effort note, the name of the lead's session, which is whatever session sits in the worktree, or null when none does, and the CI of the reference branch's last pushed commit; `sessions` says whether the lead is idle or busy), `pushed_releases` (each release an epic has pushed that has no pull request yet, with its CI, which reads `missing` after thirty minutes with no result)
 
 Read the comments themselves only for a pull request the change mentions, with `gh pr view $N --json reviews,comments` and `gh api repos/{owner}/{repo}/pulls/$N/comments`. What a session said when it went idle is in its message to you, not in the file. Cards behind a brief: the tracker's skill (`basecamp` here).
 
@@ -65,7 +65,7 @@ Two reviewer passes at most. The second is the bound, not the target: a clean fi
 
 Feedback on a pull request is handled whether or not this workflow opened the branch. The session to hand it to is whichever one sits in the branch's worktree: `git worktree list` gives the path, paddck's `~/.config/paddck/claude-sessions.json` gives the pane whose `workingDirectory` that is, and `ListAgents` gives the session on that pane. A pull request an epic's annotation links as a `release` has no worktree of its own, and goes to that epic's lead. No session there: it goes to the human as _needs you_; the manager does not start one. New feedback is what the last board did not count — the _in PR_ line records the number seen.
 
-**4. Pass on what belongs to an epic.** `epics` in the state lists each one. Everything about a reference branch or its releases goes to its lead, the session named `lead-<slug>`, verbatim and without a view of its own:
+**4. Pass on what belongs to an epic.** `epics` in the state lists each one. Everything about a reference branch or its releases goes to its lead, the session sitting in its worktree, named in `epics` as `lead`, verbatim and without a view of its own:
 
 | Seen | Do |
 | --- | --- |
@@ -78,7 +78,7 @@ Feedback on a pull request is handled whether or not this workflow opened the br
 | a release's PR merged | `SendMessage` the lead: _merged_. Start the **session retro** in the background over the lead's sessions since the release before, as its reference says |
 | the lead reported — a task landed, the reference branch or a release pushed, branches moved, a review's passes or that it is clean | note it on the board. Nothing to do but the row above: it is a report, never a request |
 | the lead reported a question that needs the human | it goes under _needs you_, with the lead's recommendation |
-| something arrived for an epic and no `lead-<slug>` session is running | _needs you_: unable to find the lead for it. The human starts leads; the manager does not |
+| something arrived for an epic and no session sits in its worktree | _needs you_: unable to find the lead for it. The human starts leads; the manager does not |
 
 The manager never starts a lead or a builder, never reviews a task, and never relays between a lead and the architect: those sessions message each other.
 
