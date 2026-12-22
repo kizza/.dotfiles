@@ -122,6 +122,7 @@
             # ./programs/agent-safehouse.nix
             # ./programs/beads.nix
             ./programs/herdr
+            ./programs/rex
             ./programs/jankyborders.nix
             ./programs/morning-task.nix
             ./programs/sketchybar
