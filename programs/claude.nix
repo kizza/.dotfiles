@@ -1,6 +1,25 @@
 { config, edgePkgs, lib, ... }:
 
 let
+  # The channel nixpkgs-edge follows lags upstream by days. While it does, this takes the release from
+  # Anthropic directly; the rest of edgePkgs stays put. Remove it once the channel prints the version:
+  #
+  #     nix eval --raw "github:nixos/nixpkgs/nixpkgs-unstable#claude-code.version"
+  #
+  # To move it on, the two values come from upstream's own manifest:
+  #
+  #     curl -fsSL https://downloads.claude.ai/claude-code-releases/<version>/manifest.zst.json \
+  #       | jq '.platforms."darwin-arm64" | {binary, checksum}'
+  claudePackage = edgePkgs.claude-code.override {
+    manifest = {
+      version = "2.1.354";
+      platforms.darwin-arm64 = {
+        binary = "claude.zst";
+        checksum = "a1b0784bb7e33f44664f9d5017838ccd266b2d63264b9087eb4b24e790a58ec0";
+      };
+    };
+  };
+
   # Which sender tells paddck what a session is doing: the settings hooks below, or the `paddck-state`
   # mod under `agentic/mods`. Never both, or the pane row flickers between two writers. Set by hand,
   # because whether a mod loads is also a rollout switch Anthropic serves per process: on 2.1.287 it
@@ -55,7 +74,7 @@ in
 
   programs.claude-code = {
     enable = true;
-    package = edgePkgs.claude-code;
+    package = claudePackage;
     skills = import ./agentic/skills.nix { inherit lib; }; # flattened from the grouped directory
 
     # One AGENTS.md serves every harness; this module writes it as ~/.claude/CLAUDE.md
