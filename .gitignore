@@ -17,3 +17,6 @@ info
 
 # Python bytecode from importing a program in a test
 __pycache__/
+
+# Piper models are fetched by hash in programs/piper/default.nix, never committed
+programs/piper/voices/*.onnx

@@ -12,7 +12,7 @@ alias crystalball="bundle exec crystalball"
 alias piper='$(python3 -m site --user-base)/bin/piper'
 piper-say() {
   printf '%s' "$*" | \
-    piper --model ~/.config/piper/voices/alba-medium.onnx --output-raw | \
+    piper --model ~/.config/piper/voices/irish.onnx --output-raw | \
     ffplay -autoexit -nodisp -loglevel quiet \
       -f s16le \
       -ar 22050 \

@@ -1,7 +1,9 @@
 """Speak text posted to it, one utterance at a time, with the voice already loaded.
 
-POST / with the text as the body; `?voice=<name>` picks another voice from the voices directory. It
-answers 202 straight away and speaks in the background, so callers never wait on the audio.
+POST / with the text as the body; `?voice=<name>` picks another voice from the voices directory,
+`?speed=<factor>` says it faster (above 1) or slower (below 1), and `?speaker=<name or index>` picks
+a speaker of a multi-speaker voice. It answers 202 straight away and speaks in the background, so
+callers never wait on the audio.
 
 POST /stop silences it: the current utterance is cut off and anything queued is dropped. It answers
 `speaking` or `idle`, for what it was doing when the stop arrived.
@@ -16,7 +18,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import sounddevice
-from piper import PiperVoice
+from piper import PiperVoice, SynthesisConfig
 
 IDLE_SECONDS_BEFORE_RELEASING_AUDIO = 10  # Reopening costs ~0.1s; holding it keeps the device awake
 FRAMES_PER_WRITE = 2048  # ~0.1s of audio, so a stop lands within that
@@ -63,13 +65,13 @@ class Speaker:
     """Plays queued utterances in turn; a stop bumps the generation, which everything older gives way to."""
 
     def __init__(self) -> None:
-        self.utterances: "queue.Queue[tuple[int, PiperVoice, str]]" = queue.Queue()
+        self.utterances: "queue.Queue[tuple[int, PiperVoice, SynthesisConfig, str]]" = queue.Queue()
         self.generation = 0
         self.speaking = False
         self.stream = None
 
-    def say(self, voice: PiperVoice, text: str) -> None:
-        self.utterances.put((self.generation, voice, text))
+    def say(self, voice: PiperVoice, synthesis: SynthesisConfig, text: str) -> None:
+        self.utterances.put((self.generation, voice, synthesis, text))
 
     def stop(self) -> bool:
         was_speaking = self.speaking or not self.utterances.empty()
@@ -79,7 +81,7 @@ class Speaker:
     def speak_forever(self) -> None:
         while True:
             try:
-                generation, voice, text = self.utterances.get(timeout=IDLE_SECONDS_BEFORE_RELEASING_AUDIO)
+                generation, voice, synthesis, text = self.utterances.get(timeout=IDLE_SECONDS_BEFORE_RELEASING_AUDIO)
             except queue.Empty:
                 self.release()
                 continue
@@ -89,17 +91,17 @@ class Speaker:
 
             self.speaking = True
             try:
-                self.speak(generation, voice, text)
+                self.speak(generation, voice, synthesis, text)
             except Exception:
                 _LOGGER.exception("Couldn't speak %r", text)
                 self.release()
             finally:
                 self.speaking = False
 
-    def speak(self, generation: int, voice: PiperVoice, text: str) -> None:
+    def speak(self, generation: int, voice: PiperVoice, synthesis: SynthesisConfig, text: str) -> None:
         stream = self.stream_for(voice.config.sample_rate)
 
-        for chunk in voice.synthesize(text):  # One chunk per sentence, so long text starts speaking early
+        for chunk in voice.synthesize(text, synthesis):  # One chunk per sentence, so long text starts speaking early
             audio = chunk.audio_float_array.reshape(-1, 1)
             for start in range(0, len(audio), FRAMES_PER_WRITE):
                 if generation != self.generation:
@@ -131,7 +133,8 @@ def handler_for(voices: Voices, speaker: Speaker):
                 return self.respond(200, "speaking" if speaker.stop() else "idle")
 
             text = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode().strip()
-            voice_name = parse_qs(url.query).get("voice", [voices.default_name])[0]
+            query = parse_qs(url.query)
+            voice_name = query.get("voice", [voices.default_name])[0]
 
             if not text:
                 return self.respond(400, "No text to speak")
@@ -141,7 +144,12 @@ def handler_for(voices: Voices, speaker: Speaker):
             except Exception as error:
                 return self.respond(404, f"No voice {voice_name}: {error}")
 
-            speaker.say(voice, text)
+            try:
+                synthesis = synthesis_from(voice, query)
+            except ValueError as error:
+                return self.respond(400, f"Bad speed or speaker: {error}")
+
+            speaker.say(voice, synthesis, text)
             self.respond(202, "")
 
         def respond(self, status: int, message: str) -> None:
@@ -153,6 +161,27 @@ def handler_for(voices: Voices, speaker: Speaker):
             pass  # One line per utterance is noise; failures are logged where they happen
 
     return Handler
+
+
+def synthesis_from(voice: PiperVoice, query: dict) -> SynthesisConfig:
+    speed = float(query.get("speed", ["1"])[0])
+    speaker = query.get("speaker", [None])[0]
+    if speed <= 0:
+        raise ValueError(f"speed must be above zero, not {speed}")
+    return SynthesisConfig(
+        length_scale=voice.config.length_scale / speed,  # Piper scales phoneme length, so twice the speed is half of it
+        speaker_id=speaker_id_of(voice, speaker) if speaker is not None else None,
+    )
+
+
+def speaker_id_of(voice: PiperVoice, speaker: str) -> int:
+    """A speaker by the name its voice gives it, or by index."""
+    names = voice.config.speaker_id_map
+    if speaker in names:
+        return names[speaker]
+    if speaker.isdigit() and int(speaker) < voice.config.num_speakers:
+        return int(speaker)
+    raise ValueError(f"no speaker {speaker}; this voice has {', '.join(names) or voice.config.num_speakers}")
 
 
 if __name__ == "__main__":

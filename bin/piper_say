@@ -6,31 +6,35 @@ if in_a_meeting; then
   exit 0
 fi
 
-VOICE="${PIPER_VOICE:-$HOME/.config/piper/voices/alba-medium.onnx}"
+VOICES_DIRECTORY="$HOME/.config/piper/voices"
+VOICE="${PIPER_VOICE:-irish}" # A name in the voices directory, or a path to an .onnx
+SPEED=1 # Above 1 is quicker, below 1 slower; 0.8 to 1.3 is the useful range
+SPEAKER="" # A speaker name or index, for a multi-speaker voice
 PIPER_URL="${PIPER_URL:-http://127.0.0.1:5100}" # The launchd piper-server, from programs/piper
 PIPER_AGENT="${PIPER_AGENT:-org.nix-community.home.piper-server}" # Its launchd label, so it can be booted
 PLAY_CMD="ffplay -autoexit -nodisp -loglevel quiet -f s16le -ar 22050 -ch_layout mono -"
 
 usage() {
-  cat <<EOF
+  cat <<USAGE
 Usage: $(basename "$0") [options] [text...]
 
 Read text aloud using Piper TTS.
 
 Options:
-  -v, --voice PATH   ONNX voice file (default: \$PIPER_VOICE or alba-medium)
-  -l, --voices       List available voices
-  -h, --help         Show this help
+  -v, --voice NAME     A voice from the voices directory, or a path to an .onnx (default: \$PIPER_VOICE or irish)
+  -s, --speed FACTOR   Quicker above 1, slower below (default: 1)
+      --speaker NAME   A speaker of a multi-speaker voice, by name or index (fortune: normal, joy, storytelling, angry, sad, suprised, interrogative)
+  -l, --voices         List available voices
+  -h, --help           Show this help
 
 If no text is given, reads from stdin.
-EOF
+USAGE
   exit 0
 }
 
-list_models() {
-  local voices="${HOME}/.config/piper/voices"
-  if [[ -d "$voices" ]]; then
-    ls "$voices"/*.onnx 2>/dev/null | sed 's|.*/||; s|\.onnx$||' || true
+list_voices() {
+  if [[ -d "$VOICES_DIRECTORY" ]]; then
+    ls "$VOICES_DIRECTORY"/*.onnx 2>/dev/null | sed 's|.*/||; s|\.onnx$||' || true
   fi
   exit 0
 }
@@ -38,21 +42,39 @@ list_models() {
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help) usage ;;
-    -l|--voices) list_models ;;
+    -l|--voices) list_voices ;;
     -v|--voice) VOICE="$2"; shift 2 ;;
+    -s|--speed) SPEED="$2"; shift 2 ;;
+    --speaker) SPEAKER="$2"; shift 2 ;;
     --) shift; break ;;
     -*) echo "Unknown option: $1" >&2; usage; exit 1 ;;
     *) break ;;
   esac
 done
 
-if [[ ! -f "$VOICE" ]]; then
-  echo "Voice not found: $VOICE" >&2
+# A name becomes its file; a path is used as given
+VOICE_FILE="$VOICE"
+[[ -f "$VOICE_FILE" ]] || VOICE_FILE="$VOICES_DIRECTORY/$VOICE.onnx"
+
+if [[ ! -f "$VOICE_FILE" ]]; then
+  echo "Voice not found: $VOICE (one of: $(ls "$VOICES_DIRECTORY"/*.onnx 2>/dev/null | sed 's|.*/||; s|\.onnx$||' | tr '\n' ' '))" >&2
   exit 1
 fi
 
 speak_through_server() {
-  printf '%s' "$text" | curl -sf --connect-timeout 0.2 --url-query "voice=$(basename "$VOICE" .onnx)" --data-binary @- "$PIPER_URL" >/dev/null
+  local response status
+  response=$(printf '%s' "$text" | curl -s --connect-timeout 0.2 -w '\n%{http_code}' \
+    --url-query "voice=$(basename "$VOICE_FILE" .onnx)" \
+    --url-query "speed=$SPEED" \
+    ${SPEAKER:+--url-query "speaker=$SPEAKER"} \
+    --data-binary @- "$PIPER_URL") || return 1
+  status="${response##*$'\n'}"
+
+  case "$status" in
+    202) return 0 ;;
+    4*) echo "${response%$'\n'*}" >&2; exit 1 ;; # The server answered: the voice, speed or speaker is wrong
+    *) return 1 ;;
+  esac
 }
 
 boot_server() {
@@ -76,7 +98,17 @@ speak_through_cli() {
     exit 1
   fi
 
-  "$PIPER_BIN" --model "$VOICE" --output-raw | $PLAY_CMD
+  "$PIPER_BIN" --model "$VOICE_FILE" --length-scale "$(awk "BEGIN { print 1 / $SPEED }")" \
+    ${SPEAKER:+--speaker "$(speaker_index)"} --output-raw | $PLAY_CMD
+}
+
+speaker_index() {
+  # The voice's config names its speakers; the piper command only takes the index
+  python3 -c '
+import json, sys
+names = json.load(open(sys.argv[1])).get("speaker_id_map", {})
+print(names.get(sys.argv[2], sys.argv[2]))
+' "$VOICE_FILE.json" "$SPEAKER"
 }
 
 if [[ $# -gt 0 ]]; then
@@ -86,7 +118,7 @@ else
 fi
 
 # The server speaks in the background and returns at once; the CLI blocks, loading the voice every line.
-speak_through_server 2>/dev/null && exit 0
-boot_server && speak_through_server 2>/dev/null && exit 0
+speak_through_server && exit 0
+boot_server && speak_through_server && exit 0
 
 printf '%s' "$text" | speak_through_cli
