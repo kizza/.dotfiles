@@ -8,6 +8,10 @@ if [ -n "$PS1" ] && [[ -t 1 ]]; then
   BASE16_SHELL="$HOME/.config/tinted-theming/tinted-shell/"
   BASE16_SHELL_ENABLE_VARS="true"
 
+  # Rex fills a pane opaquely with any background a program sets, over its own window transparency, so
+  # under Rex leave the background to its theme and set only the palette and foreground
+  [ "$TERM_PROGRAM" = "rex" ] && BASE16_SHELL_SET_BACKGROUND=false
+
   if [ -s "$BASE16_SHELL/profile_helper.sh" ]; then
     source "$BASE16_SHELL/profile_helper.sh"
 
