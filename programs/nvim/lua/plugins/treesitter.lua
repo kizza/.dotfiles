@@ -9,6 +9,13 @@ return {
     config = function()
       local ts = require("nvim-treesitter")
 
+      -- Parsers are built by the tree-sitter CLI with `cc`, which in a nix shell is the nix clang wrapper and
+      -- links libintl from a store path the next garbage collection removes. Apple's clang links only the system.
+      local apple_clang = "/Library/Developer/CommandLineTools/usr/bin/cc"
+      if vim.uv.fs_stat(apple_clang) then
+        vim.env.CC = apple_clang
+      end
+
       ts.install({
         "bash",
         "c",
