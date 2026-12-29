@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 #
-# Announces the end of a turn — spoken, and on screen. Named after the session when Keiran has
-# named it (`/rename`), else after the branch rather than the agent, because with several worktree
-# agents running at once "claude done" says nothing about which one finished: `Auto attachments`
-# speaks as "Auto attachments done", and an unnamed session on `billing/duplicate-invoice-lines` as
+# Puts the end of a turn on screen, as a notification named after the session when Keiran has named
+# it (`/rename`), else after the branch rather than the agent, because with several worktree agents
+# running at once "claude done" says nothing about which one finished: `Auto attachments` shows as
+# "Auto attachments done", and an unnamed session on `billing/duplicate-invoice-lines` as
 # "duplicate-invoice-lines done". Falls back to the directory name when detached or outside a
 # repository.
 #
+# Nothing is spoken here. The session says when its work is done, as the `voice-intent` skill's last
+# beat, in whatever voice it has been given; a hook cannot tell a finished piece of work from a reply
+# in a conversation, and spoke over every answer there in the default voice. The notification is the
+# can't-miss fallback behind that line.
+#
 # A turn ending is not the work ending. An agent that spawned subagents in the background sends
 # Stop the moment its own last word is out, with the subagents still grinding — so the payload is
-# read first and nothing is said while any of them is still running.
+# read first and nothing is shown while any of them is still running.
 #
 # Which means a batch that finishes long after the turn did is never announced. That is the trade:
 # SubagentStop fires identically for a subagent the turn *waited* for, so announcing there would
@@ -47,7 +52,6 @@ name="$(session_name "$session_id")"
 [ -n "$name" ] || name="$(git branch --show-current 2>/dev/null | sed 's|.*/||')"
 [ -n "$name" ] || name="$(basename "$PWD")"
 
-osascript -e 'display notification "Claude is done" with title "Claude Code"' >/dev/null 2>&1
-"$HOME/.dotfiles/bin/piper_say" "$name done" >/dev/null 2>&1
+osascript -e "display notification \"$name done\" with title \"Claude Code\"" >/dev/null 2>&1
 
 exit 0

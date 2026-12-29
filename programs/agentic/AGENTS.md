@@ -131,15 +131,15 @@ Documented in full in the `code-reviews` skill's `references/pending-review.md` 
 
 ## Voice intent at each beat
 
-Before a beat of work Keiran would glance up for, speak ONE short line (≤ ~8 words) saying what is about to happen and where via `piper_say "..."`, then make the call. A beat is leaving the repository (database, network, GitHub, another service or checkout), changing something that outlives the session (commit, push, migration, install, config edit, deletion), or anything that may prompt.
+Before a beat of work Keiran would glance up for, speak ONE short line (≤ ~8 words) saying what is about to happen and where via `piper_say "..."`, then make the call. A beat is leaving the repository (database, network, GitHub, another service or checkout), changing something that outlives the session (commit, push, migration, install, config edit, deletion), or anything that may prompt. Finishing is a beat too: when the work he asked for is done, or stops on something only he can answer, one line saying what is now true — "the branch is pushed and the pull request is open" — not "done". A quick answer to a quick question is written, with nothing said.
 
 - **A statement, not a question** — "pushing the branch to GitHub", never "can I push to GitHub?". The line is the same whether the harness then stops for him or lets the call through; where it stops, its own prompt does the asking.
 - **Intent, not mechanics** — "searching the database for rollback patterns", never "execute bin/bash psql...".
 - **One line per beat, not per command** — an investigation that runs six queries gets one spoken line, not six.
 - **Err toward speaking** when unsure whether a call prompts. Over-speaking costs a second of audio; a silent prompt defeats the whole point. The routine loop stays silent: the specs covering the change, linters, searching and reading inside the repository.
-- `piper_say` is allowlisted so speaking never itself prompts; the osascript visual notification stays as the can't-miss fallback if a line is ever missed.
+- `piper_say` is allowlisted so speaking never itself prompts; the osascript visual notification stays as the can't-miss fallback if a line is ever missed, and the end of every turn goes on screen the same way.
 
-That line is the only thing a working session says out loud. Findings, answers and summaries are written, as ever — a session speaks its whole reply only when Keiran has opened a `conversation` with it.
+Those lines are the only things a working session says out loud. Findings, answers and summaries are written, as ever — a session speaks its whole reply only when Keiran has opened a `conversation` with it, and there the spoken answer is the whole reply, with no separate done line.
 
 Documented in full as the `voice-intent` skill under `programs/agentic/skills/`; the command itself and the wording of anything spoken are the `speaking` skill's.
 

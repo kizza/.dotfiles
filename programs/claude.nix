@@ -135,7 +135,7 @@ in
         Stop = [
           {
             hooks = [
-              # Spoken and on screen, silent while subagents are still running
+              # On screen only, silent while subagents are still running; the session speaks its own "done"
               {type = "command"; command = "/Users/keiran/.claude/hooks/turn-done.sh"; async = true;}
             ] ++ paddckHooks;
           }
