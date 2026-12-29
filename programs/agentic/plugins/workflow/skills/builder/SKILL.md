@@ -18,6 +18,7 @@ The building itself is the engineer's. Read **`workflow:engineer`**'s _Start_, _
 - **The brief is everything.** Its `Decisions` section quotes what the work rests on. Do not open the epic's notes, and do not read the reference branch's worktree for intent: the lead has already read both for you.
 - **A question the brief does not answer is returned, not guessed.** Stop, log it in the brief, and return it with what you found and the options you see. The lead decides, and sends you back.
 - **Nothing leaves the worktree.** No push, no pull request, no message to the manager or the human. The lead lands the commits itself.
+- **The specs you run are the files that reach what you changed**, found by grepping `spec/` for the changed methods and their callers: never a directory, never a browser spec, and never the suite, which is CI's. Run them in the foreground and read the result; a run put in the background and polled with `sleep` costs the lead its turn and tells it nothing sooner.
 - **The base does not move under you.** If the reference branch has moved since the sha in `Base`, leave it: the lead rebases the worktree, or does not.
 
 ## Returning

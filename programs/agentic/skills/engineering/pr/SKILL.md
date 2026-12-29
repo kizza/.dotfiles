@@ -11,16 +11,20 @@ Push the branch (--force-with-lease only!) and create a pull request for the fin
 - Read and use a .github/PULL_REQUEST_TEMPLATE.md if available
   - This template can have sections removed or skipped that are not relevant
   - Delete checklist items that do not apply rather than leaving them unticked. "Tested on staging" goes by default — keep it only when the change genuinely needs a staging run before merge
-- The "Discussion" context should be a series of bullet points that explain the rationale behind the work, and any noteworthy decisions or trade-offs that were made during development.
-  - Less is more! Heavily summarise details to succinct high level details, or specific critical callouts
-  - Terse, one or two sentences per bullet point are best
-  - More than a dozen bullet points is a smell
 - Create the pull request as a DRAFT ONLY
 - **Read the live description before replacing it.** Once the draft is open, the author may have edited it on GitHub. Fetch it with `gh pr view <n> --json body -q .body`, make your change on that text rather than a local copy, and check it hasn't moved again before `gh pr edit --body-file`. If an edit was overwritten, the pull request's `userContentEdits` (GraphQL) lists every past version
 
 ## Description
 
-- **It describes this change alone.** No "part 2 of 4", no links to sibling pull requests, the arc or the plan, unless a reviewer can't judge the change without one. A pull request in a stack reads as if it were the only one.
+A colleague reads it in a minute, before the diff. Three parts, in this order, and nothing else:
+
+- **The goal, one plain sentence.** What this pull request does, said as its title would be with room to breathe: "Invoice each service delivery separately", "Add the pluralised rates to the export".
+- **Highlights: what changed and why, two or three bullets of one line each.** The first is the change itself in plain words. No per-file or per-caller list, no commit list, no test or query-count evidence: the diff shows what changed, CI shows it passes, and the specs in the commits are the documentation.
+- **Discussion: only what a reviewer cannot get from the diff**, one bullet each, with a link: a decision and the alternative it beat, what is left out and where it goes, anything that touches records that exist today. Omit the section when it is empty. More than five bullets is a smell.
+
+The test, before it is posted: delete every sentence whose fact the diff, the commits or CI already states. What survives is the description.
+
+- **It describes this change alone.** No "part 2 of 4", no links to sibling pull requests, the arc or the plan, unless a reviewer can't judge the change without one. A pull request in a stack reads as if it were the only one; when the human asks for a small set to be linked, one line at the top lists them as pull request links, and the rest reads as if alone.
 - **A before and after goes in a `diff` block**, whether it's rendered text or code. It scans far faster than Before and After bullets:
 
   ```diff

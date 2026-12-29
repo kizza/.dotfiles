@@ -97,7 +97,7 @@ Some work is a destination months out, reached only by one branch that stretches
 
 - **The lead thinks and delegates.** Each piece of building is a task: a brief, a builder in a worktree branched from the reference branch's tip, the reviewer, then the lead lands the commits where they belong in the history. A lead that builds is the failure this arrangement exists to remove.
 - **The lead pencils in releases** with markers. The release reader reads the branch without them and proposes what is settled, and the manager passes that to the lead. Agreed: the release's branch is made from main with its commits picked onto it and pushed, and when CI is green and its review clean the human is asked whether to open it. Refused: the reason goes into `Open questions`. Still differing: both reasons go to the human.
-- **A change lands on the reference branch first**, in the commit that owns it, and reaches a pushed release by rebasing it, so the two never disagree. When a release merges, the reference branch rebases over main and its merged commits fall away.
+- **A change lands on the reference branch first**, in the commit that owns it, and reaches a pushed release by rebasing it. While the human is steering a release in conversation, the cut leads instead and the reference is trued up in batches; before a release is marked ready the two are equal again. When a release merges, the reference branch rebases over main and its merged commits fall away.
 - **The architect is consulted on what is hard to undo**: a position with reasons and its strongest objection, one round of reply, then agreement or two positions for the human.
 
 ## The ratchet

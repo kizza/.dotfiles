@@ -68,10 +68,9 @@ The rest — `workflow:manager`, `workflow:product`, `workflow:architect`, `work
 
 ## Comments
 
-A comment says what the code cannot: the outcome, the reason, the case it guards. 
+A comment says what the code cannot about what the code does: the outcome, or the case it guards. Why it was built this way is the commit body's, and a decision from the work's notes is never a comment.
 
-- **Don’t restate the code**. Read the context without it first; if nothing is lost, _there is nothing to write_. 
-- **Meaning immediately.** The first few words make the point. No preamble, no restating the signature, no narrating what the next line plainly does.
+- **Delete it and reread.** If nothing is lost, there was nothing to write. A guard's condition, a delegate's target and a method's doc comment already say what they do.
 
   ```ruby
   # Don't
@@ -81,22 +80,19 @@ A comment says what the code cannot: the outcome, the reason, the case it guards
   delegate :currency, to: :account, allow_nil: true
   ```
 
-- **The fact, in its own words.** "As X does" sends the reader to X to learn what this line does; a reader who knows X did not need the comment, and one who does not cannot use it.
+- **It is read here, in this file.** `# avoids a time zone lookup via actual_period` is read from the code beside it. "As X does" sends the reader to X, and a reason from the work's conversations sends them to a room they were never in; that reason goes in the commit body.
 
   ```ruby
   # Don't
   # nil when no line item has a price, as a whole order answers
+  items.select(&:price) # its unpriced items are filled in by the form that saves them
 
   # Do
   # nil when no line item has a price
+  items.select(&:price) # nil until a price is saved
   ```
 
-- **Two shapes, mostly.** A couple of words inline with what qualify (best), or one sentence above a small block (fine). Rarely reach for anything longer.
-- **As close to the thing as it can sit.** Inline on the line it qualifies, or at worst directly above it; never drifting up to the method or `it` that declares the block when the line it is about sits three lines in.
-- **Not on every line.** A note against each of four lines is noise — the reader stops telling signal from habit. Annotate the one or two that need it.
-- **Short, but it parses.** Three words inline is fine, even encouraged; a comment needn't be a sentence. It must make sense on its own: `# its one rate, until it has none` doesn't, `# nil without a rate` does.
-- **Full width, not narrow.** Wrap around 120 columns; fewer dense lines read better than many fragments. Keep method comments succinct — the how and why in as few lines as it takes.
-- **A stale comment is worse than none.** If it no longer describes what happens, the code is the truth: rewrite the comment to match reality, or remove it.
+- **Short, but it parses.** Three words inline is fine; it must make sense alone: `# its one rate, until it has none` doesn't, `# nil without a rate` does. Inline with the line it qualifies, or one sentence above a small block; one or two per method, not one per line, wrapped at 120 columns.
 
 ## Words
 
