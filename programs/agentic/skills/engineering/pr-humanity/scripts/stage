@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Prints one stage of a pull request, so a cold reading meets it the way a reviewer does: the description
+# before the commits, the commits before the diff, and nothing from a later stage leaking into an earlier one.
+#
+#   scripts/stage <pull request url or number> 1|2|3
+#
+#   1  title, description and size
+#   2  the commits in order, each with its body and the files it touches
+#   3  the diff
+set -euo pipefail
+
+pull_request="${1:?pull request url or number}"
+stage="${2:?stage 1, 2 or 3}"
+
+url=$(gh pr view "$pull_request" --json url --jq .url)
+repository=$(sed -E 's|https://github.com/([^/]+/[^/]+)/pull/.*|\1|' <<<"$url")
+number="${url##*/}"
+
+case "$stage" in
+  1)
+    gh pr view "$url" --json title,body,isDraft,baseRefName,changedFiles,additions,deletions --template \
+'# {{.title}}
+
+{{if .isDraft}}Draft, {{end}}into {{.baseRefName}}: {{.changedFiles}} files, +{{.additions}} −{{.deletions}}
+
+{{.body}}
+'
+    ;;
+  2)
+    # Oldest first, as a reviewer walks them; the files come from each commit, which the pull request list omits.
+    # gh's stderr is dropped so its hints do not land in the reading.
+    shas=$(gh api "repos/$repository/pulls/$number/commits" --paginate --jq '.[].sha' 2>/dev/null) ||
+      { echo "could not list the commits of $url" >&2; exit 1; }
+    for sha in $shas; do
+      gh api "repos/$repository/commits/$sha" --jq '
+        "## " + (.commit.message | split("\n")[0]) + "\n\n"
+        + ((.commit.message | split("\n")[2:] | join("\n") | if . == "" then "" else . + "\n\n" end))
+        + ([.files[] | "  " + .status + "  " + .filename + "  +" + (.additions | tostring) + " −" + (.deletions | tostring)] | join("\n"))
+        + "\n"'
+    done
+    ;;
+  3)
+    gh pr diff "$url"
+    ;;
+  *)
+    echo "stage must be 1, 2 or 3" >&2
+    exit 1
+    ;;
+esac
