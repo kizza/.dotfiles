@@ -68,7 +68,7 @@ When the human overrules something, the reason becomes a rule. Direction goes in
 ## Limits
 
 - **Three slices in flight**, across everything, and the manager's to enforce. Three is what one person can keep in their head beside their own work, not a throughput number.
-- **Each epic: two tasks in progress, and two releases pushed or open.** Neither takes a slice's slot. Every task in progress is another rebase when one lands, and every release asks for the human's word and a colleague's review.
+- **Each epic: two tasks in progress and two releases pushed or open, as a rule; five of either at most.** Neither takes a slice's slot. Every task in progress is another rebase when one lands, and every release asks for the human's word and a colleague's review, so two is the pace that keeps the branch coherent and the reviewing bearable. The human raises either to five when he would rather spend tokens than wait, as when four pull requests come back with changes at once; being asked for more is not a fault, it is his call.
 - **Epics have no limit**: the human starts each lead.
 - **Only the reference branch is kept evergreen.** A pull request exists for a release on its way to colleagues, never as a standing one for each release that might be.
 
