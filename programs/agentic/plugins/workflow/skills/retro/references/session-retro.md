@@ -10,7 +10,7 @@ read_when:
 
 A correction says what went wrong once. A session says how many rounds it took to get there, and which of them a rule already written down should have saved. The manager starts this, read-only and at the craft model tier, when a slice or a review reaches _done_ or a release merges; its proposals go to the human as diffs, one at a time, like any other retro edit.
 
-An epic's lead is restarted often, so its retro reads every transcript under the reference worktree's project directory written since the release before merged, or since the last retro on that epic, not one session. It leaves the builders' work alone: the remarks left on tasks are already in the remarks archive, which `remarks-retro` reads monthly.
+An epic's lead is restarted often, so its retro reads every transcript under the reference worktree's project directory written since the release before merged, or since the last retro on that epic, not one session. It leaves the builders' work alone: the remarks left on tasks are already in the remarks archive, which the retro reads.
 
 ## Inputs, in order of value
 

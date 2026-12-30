@@ -26,7 +26,7 @@ A small team of roles, each a lens over skills that already exist. Craft skills 
 | **builder** | a subagent of a lead, in a worktree of its own | craft | one task from its brief, then returns |
 | **architect** | a session named `architect`, across epics | judgement | argues the decisions that are hard to undo, and keeps epics consistent with each other |
 | **release** | a read-only subagent of the manager, one pass | judgement | reads a reference branch and says what on it is settled enough to go now |
-| **retro** | on demand, from any session | the session's own | takes one correction to the single place it belongs |
+| **retro** | on demand, from any session | the session's own | reads the remarks since the last one and proposes the least change to guidance |
 
 **Work whose only stakeholder is the lead stays inside the lead.** A task and its review concern nobody else, so they run as subagents the lead starts, with no window and no place on the board. Once anyone else has a stake — the human, a colleague, another epic — the work is on the manager's board. A lead reports to the manager after the fact and never asks it for permission; the manager never forms a view about an epic's content.
 
@@ -130,7 +130,7 @@ Every session re-derives from these, so losing one loses nothing, and a fresh st
 
 - **Sessions message sessions.** The manager, each engineer, each lead and the architect are named sessions. That is the only channel between them — never keys sent into a pane. A session is found by place where it has one, the worktree it sits in, since names get changed; the manager and the architect have none, so they are found by name, matched without regard to case.
 - **Subagents return.** Product, the reviewer, the release reader and a builder hand back one result. A builder with a question its brief does not answer returns the question.
-- **Every subagent is started at the model tier its role states, passed explicitly when it is started**, never left to inherit from the session that starts it (judgement for a release reader, craft for a builder or a reviewer, errand for one mechanical step).
+- **Every subagent is started at the model tier its role states, passed explicitly when it is started**, never left to inherit from the session that starts it (judgement for a release reader, craft for a builder or a reviewer, errand for one mechanical step). It is told the author and the model to write its remarks with, since it cannot find them out.
 - **A worktree is made through the `worktrees` skill**, whoever makes it, branched from the base its brief gives.
 - **Findings are remarks**, from the reviewer and the human, resolved through the `remarks` skill by whoever built the branch.
 - **The human is told, not polled.** The manager says what needs them once, and waits.

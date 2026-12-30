@@ -28,10 +28,9 @@ It runs the **`code-reviews`** skill. That skill owns the lenses, the bar a find
 Before the first lens, read the last two months of their own remarks for this repository, so the review asks what they would ask rather than what a generic reviewer would:
 
 ```bash
-jq -r 'select(.repository == "<repo>") |
-  "\(.created_at[:10]) \(.file | split("/") | last):\(.line)  \(.comment | gsub("\n"; " / "))"' \
-  ~/.local/share/remarks/$(date +%Y-%m).jsonl \
-  ~/.local/share/remarks/$(date -v-1m +%Y-%m).jsonl 2>/dev/null
+remarks archived --repository <repo> --since <the date two months ago> --json |
+  jq -r '.[] | select(.author != "reviewer" and .author != "agent") |
+    "\(.created_at[:10]) \(.about.file // .about.type | split("/") | last):\(.about.line // "")  \(.comment | gsub("\n"; " / "))"'
 ```
 
 Read them for the objections that recur — the standard they actually apply — and take those into the lenses as what to look for. They are dictated and terse; take the intent, never the wording, and never quote one into a remark. A recurring objection that this branch would draw is the highest-value finding on it, because it is the one they would otherwise have to make again.

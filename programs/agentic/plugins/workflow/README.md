@@ -16,7 +16,7 @@ The roles are skills, not agents: lenses over the craft skills (`commit`, `pr`, 
 | 🧱 | **builder** | subagent of a lead, own worktree | craft | one task from its brief, then returns |
 | 🏛️ | **architect** | one session, across epics | judgement | a position, its reasons and the strongest objection on anything hard to undo |
 | 📦 | **release** | subagent of the manager, one pass | judgement | what on a reference branch is settled enough to go now |
-| 🔁 | **retro** | on demand, anywhere | the session's | takes one correction to the one skill it belongs in |
+| 🔁 | **retro** | on demand, anywhere | the session's | reads the remarks since the last one, proposes the least change to guidance |
 
 🎚️ Roles ask for a **model tier**, never a model. `models.json` maps tiers to models per harness; `workflow-model <tier>` prints the launch flags.
 
@@ -65,7 +65,7 @@ claude $(workflow-model judgement) --name lead-<slug> '/workflow:lead <effort no
 | a slice's stage | a paddck annotation on the worktree |
 | review findings | remarks in the worktree |
 | PRs you're asked to review | a window each in the `Review` tmux session |
-| corrections to the mechanics | the skill they belong in, logged in `~/.local/share/remarks/retro.md` |
+| what you said to an agent | your remark, in the remarks archive; a retro's changes in `~/.local/share/remarks/retro.md` |
 
 The manager remembers nothing between ticks: the vault, paddck and `state.json` are the state. Kill it and restart freely; `workflow-restart manager` does both in its pane.
 
@@ -75,7 +75,7 @@ The manager remembers nothing between ticks: the vault, paddck and `state.json` 
 - **A review** — ask its window for more, post what you agree with, close it when done.
 - **A proposal** — decline with a reason; product reads it next time.
 - **An epic** — talk to its lead: answer a question, overrule with a reason, or change `Direction`.
-- **The mechanics** — `/workflow:retro "the engineer keeps …"`.
+- **The mechanics** — say it; the agent records your remark. `/workflow:retro` reads them when you want a retro.
 
 ## 🧰 Leans on
 

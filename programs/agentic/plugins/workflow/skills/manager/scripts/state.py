@@ -291,8 +291,15 @@ def remarks(worktree_list: list[dict]) -> dict:
     for worktree in worktree_list:
         if not (Path(worktree["path"]) / ".remarks").is_dir():
             continue
-        counts[worktree["path"]] = len(json.loads(run("remarks", "list", "--json", cwd=worktree["path"])))
+        outstanding = json.loads(run("remarks", "list", "--json", cwd=worktree["path"]))
+        counts[worktree["path"]] = len([remark for remark in outstanding if from_the_human_on_code(remark)])
     return counts
+
+
+def from_the_human_on_code(remark: dict) -> bool:
+    if remark["about"]["type"] != "code":
+        return False
+    return remark.get("model") == "human" or "author" not in remark  # no author: written before remarks had one
 
 
 def review_windows() -> list[dict]:

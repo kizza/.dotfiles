@@ -55,7 +55,7 @@ Read the comments themselves only for a pull request the change mentions, with `
 | comments or a review landed on the PR — Copilot, a colleague, anyone | the stage stays where it is; `SendMessage` the session in that worktree (below) with the comments verbatim: _feedback_, address it. Say which themes the human decided and which only a reviewer judged. A Copilot finding the reviewer did not raise is a miss: note it for the session retro |
 | engineer said _feedback addressed_ | start the **reviewer**, as above, for one pass on the branch as it stands; remarks go back to the engineer as above, clean means `SendMessage` the engineer: rebase and push |
 | engineer said _pushed_ after feedback | tell the human: pushed, replies waiting in its window |
-| remarks appeared on a branch in review | the human has been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
+| the human's remarks on code appeared on a branch in review | they have been in; stage back to _in flight_, `SendMessage` the engineer: address them and push |
 | a slice's PR merged or closed | stage _done_; write the outcome line; start the **session retro** (`workflow:retro`'s `references/session-retro.md`) in the background; ask the human before removing the worktree |
 | a reviewer or engineer reported _for later_ items | append them, dated, under the slice in the effort note's `Working notes`; the brief is a starting point and is not read back at the end |
 
