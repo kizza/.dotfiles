@@ -67,6 +67,7 @@ For each finding, name **the promise relied on**, **the promise actually made**,
 - An unscoped load where the collection grows without bound. `find_each` against `each`, `pluck` against loading records.
 - Tenant, account or organisation scoping missing from a new query path.
 - A migration that takes a lock incompatible with the table's traffic, or that is not backward compatible with the code currently deployed.
+- Where the answer depends on the data — how much there is, which tenant asks — it is a question for the `database-performance` skill, not for the review.
 
 ## Types, enums and encoding
 
