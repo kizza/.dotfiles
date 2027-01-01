@@ -76,6 +76,9 @@ in
       KeepAlive = true;
       ThrottleInterval = 30; # A missing voice would otherwise restart it every 10s
       ProcessType = "Interactive"; # Latency matters more than battery here
+      # Not uv's default `~/.cache/uv`: the maintenance script removes that, and the running server
+      # loads its espeak data from the cache on every line, so it would carry on answering 202 and say nothing
+      EnvironmentVariables.UV_CACHE_DIR = "${config.xdg.dataHome}/piper-server/uv";
       StandardOutPath = logFile;
       StandardErrorPath = logFile;
     };
