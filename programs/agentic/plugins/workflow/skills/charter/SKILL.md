@@ -1,13 +1,13 @@
 ---
 name: charter
 description: >
-  The charter of the workflow roles — manager, product, engineer, reviewer and retro, and for an epic
-  its lead, builders, the architect and the release reader — that move work from a pile to a merged
-  pull request and keep an epic's reference branch moving towards its destination, with the human
-  setting direction and deciding what to pick up, when a pull request opens and when it is ready for
-  review. Read first by every role skill in this plugin, and whenever work is described in terms of
-  the team: "what's in flight", "what's proposed", "the standup", "is this ready for me", "the epic",
-  "the reference branch".
+  The charter of the workflow roles — manager, product, engineer, reviewer and retro, QA when the
+  human directs it, and for an epic its lead, builders, the architect and the release reader — that
+  move work from a pile to a merged pull request and keep an epic's reference branch moving towards
+  its destination, with the human setting direction and deciding what to pick up, when a pull request
+  opens and when it is ready for review. Read first by every role skill in this plugin, and whenever
+  work is described in terms of the team: "what's in flight", "what's proposed", "the standup", "is
+  this ready for me", "the epic", "the reference branch".
 ---
 
 # Workflow
@@ -26,6 +26,7 @@ A small team of roles, each a lens over skills that already exist. Craft skills 
 | **builder** | a subagent of a lead, in a worktree of its own | craft | one task from its brief, then returns |
 | **architect** | a session named `architect`, across epics | judgement | argues the decisions that are hard to undo, and keeps epics consistent with each other |
 | **release** | a read-only subagent of the manager, one pass | judgement | reads a reference branch and says what on it is settled enough to go now |
+| **qa** | a session named `qa`, started and directed by the human | judgement | examines the pull request, worktree or branch it is directed at through skills run in subagents, and leaves what stands as remarks |
 | **retro** | on demand, from any session | the session's own | reads the remarks since the last one and proposes the least change to guidance |
 
 **Work whose only stakeholder is the lead stays inside the lead.** A task and its review concern nobody else, so they run as subagents the lead starts, with no window and no place on the board. Once anyone else has a stake — the human, a colleague, another epic — the work is on the manager's board. A lead reports to the manager after the fact and never asks it for permission; the manager never forms a view about an epic's content.
@@ -121,18 +122,19 @@ Every session re-derives from these, so losing one loses nothing, and a fresh st
 | What an epic has decided, and what is unsettled | `Decisions.md`, `Decisions log.md`, and the hub's `Open questions` | that epic's lead |
 | What crosses epics | the shared architecture note | architect |
 | A slice's stage; that a worktree is a reference branch, its effort note and its releases | a paddck annotation on the worktree | manager; lead |
-| Review findings | remarks in the worktree | reviewer, and the human |
+| Review findings | remarks in the worktree | reviewer, qa, and the human |
+| QA's own notes | its effort note, and the notes in that effort's folder | qa |
 | Corrections that outlive a branch | the remarks archive and `retro.md` | the remarks tooling, retro |
 
 **One agent writer per note**, which also suits the vault's sync. `Links` and `Direction` are the human's everywhere. Nothing lists the epics: a reference branch is found by its annotation, and its lead by place: the session sitting in that worktree, whatever it is called. `lead-<slug>` is the name it starts with, the slug being the worktree's directory name.
 
 ## How roles talk
 
-- **Sessions message sessions.** The manager, each engineer, each lead and the architect are named sessions. That is the only channel between them — never keys sent into a pane. A session is found by place where it has one, the worktree it sits in, since names get changed; the manager and the architect have none, so they are found by name, matched without regard to case.
+- **Sessions message sessions.** The manager, each engineer, each lead, the architect and QA are named sessions. That is the only channel between them — never keys sent into a pane. A session is found by place where it has one, the worktree it sits in, since names get changed; the manager, the architect and QA have none, so they are found by name, matched without regard to case.
 - **Subagents return.** Product, the reviewer, the release reader and a builder hand back one result. A builder with a question its brief does not answer returns the question.
 - **Every subagent is started at the model tier its role states, passed explicitly when it is started**, never left to inherit from the session that starts it (judgement for a release reader, craft for a builder or a reviewer, errand for one mechanical step). It is told the author and the model to write its remarks with, since it cannot find them out.
 - **A worktree is made through the `worktrees` skill**, whoever makes it, branched from the base its brief gives.
-- **Findings are remarks**, from the reviewer and the human, resolved through the `remarks` skill by whoever built the branch.
+- **Findings are remarks**, from the reviewer, QA and the human, resolved through the `remarks` skill by whoever built the branch.
 - **The human is told, not polled.** The manager says what needs them once, and waits.
 
 ## Model tiers

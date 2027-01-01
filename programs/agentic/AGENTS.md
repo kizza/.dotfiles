@@ -11,7 +11,7 @@ Work is organised as the `workflow` roles. Each is a posture that composes the c
 
 - **Leading an epic** — a reference branch months long, in a session started in its worktree — is `workflow:lead`. It decides, briefs each task for a `workflow:builder`, and never builds.
 
-The rest — `workflow:manager`, `workflow:product`, `workflow:architect`, `workflow:release`, `workflow:retro` — come into play through those or when named.
+The rest — `workflow:manager`, `workflow:product`, `workflow:architect`, `workflow:release`, `workflow:qa`, `workflow:retro` — come into play through those or when named.
 
 ## Naming and assignment
 

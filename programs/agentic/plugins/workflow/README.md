@@ -16,6 +16,7 @@ The roles are skills, not agents: lenses over the craft skills (`commit`, `pr`, 
 | 🧱 | **builder** | subagent of a lead, own worktree | craft | one task from its brief, then returns |
 | 🏛️ | **architect** | one session, across epics | judgement | a position, its reasons and the strongest objection on anything hard to undo |
 | 📦 | **release** | subagent of the manager, one pass | judgement | what on a reference branch is settled enough to go now |
+| 🧪 | **qa** | one session you start and direct | judgement | examines a pull request, worktree or branch through skills run in subagents; what stands becomes remarks |
 | 🔁 | **retro** | on demand, anywhere | the session's | reads the remarks since the last one, proposes the least change to guidance |
 
 🎚️ Roles ask for a **model tier**, never a model. `models.json` maps tiers to models per harness; `workflow-model <tier>` prints the launch flags.
@@ -48,6 +49,7 @@ Decisions go in `Decisions log.md` (append-only) and `Decisions.md` (where thing
 ```bash
 claude $(workflow-model coordination) --name manager '/workflow:manager Workflow'
 claude $(workflow-model judgement) --name architect '/workflow:architect <architecture note>'
+claude $(workflow-model judgement) --name qa '/workflow:qa <effort note>'
 claude $(workflow-model judgement) --name lead-<slug> '/workflow:lead <effort note>'   # in the reference worktree
 ```
 
@@ -63,7 +65,8 @@ claude $(workflow-model judgement) --name lead-<slug> '/workflow:lead <effort no
 | an epic's decisions and open questions | `Decisions.md`, `Decisions log.md`, `Open questions`, by its lead |
 | what crosses epics | the architecture note, by the architect |
 | a slice's stage | a paddck annotation on the worktree |
-| review findings | remarks in the worktree |
+| review and QA findings | remarks in the worktree |
+| QA's own notes | its effort note and that effort's folder, by QA |
 | PRs you're asked to review | a window each in the `Review` tmux session |
 | what you said to an agent | your remark, in the remarks archive; a retro's changes in `~/.local/share/remarks/retro.md` |
 
@@ -79,7 +82,7 @@ The manager remembers nothing between ticks: the vault, paddck and `state.json` 
 
 ## 🧰 Leans on
 
-- **Skills:** `commit`, `pr`, `test-clarity`, `code-reviews`, `remarks`, `remarks-retro`, `triage`, `worktrees`, `worktree-isolation`, `obsidian`, `run`, `cherry-rebase`, and the tracker's skill
+- **Skills:** `commit`, `pr`, `test-clarity`, `code-reviews`, `pr-humanity`, `blind-spots`, `database-performance`, `remarks`, `remarks-retro`, `triage`, `worktrees`, `worktree-isolation`, `obsidian`, `run`, `cherry-rebase`, and the tracker's skill
 - **Scripts:** `workflow-state`, `workflow-review`, `workflow-folders`, `workflow-close-review`, `workflow-model`
 - **Tools:** tmux, `gh`, the `remarks` CLI, paddck, an Obsidian vault with `Effort*/` notes
 

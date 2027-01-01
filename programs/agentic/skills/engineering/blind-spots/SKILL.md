@@ -26,7 +26,7 @@ It is an explorer, not a critic. Every hypothesis starts from legitimate existin
 
 One iteration is one hypothesis: resumed from the note, explored, tested if it earns a test, recorded. That shape is what keeps it cheap, and so is where the tokens go:
 
-- **The session is the judge.** It picks the hypothesis, reads the result and writes the note, so it runs at the charter's judgement model tier.
+- **The session is the judge.** It picks the hypothesis, reads the result and writes the note. On its own it runs at the charter's judgement model tier; started by a session that judges its report, at the model tier that session gives it.
 - **The sweeps are subagents.** Who calls this, what reads that column, where the dispatch lands — each is one narrow question to an `Explore` subagent started at the errand model tier, which returns a conclusion, not files.
 - **Nothing the note already says is reread.** The reference branch's diff is read in full once; after that only the commits since the sha the note records.
 
