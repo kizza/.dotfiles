@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Prints the colour paddck shows for the agent session this shell belongs to, or nothing: many have none.
+
+STATE="${XDG_CONFIG_HOME:-$HOME/.config}/paddck/state.json"
+
+[[ -n "${CLAUDE_CODE_SESSION_ID:-}" && -r "$STATE" ]] || exit 0
+
+# The state is rewritten as it is read, so a half-written one is no colour
+jq -r --arg session "$CLAUDE_CODE_SESSION_ID" \
+  '[.. | objects | select(.agentSessionIdentifier? == $session) | .agentColour // empty] | first // empty' \
+  "$STATE" 2>/dev/null || true

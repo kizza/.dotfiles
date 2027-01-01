@@ -12,6 +12,10 @@ The session can show as well as say: whatever it pipes to `conversation-show` is
 colours and all, while the words go over the top. It is a FIFO rather than the pane's tty only so the text
 lands above the prompt instead of through it. The window shows what it is shown, never a transcript.
 
+The pixel clock's eyes stay up for the whole conversation, in the session's colour: listening while Right
+Option is held, thinking while the session works, and a neutral face while it waits on him. The speech
+server passes each one on, and the session's own lines and emotes play over the top.
+
 The keys go into the pane because they are Keiran's own words, typed from another window. Sessions still
 message each other; nothing here is for one session to drive another.
 """
@@ -24,6 +28,7 @@ import signal
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -38,11 +43,12 @@ SESSIONS = Path.home() / ".claude/sessions"
 
 OPENING = (
     "Keiran is talking with you out loud through the conversation window. Load the speaking skill and reply as "
-    "its conversation section says: speak the answer with piper_say, pipe anything better seen than heard to "
-    "conversation-show, then stop, until he says the conversation is over."
+    "its conversation section says: speak the answer with piper_say, with an --emote on the lines that have a feeling to them, pipe anything "
+    "better seen than heard to conversation-show, then stop, until he says the conversation is over."
 )
 SHOW = STATE_DIRECTORY / "show"  # A FIFO: whatever a session writes to it is printed here
 CLOSING = "The conversation is over. Reply in writing again."
+SECONDS_FOR_A_TURN_TO_START = 2  # A session is not busy the moment its prompt is typed
 
 
 def main() -> None:
@@ -88,7 +94,7 @@ def sessions() -> list[dict]:
         session = json.loads(file.read_text())
         if session.get("kind") != "interactive" or not session.get("tmux") or not alive(session["pid"]):
             continue
-        found.append({"file": file, "name": session["name"], "status": session.get("status", "?"), "cwd": session["cwd"], "pane": session["tmux"].rsplit(".", 1)[-1]})
+        found.append({"file": file, "identifier": session.get("sessionId", ""), "name": session["name"], "status": session.get("status", "?"), "cwd": session["cwd"], "pane": session["tmux"].rsplit(".", 1)[-1]})
     return sorted(found, key=lambda session: (not is_role(session["name"]), session["name"].casefold()))
 
 
@@ -116,6 +122,8 @@ class Conversation:
         self.about = about
         self.listening = False  # Right Option was pressed, so the dictation pasted next sends itself
         self.interrupted = False
+        self.colour = colour_of(session)
+        self.answering: asyncio.Task | None = None
 
     async def run(self) -> None:
         self.claim_push_to_talk()
@@ -125,10 +133,13 @@ class Conversation:
 
         say("conversation", f"Talking with {self.session['name']} in {short(self.session['cwd'])}. Type, or hold Right Option to talk. Ctrl-C interrupts, Ctrl-D ends.")
         self.type_into_pane(OPENING if not self.about else f"{OPENING} It is about: {self.about}")
+        self.hold("thinking")
+        self.rest_once_answered()
 
         await self.converse()
 
         self.stop_speaking()
+        self.face(hold="false")
         self.type_into_pane(CLOSING)
         self.release_push_to_talk()
 
@@ -153,6 +164,7 @@ class Conversation:
     def listen(self) -> None:
         self.listening = True
         self.interrupt()
+        self.hold("listening")
 
     def interrupt(self) -> None:
         was_speaking = self.stop_speaking()
@@ -160,6 +172,31 @@ class Conversation:
         if busy:
             tmux("send-keys", "-t", self.session["pane"], "Escape")  # Interrupts the turn; sent only mid-turn, since idle it would clear the prompt
         self.interrupted = was_speaking or busy
+        self.hold()
+
+    def hold(self, emote: str = "") -> None:
+        """The face the clock's eyes rest on between the session's lines; neutral while it waits on him."""
+        if self.answering:
+            self.answering.cancel()
+        self.face(emote=emote, colour=self.colour, hold="true")
+
+    def face(self, **face: str) -> None:
+        query = urllib.parse.urlencode({key: value for key, value in face.items() if value})
+        try:
+            request = urllib.request.Request(f"{self.piper_url}/emote?{query}", data=b"", method="POST")
+            urllib.request.urlopen(request, timeout=0.5).close()
+        except OSError:
+            pass
+
+    def rest_once_answered(self) -> None:
+        self.answering = asyncio.get_running_loop().create_task(self.wait_for_the_answer())
+
+    async def wait_for_the_answer(self) -> None:
+        await asyncio.sleep(SECONDS_FOR_A_TURN_TO_START)
+        while self.busy():
+            await asyncio.sleep(0.5)
+        self.answering = None
+        self.hold()
 
     def busy(self) -> bool:
         try:
@@ -180,6 +217,8 @@ class Conversation:
             text = f"[Interrupted] {text}"
             self.interrupted = False
         self.type_into_pane(text)
+        self.hold("thinking")
+        self.rest_once_answered()
 
     def type_into_pane(self, text: str) -> None:
         # One line: a newline at the session's prompt would send half a thought
@@ -230,6 +269,15 @@ STYLES = {
 def say(kind: str, text: str) -> None:
     style, prefix = STYLES[kind]
     print_formatted_text(FormattedText([(style, prefix + text.strip())]))
+
+
+def colour_of(session: dict) -> str:
+    """The colour paddck shows for the session, which the eyes take; many have none."""
+    try:
+        environment = {**os.environ, "CLAUDE_CODE_SESSION_ID": session["identifier"]}
+        return subprocess.run(["agent_colour"], env=environment, capture_output=True, text=True, timeout=2).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
 
 
 def return_focus() -> None:

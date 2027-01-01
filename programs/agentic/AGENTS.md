@@ -144,7 +144,7 @@ Before a beat of work Keiran would glance up for, speak ONE short line (≤ ~8 w
 - **Err toward speaking** when unsure whether a call prompts. The routine loop stays silent: the specs covering the change, linters, searching and reading inside the repository.
 Those lines are the only things a working session says out loud, unless Keiran has opened a `conversation` with it.
 
-Documented in full as the `voice-intent` skill under `programs/agentic/skills/`; the command itself and the wording of anything spoken are the `speaking` skill's.
+Documented in full as the `voice-intent` skill under `programs/agentic/skills/`; the command itself and the wording of anything spoken are the `speaking` skill's. So is the face a line can have on his pixel clock: `piper_say --emote <word>`, on a done line whose outcome has a feeling to it, with the words listed there.
 
 ## Test clarity
 

@@ -50,7 +50,9 @@ its visual notification still fires as the can't-miss fallback, so a missed line
 the narration, never the prompt. The end of every turn is put on screen the same way, so a
 done line never said still shows.
 
-The command and the wording rules are the `speaking` skill's; this one only says when.
+The command and the wording rules are the `speaking` skill's; this one only says when. So is
+the face a line can have: an intent line has none, and a done line may take one emote when
+the outcome has a feeling to it.
 
 # Rules
 

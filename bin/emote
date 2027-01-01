@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if in_a_meeting; then
+  echo "No face, as a microphone or camera is live (don't want to interrupt meetings!)"
+  exit 0
+fi
+
+COLOUR="" # The agent's own when not given
+HOLD="" # true to rest on the face until it is released, false to release it
+PIPER_URL="${PIPER_URL:-http://127.0.0.1:5100}" # The launchd piper-server, which knows where the clock is
+
+usage() {
+  cat <<USAGE
+Usage: $(basename "$0") [options] [word]
+
+Show a face on the pixel clock for a few seconds, with nothing said. For a face that goes with spoken
+words, use piper_say --emote.
+
+Options:
+  -c, --colour COLOUR  A colour name or #rrggbb (default: the agent's own)
+      --hold           Keep the eyes up, resting on this face between lines, until --release
+      --release        Let go of a held face, so the clock goes back to what it was showing
+  -l, --list           List the words
+  -h, --help           Show this help
+USAGE
+  exit 0
+}
+
+list_emotes() {
+  curl -s --connect-timeout 0.2 "$PIPER_URL/emotes"
+  echo
+  exit 0
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -h|--help) usage ;;
+    -l|--list) list_emotes ;;
+    -c|--colour) COLOUR="$2"; shift 2 ;;
+    --hold) HOLD=true; shift ;;
+    --release) HOLD=false; shift ;;
+    -*) echo "Unknown option: $1" >&2; exit 1 ;;
+    *) break ;;
+  esac
+done
+
+[[ $# -eq 1 || ( $# -eq 0 && -n "$HOLD" ) ]] || usage # A held face can be the neutral one
+
+[[ "$HOLD" == false ]] || COLOUR="${COLOUR:-$(agent_colour)}"
+
+# The server answers with a warning when it doesn't know the word; a server that is down shows no face
+curl -s --connect-timeout 0.2 --data '' \
+  ${1:+--url-query "emote=$1"} \
+  ${COLOUR:+--url-query "colour=$COLOUR"} \
+  ${HOLD:+--url-query "hold=$HOLD"} \
+  "$PIPER_URL/emote" >&2 || true
